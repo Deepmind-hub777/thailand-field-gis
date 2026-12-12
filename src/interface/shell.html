@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
+    name="referrer"
+    content="no-referrer"
+  /><title>泰国宣教地理信息系统</title>
+  <style>
+    /*CSS*/
+  </style>
+  <main>
+    <header>
+      <div>
+        <span id="brand"></span>
+        <h1 id="title"></h1>
+      </div>
+      <button id="lang"></button>
+    </header>
+    <nav id="tabs"></nav>
+    <div id="regions"></div>
+    <div id="filters" class="bar"></div>
+    <div class="grid">
+      <section>
+        <div id="legend"></div>
+        <div id="frame">
+          <div class="compass" id="north"></div>
+          <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="ctl">
+            <button id="plus">+</button><button id="minus">−</button
+            ><button id="fit">⌂</button>
+          </div>
+        </div>
+        <div id="hint"></div>
+        <div class="map-attribution">
+          ©
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener noreferrer"
+            >OpenStreetMap</a
+          >
+          · Wambacher · geoBoundaries 2017 ·
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://opendatacommons.org/licenses/odbl/1-0/"
+            >ODbL 1.0</a
+          >
+        </div>
+      </section>
+      <div id="aside"></div>
+    </div>
+    <button id="backtop" onclick="scrollTo(0, 0)"></button>
+    <footer id="foot"></footer>
+  </main>
+  <script>
+    /*APP*/
+  </script>
+</html>

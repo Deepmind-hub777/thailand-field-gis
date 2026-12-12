@@ -1,0 +1,425 @@
+{
+  "cwt": {
+    "url": "https://www.nso.go.th/nsoweb/storage/contents_detail/2026/20260609143604_16415.pdf#page=92",
+    "zh": "泰国国家统计局 · 府代码表",
+    "en": "NSO · Province codes",
+    "period": "2026",
+    "scope": "77 CWT codes and Thai names",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "gb": {
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/THA/ADM1/geoBoundaries-THA-ADM1.geojson",
+    "zh": "府界 · 地图简化版",
+    "en": "geoBoundaries THA-ADM1-36821470 · © OpenStreetMap contributors / Wambacher",
+    "period": "2017",
+    "scope": "77 ADM1 · generalized, ODbL 1.0",
+    "terms": "ODbL-1.0",
+    "checked": "2026-12-12"
+  },
+  "estar": {
+    "url": "https://thaichurches.org/",
+    "zh": "聚会人数与教会数",
+    "en": "eSTAR Harvest",
+    "period": "snapshot",
+    "scope": "77 provinces · ID-card population, church attendance, churches, not baptisms",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "seats": {
+    "url": "https://www.catholic-hierarchy.org/country/dth2.html",
+    "zh": "天主教教区目录",
+    "en": "Catholic Hierarchy · Thailand",
+    "period": "snapshot",
+    "scope": "Diocesan seats only",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref00": {
+    "url": "https://www.catholic.or.th/main/index.php?Itemid=316&catid=35&id=4742%3A%E0%B8%84%E0%B8%A3%E0%B8%B4%E0%B8%AA%E0%B8%95%E0%B8%8A%E0%B8%99%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B8%E0%B8%84%E0%B8%A5%E0%B8%9A%E0%B8%B2%E0%B8%97%E0%B8%A3%E0%B8%B3%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%93%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%84%E0%B8%B8%E0%B8%93-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%B2%E0%B8%97%E0%B8%AA%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%88%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A0%E0%B8%B9%E0%B8%A1%E0%B8%B4%E0%B8%9E%E0%B8%A5%E0%B8%AD%E0%B8%94%E0%B8%B8%E0%B8%A5%E0%B8%A2%E0%B9%80%E0%B8%94%E0%B8%8A&option=com_content&view=article",
+    "zh": "曼谷总教区 · 大城史料",
+    "en": "Archdiocese of Bangkok",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref01": {
+    "url": "https://www.catholic.or.th/amc/amcdata/history.html",
+    "zh": "泰国天主教会简史",
+    "en": "A Brief History of the Catholic Church",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref02": {
+    "url": "https://jims.uoradea.ro/images/Previous%20issues/2025/Number%201/Anthony%20Le%20Duc.pdf#page=4",
+    "zh": "移民研究期刊 · 越南社群",
+    "en": "Journal of Identity and Migration Studies",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref03": {
+    "url": "https://www.lib.kmutt.ac.th/en/king-ramaix-chapter12/",
+    "zh": "泰国国王科技大学图书馆",
+    "en": "KMUTT Library",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref04": {
+    "url": "https://pcusa.org/es/historical-society/collections/research-tools/guides-archival-collections/rg-84",
+    "zh": "美国长老会历史档案 RG 84",
+    "en": "Presbyterian Historical Society · RG 84",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref05": {
+    "url": "https://khoon.msu.ac.th/_dir/fulltext/2024/05/Kerkkrit_Chokchairatchada66.pdf#page=7",
+    "zh": "玛哈沙拉坎大学 · Tha Rae 社区史",
+    "en": "Mahasarakham University",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref06": {
+    "url": "https://www.catholic.or.th/archive/archbkk/archbkk3.html",
+    "zh": "曼谷总教区 · 教区沿革",
+    "en": "Archdiocese of Bangkok",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref07": {
+    "url": "https://catholicsurat.or.th/en/",
+    "zh": "素叻他尼教区",
+    "en": "Diocese of Surat Thani",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref08": {
+    "url": "https://www.payap.ac.th/site/?page_id=14649",
+    "zh": "西北大学校史",
+    "en": "Payap University",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref09": {
+    "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2018/04/25/180425c.pdf#page=1",
+    "zh": "圣座新闻室 · 清莱教区",
+    "en": "Holy See Press Office",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref10": {
+    "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2019/11/21/191121c.html",
+    "zh": "圣座新闻室 · 圣路易医院",
+    "en": "Holy See Press Office",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref11": {
+    "url": "https://omf.org/ca/refreshed-and-re-focused-in-south-thailand/",
+    "zh": "海外基督使团 · 泰南营会",
+    "en": "OMF Thailand",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref12": {
+    "url": "https://www.vaticannews.va/en/church/news/2025-11/thailand-church-relief-efforts-flooding-hat-yai.html",
+    "zh": "梵蒂冈新闻网 · 合艾水灾",
+    "en": "Vatican News",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref13": {
+    "url": "https://bict.moe.go.th/wp-content/uploads/2025/11/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%96%E0%B8%B4%E0%B8%95%E0%B8%B4-2567.pdf#page=28",
+    "zh": "泰国教育部 · 2024 教育统计，第28页",
+    "en": "Thai Ministry of Education · 2024, p. 28",
+    "period": "2024",
+    "scope": "National church buildings",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref14": {
+    "url": "https://thaimissions.info/gsdl/collect/thaimiss/index/assoc/HASHe16c.dir/doc.pdf#page=11",
+    "zh": "海外基督使团 · 泰国历史年表",
+    "en": "OMF historical timeline",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "ref15": {
+    "url": "https://assets.nicepagecdn.com/8568da60/6540056/files/Pioneering_Precision_and_Transparency_in_Mission_Work.pdf#page=4",
+    "zh": "Dwight Martin · Global Missiology 2024",
+    "en": "Dwight Martin · Global Missiology 2024",
+    "period": "see-record",
+    "scope": "Public history reference",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link20": {
+    "url": "https://www.cct.or.th/medical",
+    "zh": "www.cct.or.th",
+    "en": "www.cct.or.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link21": {
+    "url": "https://www.healthpastoral.com/healthorganization.html",
+    "zh": "www.healthpastoral.com",
+    "en": "www.healthpastoral.com",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link22": {
+    "url": "https://camillianhospital.org/en/about-us/",
+    "zh": "camillianhospital.org",
+    "en": "camillianhospital.org",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link23": {
+    "url": "https://www.cct.or.th/education",
+    "zh": "www.cct.or.th",
+    "en": "www.cct.or.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link24": {
+    "url": "https://www.bcc.ac.th/wpth/wp-content/uploads/2021/10/%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3-%E0%B8%9B.1-2565-%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88-2.pdf#page=1",
+    "zh": "www.bcc.ac.th",
+    "en": "www.bcc.ac.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link25": {
+    "url": "https://www.acp.ac.th/",
+    "zh": "www.acp.ac.th",
+    "en": "www.acp.ac.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link26": {
+    "url": "https://library.au.edu/bro-martins-collecton/bro-martins-collecton-biography/bro-martins-collecton-writings-64-catholic-higher-education-in-thailand/",
+    "zh": "library.au.edu",
+    "en": "library.au.edu",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link27": {
+    "url": "https://cmis.ac.th/spiritual",
+    "zh": "cmis.ac.th",
+    "en": "cmis.ac.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link28": {
+    "url": "https://www.cmis.ac.th/tuition",
+    "zh": "www.cmis.ac.th",
+    "en": "www.cmis.ac.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link29": {
+    "url": "https://www.prc.ac.th/wp-content/uploads/2023/07/SAR-2565-3.pdf#page=9",
+    "zh": "www.prc.ac.th",
+    "en": "www.prc.ac.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link30": {
+    "url": "https://st-mary.ac.th/en",
+    "zh": "st-mary.ac.th",
+    "en": "st-mary.ac.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link31": {
+    "url": "https://st-mary.ac.th/th/curriculum",
+    "zh": "st-mary.ac.th",
+    "en": "st-mary.ac.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link32": {
+    "url": "https://catholicsurat.or.th/en/diocese-of-surat-thani-visits-catholic-schools-in-hat-yai-to-listen-to-students-advancing-the-spirit-of-walking-together/",
+    "zh": "catholicsurat.or.th",
+    "en": "catholicsurat.or.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link33": {
+    "url": "https://www.au.edu/about-us/",
+    "zh": "www.au.edu",
+    "en": "www.au.edu",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link34": {
+    "url": "https://mcd.payap.ac.th/info/?page_id=2095",
+    "zh": "mcd.payap.ac.th",
+    "en": "mcd.payap.ac.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link35": {
+    "url": "https://www.hbsthailand.org/contact/",
+    "zh": "www.hbsthailand.org",
+    "en": "www.hbsthailand.org",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link36": {
+    "url": "https://www.wccmusa.org/copy-of-thailand-khon-kaen-theologi",
+    "zh": "www.wccmusa.org",
+    "en": "www.wccmusa.org",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link37": {
+    "url": "https://www.catholic.or.th/eng/office.html",
+    "zh": "www.catholic.or.th",
+    "en": "www.catholic.or.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link38": {
+    "url": "https://agstalliance.org/consortium-partnership/",
+    "zh": "agstalliance.org",
+    "en": "agstalliance.org",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link39": {
+    "url": "https://pcusa.org/ko/news-storytelling/news/2018/11/28/sister-congregations-thailand-and-santa-barbara-each-celebrate-150-years?page=2",
+    "zh": "pcusa.org",
+    "en": "pcusa.org",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link40": {
+    "url": "https://catholicsurat.or.th/en/st-raphael-the-archangel-cathedral-celebrates-memorial-mass-for-bishop-pietro-carretto-on-the-32nd-anniversary-of-his-passing/",
+    "zh": "catholicsurat.or.th",
+    "en": "catholicsurat.or.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link41": {
+    "url": "https://archive.lib.cmu.ac.th/full/T/2000/mtech0900nl_ch1.pdf#page=1",
+    "zh": "archive.lib.cmu.ac.th",
+    "en": "archive.lib.cmu.ac.th",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link42": {
+    "url": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_4/sci_hum/39291.pdf#page=12",
+    "zh": "horizon.documentation.ird.fr",
+    "en": "horizon.documentation.ird.fr",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link43": {
+    "url": "https://minorityrights.org/communities/lao-isan-in-thailand/",
+    "zh": "minorityrights.org",
+    "en": "minorityrights.org",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link44": {
+    "url": "https://www.wycliffe.ca/project/isan-oral-bible-translation",
+    "zh": "www.wycliffe.ca",
+    "en": "www.wycliffe.ca",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link45": {
+    "url": "https://www.unicef.org/thailand/media/1282/file/Bridge%20to%20a%20Brighter%20Tomorrow%20%28Full%20Report%29.pdf#page=21",
+    "zh": "www.unicef.org",
+    "en": "www.unicef.org",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "link46": {
+    "url": "https://centipedia.org/articles/southern-thai-language",
+    "zh": "centipedia.org",
+    "en": "centipedia.org",
+    "period": "snapshot",
+    "scope": "Public directory or regional study",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  }
+}

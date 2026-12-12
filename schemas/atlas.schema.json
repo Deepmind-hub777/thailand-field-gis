@@ -1,0 +1,595 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "^[^<>\u0000-\u001f]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^TH-[0-9]{2}$"
+    },
+    "num": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "src": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "reg": {
+      "enum": [
+        "north",
+        "central",
+        "isan",
+        "south"
+      ]
+    },
+    "pair": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 96,
+          "maximum": 107
+        },
+        {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 21
+        }
+      ],
+      "items": false,
+      "minItems": 2
+    },
+    "tradition": {
+      "enum": [
+        "catholic",
+        "protestant"
+      ]
+    },
+    "poly": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 4,
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 96,
+              "maximum": 107
+            },
+            {
+              "type": "number",
+              "minimum": 4,
+              "maximum": 21
+            }
+          ],
+          "items": false,
+          "minItems": 2
+        }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "required": [
+        "title",
+        "body"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "pattern": "^[^<>\u0000-\u001f]+$"
+        },
+        "body": {
+          "type": "string",
+          "pattern": "^[^<>\u0000-\u001f]+$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "title",
+        "context",
+        "record"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "pattern": "^[^<>\u0000-\u001f]+$"
+        },
+        "context": {
+          "type": "string",
+          "pattern": "^[^<>\u0000-\u001f]+$"
+        },
+        "record": {
+          "type": "string",
+          "pattern": "^[^<>\u0000-\u001f]+$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "provinces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "cwt",
+          "legacyId",
+          "zh",
+          "en",
+          "th",
+          "region",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "cwt": {
+            "type": "string",
+            "pattern": "^[0-9]{2}$"
+          },
+          "legacyId": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "zh": {
+            "$ref": "#/$defs/text"
+          },
+          "en": {
+            "$ref": "#/$defs/text"
+          },
+          "th": {
+            "$ref": "#/$defs/text"
+          },
+          "region": {
+            "$ref": "#/$defs/reg"
+          },
+          "source": {
+            "$ref": "#/$defs/src"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "required": [
+        "type",
+        "features"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "FeatureCollection"
+          ]
+        },
+        "features": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "id",
+              "properties",
+              "geometry"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "Feature"
+                ]
+              },
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "properties": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "anchor",
+                  "source"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "anchor": {
+                    "$ref": "#/$defs/pair"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/src"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ],
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "Polygon"
+                        ]
+                      },
+                      "coordinates": {
+                        "$ref": "#/$defs/poly"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ],
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "MultiPolygon"
+                        ]
+                      },
+                      "coordinates": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "$ref": "#/$defs/poly"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "attendance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "idCardPopulation",
+          "churches",
+          "attenders",
+          "ratePct",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "idCardPopulation": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "churches": {
+            "$ref": "#/$defs/num"
+          },
+          "attenders": {
+            "$ref": "#/$defs/num"
+          },
+          "ratePct": {
+            "$ref": "#/$defs/pct"
+          },
+          "source": {
+            "$ref": "#/$defs/src"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "seats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "archdiocese",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "archdiocese": {
+            "type": "boolean"
+          },
+          "source": {
+            "$ref": "#/$defs/src"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "national": {
+      "type": "object",
+      "required": [
+        "year",
+        "catholicBuildings",
+        "protestantBuildings",
+        "source"
+      ],
+      "properties": {
+        "year": {
+          "$ref": "#/$defs/num"
+        },
+        "catholicBuildings": {
+          "$ref": "#/$defs/num"
+        },
+        "protestantBuildings": {
+          "$ref": "#/$defs/num"
+        },
+        "source": {
+          "$ref": "#/$defs/src"
+        }
+      },
+      "additionalProperties": false
+    },
+    "institutions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "province",
+          "tradition",
+          "category",
+          "zh",
+          "en",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^I[0-9]{3}$"
+          },
+          "province": {
+            "$ref": "#/$defs/id"
+          },
+          "tradition": {
+            "$ref": "#/$defs/tradition"
+          },
+          "category": {
+            "enum": [
+              "P",
+              "S",
+              "PS",
+              "K",
+              "H",
+              "C",
+              "U",
+              "T"
+            ]
+          },
+          "zh": {
+            "$ref": "#/$defs/text"
+          },
+          "en": {
+            "$ref": "#/$defs/text"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/src"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "zh",
+          "en",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/reg"
+          },
+          "zh": {
+            "$ref": "#/$defs/profile"
+          },
+          "en": {
+            "$ref": "#/$defs/profile"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/src"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "year",
+          "province",
+          "tradition",
+          "city",
+          "zh",
+          "en",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^H[0-9]{3}$"
+          },
+          "year": {
+            "$ref": "#/$defs/num"
+          },
+          "province": {
+            "$ref": "#/$defs/id"
+          },
+          "tradition": {
+            "$ref": "#/$defs/tradition"
+          },
+          "city": {
+            "$ref": "#/$defs/text"
+          },
+          "zh": {
+            "$ref": "#/$defs/copy"
+          },
+          "en": {
+            "$ref": "#/$defs/copy"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/src"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "towns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "en",
+          "lon",
+          "lat",
+          "dx",
+          "dy"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/text"
+          },
+          "en": {
+            "$ref": "#/$defs/text"
+          },
+          "lon": {
+            "type": "number",
+            "minimum": 96,
+            "maximum": 107
+          },
+          "lat": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 21
+          },
+          "dx": {
+            "type": "number"
+          },
+          "dy": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/src"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "url",
+          "zh",
+          "en",
+          "period",
+          "scope",
+          "terms",
+          "checked"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\"<>\\s]+$"
+          },
+          "zh": {
+            "$ref": "#/$defs/text"
+          },
+          "en": {
+            "$ref": "#/$defs/text"
+          },
+          "period": {
+            "$ref": "#/$defs/text"
+          },
+          "scope": {
+            "$ref": "#/$defs/text"
+          },
+          "terms": {
+            "enum": [
+              "pending",
+              "ODbL-1.0"
+            ]
+          },
+          "checked": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "provinces",
+    "boundary",
+    "attendance",
+    "seats",
+    "national",
+    "institutions",
+    "regions",
+    "events",
+    "towns",
+    "sources"
+  ]
+}

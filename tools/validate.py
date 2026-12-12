@@ -11,6 +11,10 @@ from shapely import coverage_is_valid
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
+    'land': 'data/geography/forest.json',
+    'population': 'data/population/registration.json',
+    'services': 'data/community-needs/services.json',
+    'economy': 'data/economy/gpp.json',
     'provinces': 'data/geography/provinces.json',
     'boundary': 'data/geography/provinces.geojson',
     'attendance': 'data/churches/attendance.json',
@@ -90,6 +94,12 @@ def check(d):
             if k=='events':
                 require(row['city'] in towns and shapes[row['province']].contains(towns[row['city']]),'town/province mismatch')
                 require(1567<=row['year']<2026,'extend timeline before adding years')
+    for layer in ('land','population','services'):
+        require(unique(d[layer])==ids,layer+' coverage')
+    require(all(0<=r['municipal']<=r['registered'] and r['registered']>0 for r in d['population']),'municipal denominator')
+    for year,status in ((2021,'revised'),(2022,'published'),(2023,'preliminary')):
+        year_rows=[r for r in d['economy'] if r['year']==year]
+        require(unique(year_rows)==ids and all(r['status']==status for r in year_rows),'time series incomplete')
     # Frozen public-only inputs: changes require an explicit manifest diff.
     manifest=read('governance/public-manifest.json')
     require(set(manifest)==set(FILES),'manifest coverage')

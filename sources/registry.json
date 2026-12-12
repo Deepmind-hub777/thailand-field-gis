@@ -421,5 +421,59 @@
     "scope": "Public directory or regional study",
     "terms": "pending",
     "checked": "2026-12-12"
+  },
+  "nso15": {
+    "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/Full/Statistical%20Yearbook%20Thailand%202025.pdf#page=77",
+    "zh": "泰国统计年鉴 2025 · 1.5 户籍人口与人口密度",
+    "en": "NSO 2025 · 1.5 Registration and density",
+    "period": "2024",
+    "scope": "DOPA · persons, persons/km² (published density)",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "nso16": {
+    "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/Full/Statistical%20Yearbook%20Thailand%202025.pdf#page=80",
+    "zh": "泰国统计年鉴 2025 · 1.6 市辖区登记人口",
+    "en": "NSO 2025 · 1.6 Municipal registration",
+    "period": "2024",
+    "scope": "DOPA · persons in municipal areas",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "nso510": {
+    "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/Full/Statistical%20Yearbook%20Thailand%202025.pdf#page=245",
+    "zh": "泰国统计年鉴 2025 · 5.10 现代药品销售许可证",
+    "en": "NSO 2025 · 5.10 Modern drug retail licences",
+    "period": "2025-03-17",
+    "scope": "Thai FDA · category ขย1, licences only, not sites",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "nso65": {
+    "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/Full/Statistical%20Yearbook%20Thailand%202025.pdf#page=257",
+    "zh": "泰国统计年鉴 2025 · 6.5 社会保障第33条参保人数",
+    "en": "NSO 2025 · 6.5 Section 33 insured persons",
+    "period": "2024",
+    "scope": "SSO · persons under Section 33 only",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "nso1014": {
+    "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/Full/Statistical%20Yearbook%20Thailand%202025.pdf#page=342",
+    "zh": "泰国统计年鉴 2025 · 10.14 当年价格府生产总值",
+    "en": "NSO 2025 · 10.14 Gross provincial product at current prices",
+    "period": "2021–2023",
+    "scope": "NESDC · million THB, THB per capita (projected population). 2021 revised, 2023 preliminary",
+    "terms": "pending",
+    "checked": "2026-12-12"
+  },
+  "nso214": {
+    "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/Full/Statistical%20Yearbook%20Thailand%202025.pdf#page=621",
+    "zh": "泰国统计年鉴 2025 · 21.4 森林面积占比",
+    "en": "NSO 2025 · 21.4 Forest cover",
+    "period": "2024",
+    "scope": "Royal Forest Department · percentage of provincial area",
+    "terms": "pending",
+    "checked": "2026-12-12"
   }
 }

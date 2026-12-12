@@ -578,6 +578,145 @@
         },
         "additionalProperties": false
       }
+    },
+    "land": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "year",
+          "forestPct",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "year": {
+            "const": 2024
+          },
+          "forestPct": {
+            "$ref": "#/$defs/pct"
+          },
+          "source": {
+            "const": "nso214"
+          }
+        }
+      }
+    },
+    "population": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "year",
+          "registered",
+          "density",
+          "municipal",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "year": {
+            "const": 2024
+          },
+          "registered": {
+            "$ref": "#/$defs/num"
+          },
+          "density": {
+            "type": "number",
+            "minimum": 0
+          },
+          "municipal": {
+            "$ref": "#/$defs/num"
+          },
+          "sources": {
+            "const": [
+              "nso15",
+              "nso16"
+            ]
+          }
+        }
+      }
+    },
+    "economy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "year",
+          "gppMillionBaht",
+          "perCapitaBaht",
+          "status",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "year": {
+            "enum": [
+              2021,
+              2022,
+              2023
+            ]
+          },
+          "gppMillionBaht": {
+            "$ref": "#/$defs/num"
+          },
+          "perCapitaBaht": {
+            "$ref": "#/$defs/num"
+          },
+          "status": {
+            "enum": [
+              "revised",
+              "published",
+              "preliminary"
+            ]
+          },
+          "source": {
+            "const": "nso1014"
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "licensedSales2025",
+          "insured332024",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "licensedSales2025": {
+            "$ref": "#/$defs/num"
+          },
+          "insured332024": {
+            "$ref": "#/$defs/num"
+          },
+          "sources": {
+            "const": [
+              "nso510",
+              "nso65"
+            ]
+          }
+        }
+      }
     }
   },
   "required": [
@@ -590,6 +729,10 @@
     "regions",
     "events",
     "towns",
-    "sources"
+    "sources",
+    "land",
+    "population",
+    "economy",
+    "services"
   ]
 }

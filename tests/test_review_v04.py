@@ -22,6 +22,26 @@ class Review(unittest.TestCase):
         ):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 d=copy.deepcopy(review_data()); change(d); check(d)
+    def test_moe_distinct_scope(self):
+        d=check(review_data())
+        m=d['moe']['provinces']
+        self.assertEqual(set(m),set(d['health']['provinces']))
+        self.assertEqual([sum(m.values()),m['TH-10'],m['TH-41'],m['TH-90']], [34856,945,921,701])
+        self.assertEqual(d['education']['country'],55030)
+
+    def test_moe_fail_closed(self):
+        for mutate in (
+            lambda m:m.update(scope='all-schools'),
+            lambda m:m.update(contact='synthetic'),
+            lambda m:m['provinces'].pop('TH-41'),
+            lambda m:m['provinces'].update({'TH-41':920,'TH-90':702}),
+            lambda m:m['provinces'].update({'TH-10':1425}),
+            lambda m:m['provinces'].update({'TH-41':True}),
+        ):
+            d=review_data()
+            mutate(d['moe'])
+            with self.assertRaises(ValueError):check(d)
+
     def test_build(self):
         h=render_review()
         for marker in ('religionProfile','officialServices','historyReading','regionalPilot'):

@@ -24,9 +24,11 @@ with sync_playwright() as pw:
   assert p.locator('.chooseArea select').count()==2
   p.locator('#tabs button').nth(1).click()
   assert p.locator('#officialServices').count()==1
+  assert p.locator('#moeCount').inner_text()=='34,856'
   assert '174,336' in p.locator('#officialServices').inner_text()
   assert '55,030' in p.locator('#officialServices').inner_text()
   p.locator('#filters select').last.select_option('TH-90')
+  assert p.locator('#moeCount').inner_text()=='701'
   assert '4,035' in p.locator('#officialServices').inner_text()
   assert '55,030' in p.locator('#officialServices').inner_text()
   assert 'Selected Catholic and Protestant institutions' in p.locator('#aside').inner_text()

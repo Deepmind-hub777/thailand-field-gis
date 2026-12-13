@@ -24,7 +24,21 @@
     "url": "https://catalog.moe.go.th/dataset/dataset-15_37",
     "locator": "Academic year 2568 workbook",
     "publisher": "Thailand MOE",
-    "scope": "province, level and jurisdiction; candidate, no values imported",
+    "scope": "MOE original workbook not directly obtained. A verified subset uses the GD mirror separately.",
     "reuse": "catalogue lists Open Data Common; verify resource and aggregation before release"
+  },
+  "moe-gd-2568": {
+    "url": "https://gdcatalog.go.th/dataset/gdpublish-dataset-15_37/resource/7415bd20-ff4c-4401-8c20-54a2da148c35",
+    "locator": "2025-06-10, GD DataStore, school68.xlsx source ID 6a4e41b3-7180-4a1f-86b3-a918165752fe",
+    "publisher": "Thailand MOE via Government Data Catalog",
+    "scope": "77 provinces, distinct codes under five MOE agencies only. Reviewed 2026-12-13.",
+    "reuse": "Open Data Common listed without specific license URI. Release review pending."
+  },
+  "moe-brief-2568": {
+    "url": "https://bict.moe.go.th/wp-content/uploads/2025/11/%E0%B8%AA%E0%B8%96%E0%B8%B4%E0%B8%95%E0%B8%B4-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%A2%E0%B9%88%E0%B8%AD-2568.pdf",
+    "locator": "2025 Educational Statistics in Brief, table 1, 2025-06-10",
+    "publisher": "Office of the Permanent Secretary, Thailand MOE",
+    "scope": "All agencies 55628. MOE subtotal 34856. Verified 2026-12-13.",
+    "reuse": "Public summary. Release review pending."
   }
 }

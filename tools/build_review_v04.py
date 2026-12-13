@@ -89,6 +89,9 @@ def render_review():
     once('    compareFilters();','    compareFilters(); if(!regionReference)$("filters").insertAdjacentHTML("beforeend",refButton());')
     once('$("hint").textContent = tr("selectAOnTheMapPickB");',
          '$("hint").textContent = regionReference?tr("selectAProvinceForDetailsDragAfter"):tr("selectAOnTheMapPickB");')
+    # The inline scrollTo in the frozen v0.3 shell resolves to the button on Android.
+    once('<section>', '<section id="map-panel" tabindex="-1">')
+    once('onclick="scrollTo(0, 0)"', 'type="button" aria-controls="map-panel"')
     # Directory filters must not silently change the selected geographic scope.
     once("cat=this.value;prov='';render()", "cat=this.value;render()")
     once("den=+this.value;prov='';render()", "den=+this.value;if(tab!==1)prov='';render()")

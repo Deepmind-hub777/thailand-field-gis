@@ -1,6 +1,10 @@
 # CMI-GIS-003｜区域分类与公共服务底座 v0.4 候选
 **日期：2026-12-13（曼谷） · 候选，不是 Pages 部署。** 基线：CMI-GIS-002 候选提交 `c83313dbf63b9e1f7843a94eb67899798d879f44`。保留原 `index.html` 和既有五栏；新功能通过单独的离线构建预览。
 
+## 2026-12-13 移动端修订
+
+OnePlus 12 反馈的页尾“回到地图”无响应问题已在离线候选修复。重新生成 HTML 后，用下方触屏回归命令核验。原 6bc2a7b 下载副本不会自动更新。正式站入口未改。
+
 ## 2026-12-13 续接核验
 
 继承提交 4c01c40。新增两项独立查阅功能，见 [审计与测试记录](CMI-GIS-003-verification.zh-CN.md) 和 [教育口径对账](CMI-GIS-003-education.zh-CN.md)。本段优先于下方基线记录。
@@ -29,6 +33,7 @@ python tools/build.py --check
 python tools/build_review_v04.py /tmp/CMI-GIS-v04-review.html
 # 使用已安装的 Chromium，或安装 Playwright 的 Chromium 后不设 CHROME_BIN：
 python tests/browser_review_v04.py /tmp/CMI-GIS-v04-review.html
+python tests/browser_back_to_map.py /tmp/CMI-GIS-v04-review.html
 python tests/browser.py
 python tests/browser.py /tmp/CMI-GIS-v04-review.html
 # 联网复核政府目录字段与教育部简报控制数

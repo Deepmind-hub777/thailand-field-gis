@@ -48,3 +48,10 @@ function regionalPilot(){
  ];
  return '<div id="regionalPilot" class="card review-card"><h2>'+ (isan?reviewCopy('伊森概况 · 试读','Isan profile · pilot'):reviewCopy('泰国概况 · 试读','Thailand profile · pilot'))+'</h2>'+ points.map(([h,p])=>'<h3>'+h+'</h3><p>'+p+'</p>').join('')+'<small>'+L('https://omf.org/east-asia/thailand/','OMF')+' · '+L('https://www.lonelyplanet.com/articles/guide-to-visiting-thailand','Lonely Planet')+' · '+L(reviewDb.sources[reviewDb.religion.source].url,'NSO')+'</small></div>';
 }
+
+// Return to the map without re-rendering, resetting zoom, or changing the file URL.
+$("backtop").addEventListener("click", () => {
+  const panel = $("map-panel");
+  panel.focus({preventScroll: true});
+  panel.scrollIntoView({block: "start", inline: "nearest"});
+});

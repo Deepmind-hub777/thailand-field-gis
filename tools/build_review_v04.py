@@ -13,12 +13,24 @@ def check(d):
     base={r['id']:r['region'] for r in read('data/geography/provinces.json')}
     t=d['taxonomy']
     require(set(d)=={'moe','taxonomy','religion','health','education','sources'},'Review input whitelist')
-    require(set(t)=={'systems','links'} and set(t['systems'])=={'study','nso2018'},'Taxonomy keys')
-    for k, groups in [('study',set(base.values())),('nso2018',{'northern','northeastern','central-ex-bangkok','bangkok','southern'})]:
+    require(set(t)=={'systems','links'} and set(t['systems'])=={'study','nso2018','nsoReg2020'},'Taxonomy keys')
+    for k, groups in [('study',set(base.values())),('nsoReg2020',set('12345')),('nso2018',{'northern','northeastern','central-ex-bangkok','bangkok','southern'})]:
         system=t['systems'][k]
         require(set(system)=={'vintage','membership','regions'} and set(system['regions'])==groups,'Region vocabulary')
         require(all(isinstance(v,list) and len(v)==2 and all(isinstance(s,str) and re.fullmatch(r'[^<>@/]{1,60}',s) for s in v) for v in system['regions'].values()),'Region label')
-    require(t['links']=={k:({'study':v,'nso2018':'bangkok'} if k=='TH-10' else {'study':v}) for k,v in base.items()},'Unverified province crosswalk')
+    # NSO 2020 p.58. Reference classification only. No automatic backcast to 2018.
+    codes={
+        '1':'10',
+        '2':'11 12 13 73 74 14 15 16 17 18 19 20 21 22 23 24 25 26 27 70 71 72 75 76 77',
+        '3':'50 51 52 53 54 55 56 57 58 60 61 62 63 64 65 66 67',
+        '4':'30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49',
+        '5':'80 81 82 83 84 85 86 90 91 92 93 94 95 96'
+    }
+    ref={'TH-'+c:g for g,values in codes.items() for c in values.split()}
+    require(set(ref)==set(base),'NSO code coverage')
+    expected={k:{'study':v,'nsoReg2020':ref[k]} for k,v in base.items()}
+    expected['TH-10']['nso2018']='bangkok'
+    require(t['links']==expected,'Unverified province crosswalk')
     h=d['health']; require(set(h)=={'source','year','scope','provinces'} and h['source']=='moph2024-health' and h['year']==2024 and h['scope']=='all-77-provinces-inpatient-facilities','Health scope')
     require(set(h['provinces'])==set(base),'Health coverage')
     require(all(isinstance(r,list) and len(r)==2 and all(type(x) is int and x>=0 for x in r) for r in h['provinces'].values()),'Health fields')
@@ -36,7 +48,7 @@ def check(d):
     rows=q['rows']; require(set(rows)=={'country',*t['systems']['nso2018']['regions']},'No religion below survey region')
     require(all(isinstance(v,list) and len(v)==4 and all(type(x) is int and x>=0 for x in v) and v[0]>0 and sum(v[1:])<=v[0] for v in rows.values()),'Religion fields')
     require(rows['country'][3]==767624 and sum(v[3] for k,v in rows.items() if k!='country')==767623,'Retain published 1-person discrepancy')
-    allowed={'moe-gd-2568':'gdcatalog.go.th','moe-brief-2568':'bict.moe.go.th','nso2018-religion':'www.nso.go.th','moph2024-health':'spd.moph.go.th','nso2026-yearbook-education':'www.nso.go.th','moe-provincial-candidate':'catalog.moe.go.th'}
+    allowed={'nso-reg-2020':'catalogapi.nso.go.th','moe-gd-2568':'gdcatalog.go.th','moe-brief-2568':'bict.moe.go.th','nso2018-religion':'www.nso.go.th','moph2024-health':'spd.moph.go.th','nso2026-yearbook-education':'www.nso.go.th','moe-provincial-candidate':'catalog.moe.go.th'}
     from urllib.parse import urlparse
     require(set(d['sources'])==set(allowed),'Review source registry')
     for k,v in d['sources'].items():
@@ -54,17 +66,38 @@ def render_review():
         require(html.count(before)==1,'Review integration anchor: '+before[:80])
         html=html.replace(before,after,1)
     db=encode(check(review_data()))
-    extension=source('interface/review-v04.js')
+    extension=source('interface/review-v04.js')+'\n'+source('interface/statistical-regions.js')
     css=source('interface/review-v04.css')
     require('</script' not in extension.lower() and '</style' not in css.lower(),'Unexpected markup')
     once('function paintContent() {','const reviewDb='+db+';\n'+extension+'\nfunction paintContent() {')
-    once('return overview + comparison + metrics + sources;','return overview + comparison + religionReview() + metrics + sources;')
+    once('return overview + comparison + metrics + sources;','return overview + comparison + metrics + sources + religionReview();')
     once('$("aside").innerHTML = html;','$("aside").innerHTML = (tab===1?publicServicesReview():tab===2?historicalReadingReview():tab===3?regionalPilot():"") + html;')
     once('机构名录 · 府级汇总','天主教与新教机构选录 · 府级汇总')
     once('DIRECTORY · PROVINCIAL TOTALS','Selected Catholic and Protestant institutions')
     once('已收录机构 · 数字为府内条目数','教会背景机构选录 · 数字为府内条目数')
-    html=html.replace('研习版 0.3','研习版 0.4 · 候选')
-    html=re.sub(r'(Field GIS[^"\\]*?)0\.3(?=")',r'\g<1>0.4 · Candidate',html,count=1)
+    hooks={
+        'compareFilters()':'if(regionReference){refFilters();return;}',
+        'compareLegend()':'if(regionReference)return refLegend();',
+        'colorFor(id)':'if(regionReference)return regColours[regCode(id)];',
+        'formatStat(id, k)':'if(regionReference && tab===4)return regTitle(regCode(id));',
+        'compareMarks(rows, scale)':'if(regionReference)return refMarker(scale);',
+        'compareContent()':'if(regionReference)return refPanel();',
+    }
+    for name,hook in hooks.items():
+        signature='function '+name+' {'
+        once(signature,signature+'\n  '+hook)
+    once('    compareFilters();','    compareFilters(); if(!regionReference)$("filters").insertAdjacentHTML("beforeend",refButton());')
+    once('$("hint").textContent = tr("selectAOnTheMapPickB");',
+         '$("hint").textContent = regionReference?tr("selectAProvinceForDetailsDragAfter"):tr("selectAOnTheMapPickB");')
+    # Directory filters must not silently change the selected geographic scope.
+    once("cat=this.value;prov='';render()", "cat=this.value;render()")
+    once("den=+this.value;prov='';render()", "den=+this.value;if(tab!==1)prov='';render()")
+    once('      prov = "";\n      $("filters").querySelectorAll("select")[2].value = "";','')
+    for locale,version in [('en','0.4 · Candidate'),('zh','0.4 · 候选')]:
+        messages=read('i18n/'+locale+'.json')
+        for key in ['cmiFieldGis03','cmiThailandFieldGis03Works']:
+            old=messages[key]
+            once(encode(old),encode(old.replace('0.3',version)))
     once('</style>',css+'\n</style>')
     return html
 

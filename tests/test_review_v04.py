@@ -42,6 +42,35 @@ class Review(unittest.TestCase):
             mutate(d['moe'])
             with self.assertRaises(ValueError):check(d)
 
+    def test_reg_2020_is_not_a_2018_assignment(self):
+        from collections import Counter
+        links=check(review_data())['taxonomy']['links']
+        self.assertEqual(Counter(link['nsoReg2020'] for link in links.values()),
+                         {'1':1,'2':25,'3':17,'4':20,'5':14})
+        self.assertEqual({key for key,link in links.items() if 'nso2018' in link},{'TH-10'})
+        for cwt in ('11','12','13','73','74'):
+            self.assertEqual(links['TH-'+cwt]['nsoReg2020'],'2')
+        self.assertEqual(links['TH-41']['nsoReg2020'],'4')
+        for change in (
+            lambda t:t['links']['TH-10'].update(nsoReg2020='2'),
+            lambda t:t['links']['TH-11'].update(nsoReg2020='1'),
+            lambda t:t['links']['TH-41'].update(nso2018='northeastern'),
+            lambda t:t['systems']['nsoReg2020'].update(vintage='2018'),
+            lambda t:t['links']['TH-41'].pop('nsoReg2020'),
+        ):
+            d=review_data()
+            change(d['taxonomy'])
+            with self.assertRaises(ValueError):check(d)
+
+    def test_unchanged_totals_do_not_allow_edits(self):
+        d=review_data()
+        d['health']['provinces']['TH-41'][1]+=1
+        d['health']['provinces']['TH-90'][1]-=1
+        with self.assertRaises(ValueError):check(d)
+        d=review_data()
+        d['sources']['moe-gd-2568']['url']+='-unreviewed'
+        with self.assertRaises(ValueError):check(d)
+
     def test_build(self):
         h=render_review()
         for marker in ('religionProfile','officialServices','historyReading','regionalPilot'):

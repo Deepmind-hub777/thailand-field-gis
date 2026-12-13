@@ -40,5 +40,12 @@
     "publisher": "Office of the Permanent Secretary, Thailand MOE",
     "scope": "All agencies 55628. MOE subtotal 34856. Verified 2026-12-13.",
     "reuse": "Public summary. Release review pending."
+  },
+  "nso-reg-2020": {
+    "publisher": "Thailand NSO",
+    "url": "https://catalogapi.nso.go.th/api/doc/BSS_14_20707_8.pdf#page=58",
+    "locator": "2020 business trade and services survey, Tabulation & Report Specification, PDF p.58. Checked 2026-12-13.",
+    "scope": "5 REG codes, 77 CWT codes. Separate from the 2018 household survey.",
+    "reuse": "Public code list. Redistribution review pending."
   }
 }

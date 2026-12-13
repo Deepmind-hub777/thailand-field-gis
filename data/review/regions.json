@@ -47,240 +47,343 @@
           "Southern"
         ]
       }
+    },
+    "nsoReg2020": {
+      "vintage": "2020",
+      "membership": "complete",
+      "regions": {
+        "1": [
+          "曼谷",
+          "Bangkok"
+        ],
+        "2": [
+          "中部（不含曼谷）",
+          "Central (excluding Bangkok)"
+        ],
+        "3": [
+          "北部",
+          "Northern"
+        ],
+        "4": [
+          "东北部（伊森）",
+          "Northeastern (Isan)"
+        ],
+        "5": [
+          "南部",
+          "Southern"
+        ]
+      }
     }
   },
   "links": {
     "TH-37": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-15": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-10": {
       "study": "central",
-      "nso2018": "bangkok"
+      "nso2018": "bangkok",
+      "nsoReg2020": "1"
     },
     "TH-38": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-31": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-24": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-18": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-36": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-22": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-50": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-57": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-20": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-86": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-46": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-62": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-71": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-40": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-81": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-52": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-51": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-42": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-16": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-58": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-44": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-49": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-26": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-73": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-48": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-30": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-60": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-80": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-55": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-96": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-39": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-43": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-12": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-13": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-94": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-82": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-93": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-56": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-67": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-76": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-66": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-65": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-54": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-83": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-25": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-77": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-85": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-70": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-21": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-45": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-27": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-47": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-11": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-74": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-75": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-19": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-91": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-14": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-33": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-17": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-90": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-64": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-72": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-84": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-32": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-63": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-92": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-23": {
-      "study": "central"
+      "study": "central",
+      "nsoReg2020": "2"
     },
     "TH-34": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-41": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     },
     "TH-61": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-53": {
-      "study": "north"
+      "study": "north",
+      "nsoReg2020": "3"
     },
     "TH-95": {
-      "study": "south"
+      "study": "south",
+      "nsoReg2020": "5"
     },
     "TH-35": {
-      "study": "isan"
+      "study": "isan",
+      "nsoReg2020": "4"
     }
   }
 }

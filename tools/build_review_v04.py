@@ -89,6 +89,17 @@ def render_review():
     once('    compareFilters();','    compareFilters(); if(!regionReference)$("filters").insertAdjacentHTML("beforeend",refButton());')
     once('$("hint").textContent = tr("selectAOnTheMapPickB");',
          '$("hint").textContent = regionReference?tr("selectAProvinceForDetailsDragAfter"):tr("selectAOnTheMapPickB");')
+    # Give the shortcut a distinct destination even when South is already selected.
+    once('btn(tr("southernFocus"), "scope(3)")', 'btn(tr("southernFocus"), "showSouthernComparison()")')
+    once('"<h3>" +\n              tr("fiveSouthernProvinces")',
+         '"<h3 id=south-comparison tabindex=-1>" +\n              tr("fiveSouthernProvinces")')
+    for lang, shortcut, heading in [
+        ('zh', '查看泰南五府对比', '泰南五府对比'),
+        ('en', 'Compare 5 southern provinces', 'Five southern provinces')
+    ]:
+        labels = read('i18n/'+lang+'.json')
+        for key, value in [('southernFocus',shortcut), ('fiveSouthernProvinces',heading)]:
+            once(encode(key)+':'+encode(labels[key]), encode(key)+':'+encode(value))
     # The inline scrollTo in the frozen v0.3 shell resolves to the button on Android.
     once('<section>', '<section id="map-panel" tabindex="-1">')
     once('onclick="scrollTo(0, 0)"', 'type="button" aria-controls="map-panel"')

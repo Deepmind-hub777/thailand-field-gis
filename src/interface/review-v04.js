@@ -55,3 +55,11 @@ $("backtop").addEventListener("click", () => {
   panel.focus({preventScroll: true});
   panel.scrollIntoView({block: "start", inline: "nearest"});
 });
+
+// The existing South filter changes the map, but the comparison is below it on phones.
+function showSouthernComparison() {
+  if (reg !== 3) scope(3);
+  const heading = $("south-comparison");
+  heading.focus({preventScroll: true});
+  heading.closest(".card").scrollIntoView({block: "center", inline: "nearest"});
+}

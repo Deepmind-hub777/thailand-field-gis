@@ -1,9 +1,10 @@
 """Local Chromium regression. No external requests or credentials required."""
 import os
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-URL = (Path(__file__).resolve().parents[1] / 'index.html').as_uri()
+URL = (Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1] / 'index.html').as_uri()
 
 
 def exercise(browser, width, height):
@@ -114,9 +115,9 @@ def exercise(browser, width, height):
     at('#tabs button').nth(2).click()
     slider=at('input[type=range]')
     slider.press('Home')
-    assert at('#aside details').count() == 3
+    assert at('#aside .entries details').count() == 3
     slider.press('End')
-    assert at('#aside details').count() == 30
+    assert at('#aside .entries details').count() == 30
     at('#filters input[type=checkbox]').uncheck()
     assert js('historyList().every(e=>e[0]>=2020)')
     at('#filters button').first.click()

@@ -1,0 +1,30 @@
+{
+  "nso2018-religion": {
+    "url": "https://www.nso.go.th/nsoweb/storage/survey_detail/2023/20230501053015_16851.pdf#page=77",
+    "locator": "Table 1",
+    "publisher": "Thailand NSO",
+    "scope": "household sample, all ages",
+    "reuse": "public citation; release review pending"
+  },
+  "moph2024-health": {
+    "url": "https://spd.moph.go.th/wp-content/uploads/2025/07/Report-Health-Resource-2024.pdf#page=30",
+    "locator": "Table 2, PDF pp.30–35",
+    "publisher": "Thailand MOPH",
+    "scope": "province, facilities with inpatient beds and beds",
+    "reuse": "public statistics; release review pending"
+  },
+  "nso2026-yearbook-education": {
+    "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2026_webPage/File_SYB/2026/Full/Statistical_Yearbook_Thailand_2026.pdf#page=174",
+    "locator": "Table 3.2, 2024 columns",
+    "publisher": "Thailand NSO",
+    "scope": "formal institutions; Bangkok and all other provinces",
+    "reuse": "NSO policy attribution; table scope and underlying rights need release sign-off"
+  },
+  "moe-provincial-candidate": {
+    "url": "https://catalog.moe.go.th/dataset/dataset-15_37",
+    "locator": "Academic year 2568 workbook",
+    "publisher": "Thailand MOE",
+    "scope": "province, level and jurisdiction; candidate, no values imported",
+    "reuse": "catalogue lists Open Data Common; verify resource and aggregation before release"
+  }
+}

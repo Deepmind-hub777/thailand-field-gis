@@ -1,0 +1,11 @@
+.review-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.review-table th,.review-table td{padding:7px 3px;text-align:right;border-bottom:1px solid #dce7e0;overflow-wrap:anywhere}
+.review-table th:first-child{text-align:left;width:35%}
+.review-table thead th{color:#264f48}
+.review-gap{margin-top:13px}
+.review-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.review-numbers.education{grid-template-columns:repeat(3,minmax(0,1fr))}
+.review-numbers div{padding:8px;background:#eef5ef;border-radius:9px}
+.review-numbers b,.review-numbers small{display:block}
+.review-card summary{min-height:29px}
+@media(max-width:380px){.review-table{font-size:11px}.review-card{padding:13px}.review-numbers div{padding:5px}}

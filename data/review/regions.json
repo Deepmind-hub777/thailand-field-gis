@@ -1,0 +1,286 @@
+{
+  "systems": {
+    "study": {
+      "vintage": "v0.3",
+      "membership": "complete",
+      "regions": {
+        "north": [
+          "泰北",
+          "North"
+        ],
+        "isan": [
+          "伊森",
+          "Isan"
+        ],
+        "central": [
+          "中部（含曼谷）",
+          "Central (including Bangkok)"
+        ],
+        "south": [
+          "南部",
+          "South"
+        ]
+      }
+    },
+    "nso2018": {
+      "vintage": "2018",
+      "membership": "partial",
+      "regions": {
+        "northern": [
+          "北部",
+          "Northern"
+        ],
+        "northeastern": [
+          "东北部（伊森）",
+          "Northeastern (Isan)"
+        ],
+        "central-ex-bangkok": [
+          "中部（不含曼谷）",
+          "Central (excluding Bangkok)"
+        ],
+        "bangkok": [
+          "曼谷",
+          "Bangkok"
+        ],
+        "southern": [
+          "南部",
+          "Southern"
+        ]
+      }
+    }
+  },
+  "links": {
+    "TH-37": {
+      "study": "isan"
+    },
+    "TH-15": {
+      "study": "central"
+    },
+    "TH-10": {
+      "study": "central",
+      "nso2018": "bangkok"
+    },
+    "TH-38": {
+      "study": "isan"
+    },
+    "TH-31": {
+      "study": "isan"
+    },
+    "TH-24": {
+      "study": "central"
+    },
+    "TH-18": {
+      "study": "central"
+    },
+    "TH-36": {
+      "study": "isan"
+    },
+    "TH-22": {
+      "study": "central"
+    },
+    "TH-50": {
+      "study": "north"
+    },
+    "TH-57": {
+      "study": "north"
+    },
+    "TH-20": {
+      "study": "central"
+    },
+    "TH-86": {
+      "study": "south"
+    },
+    "TH-46": {
+      "study": "isan"
+    },
+    "TH-62": {
+      "study": "north"
+    },
+    "TH-71": {
+      "study": "central"
+    },
+    "TH-40": {
+      "study": "isan"
+    },
+    "TH-81": {
+      "study": "south"
+    },
+    "TH-52": {
+      "study": "north"
+    },
+    "TH-51": {
+      "study": "north"
+    },
+    "TH-42": {
+      "study": "isan"
+    },
+    "TH-16": {
+      "study": "central"
+    },
+    "TH-58": {
+      "study": "north"
+    },
+    "TH-44": {
+      "study": "isan"
+    },
+    "TH-49": {
+      "study": "isan"
+    },
+    "TH-26": {
+      "study": "central"
+    },
+    "TH-73": {
+      "study": "central"
+    },
+    "TH-48": {
+      "study": "isan"
+    },
+    "TH-30": {
+      "study": "isan"
+    },
+    "TH-60": {
+      "study": "north"
+    },
+    "TH-80": {
+      "study": "south"
+    },
+    "TH-55": {
+      "study": "north"
+    },
+    "TH-96": {
+      "study": "south"
+    },
+    "TH-39": {
+      "study": "isan"
+    },
+    "TH-43": {
+      "study": "isan"
+    },
+    "TH-12": {
+      "study": "central"
+    },
+    "TH-13": {
+      "study": "central"
+    },
+    "TH-94": {
+      "study": "south"
+    },
+    "TH-82": {
+      "study": "south"
+    },
+    "TH-93": {
+      "study": "south"
+    },
+    "TH-56": {
+      "study": "north"
+    },
+    "TH-67": {
+      "study": "north"
+    },
+    "TH-76": {
+      "study": "central"
+    },
+    "TH-66": {
+      "study": "north"
+    },
+    "TH-65": {
+      "study": "north"
+    },
+    "TH-54": {
+      "study": "north"
+    },
+    "TH-83": {
+      "study": "south"
+    },
+    "TH-25": {
+      "study": "central"
+    },
+    "TH-77": {
+      "study": "central"
+    },
+    "TH-85": {
+      "study": "south"
+    },
+    "TH-70": {
+      "study": "central"
+    },
+    "TH-21": {
+      "study": "central"
+    },
+    "TH-45": {
+      "study": "isan"
+    },
+    "TH-27": {
+      "study": "central"
+    },
+    "TH-47": {
+      "study": "isan"
+    },
+    "TH-11": {
+      "study": "central"
+    },
+    "TH-74": {
+      "study": "central"
+    },
+    "TH-75": {
+      "study": "central"
+    },
+    "TH-19": {
+      "study": "central"
+    },
+    "TH-91": {
+      "study": "south"
+    },
+    "TH-14": {
+      "study": "central"
+    },
+    "TH-33": {
+      "study": "isan"
+    },
+    "TH-17": {
+      "study": "central"
+    },
+    "TH-90": {
+      "study": "south"
+    },
+    "TH-64": {
+      "study": "north"
+    },
+    "TH-72": {
+      "study": "central"
+    },
+    "TH-84": {
+      "study": "south"
+    },
+    "TH-32": {
+      "study": "isan"
+    },
+    "TH-63": {
+      "study": "north"
+    },
+    "TH-92": {
+      "study": "south"
+    },
+    "TH-23": {
+      "study": "central"
+    },
+    "TH-34": {
+      "study": "isan"
+    },
+    "TH-41": {
+      "study": "isan"
+    },
+    "TH-61": {
+      "study": "north"
+    },
+    "TH-53": {
+      "study": "north"
+    },
+    "TH-95": {
+      "study": "south"
+    },
+    "TH-35": {
+      "study": "isan"
+    }
+  }
+}

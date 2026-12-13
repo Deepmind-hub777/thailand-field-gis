@@ -12,6 +12,6 @@ Use the link above for the current version. Switch languages in the upper right.
 - 研习区、2018 年宗教调查区和 2020 年统计区分别呈现。2018 年宗教比例不推算到各府。2025 年教育数字仅含教育部所属五类机构。
 - 资料供研习参考。年份、覆盖范围和来源见各图层。引用时请列出原始出处。各项资料保留各自的使用条件。
 
-[Sources and build files](https://github.com/Deepmind-hub777/thailand-field-gis/tree/863eaa462e38f70d82d85b25cd07b8b42f440906) · [核验记录](https://github.com/Deepmind-hub777/thailand-field-gis/blob/863eaa462e38f70d82d85b25cd07b8b42f440906/docs/CMI-GIS-003-verification.zh-CN.md)
+[Sources and build files](https://github.com/Deepmind-hub777/thailand-field-gis/tree/4486bcf1ad54ffbde53d934d695ebb3f57b7cba0) · [核验记录](https://github.com/Deepmind-hub777/thailand-field-gis/blob/4486bcf1ad54ffbde53d934d695ebb3f57b7cba0/docs/CMI-GIS-003-verification.zh-CN.md)
 
-[Adapted province boundaries (GeoJSON)](https://github.com/Deepmind-hub777/thailand-field-gis/blob/863eaa462e38f70d82d85b25cd07b8b42f440906/data/geography/provinces.geojson) · geoBoundaries THA ADM1 2017 · © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) / Wambacher · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Other sources retain their own terms.
+[Adapted province boundaries (GeoJSON)](https://github.com/Deepmind-hub777/thailand-field-gis/blob/4486bcf1ad54ffbde53d934d695ebb3f57b7cba0/data/geography/provinces.geojson) · geoBoundaries THA ADM1 2017 · © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) / Wambacher · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Other sources retain their own terms.

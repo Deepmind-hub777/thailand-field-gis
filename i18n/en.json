@@ -44,7 +44,7 @@
   "era": "Era",
   "cumulative": "Cumulative",
   "thailandMissionAtlas": "Thailand Mission Atlas",
-  "cmiFieldGis03": "CMI　/　FIELD GIS　·　0.3",
+  "atlasVersion": "0.3",
   "n": "N",
   "churchesInstitutionsHistoryPeoplesChurchesCompare": [
     "Churches",
@@ -112,7 +112,7 @@
   "mapGuideCoverageAndSources": "Map guide, coverage and sources",
   "thisStudyUsesFourRegionsTheNorth": "This study uses four regions. The North includes the lower North. Central includes Bangkok, the East and the West. Regional rates divide total attendance by total ID-card population. The eSTAR snapshot was retrieved on December 12, 2026. Reporting dates can vary. Attendance is not baptismal membership.",
   "allMapsUseModernBoundariesHistoricalMarkers": "All maps use modern boundaries. Historical markers approximate towns. Blank areas indicate missing entries. The community profiles are qualitative, not ethnic population or church density maps. External sources retain their original languages.",
-  "cmiThailandFieldGis03Works": "CMI Thailand · Field GIS 0.3　|　Works offline. Source links require internet access.",
+  "atlasFooter": "0.3　|　Works offline. Source links require internet access.",
   "forestCover": "Forest cover",
   "registeredResidents": "Registered residents",
   "densityPeopleKm": "Density · people/km²",

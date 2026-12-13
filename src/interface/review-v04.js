@@ -1,4 +1,4 @@
-/* CMI-GIS offline review layer; all data below are broad public aggregates. */
+/* Atlas offline review layer; all data below are broad public aggregates. */
 const reviewCopy=(zh,english)=>en?english:zh;
 const reviewedReligion = Object.entries(reviewDb.religion.rows).map(([key,row])=>[
   ...(key==='country'?['全国','Thailand']:reviewDb.taxonomy.systems.nso2018.regions[key]), ...row

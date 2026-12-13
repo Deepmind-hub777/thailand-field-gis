@@ -136,7 +136,7 @@ function filters() {
 function render() {
   document.documentElement.lang = en ? "en" : "zh-CN";
   document.title = $("title").textContent = tr("thailandMissionAtlas");
-  $("brand").textContent = tr("cmiFieldGis03");
+  $("brand").textContent = tr("atlasVersion");
   $("lang").textContent = tr("languageSwitch");
   $("north").innerHTML = tr("n") + "<br><b>▲</b>";
   $("tabs").innerHTML = tr("churchesInstitutionsHistoryPeoplesChurchesCompare")

@@ -44,7 +44,7 @@
   "era": "年代",
   "cumulative": "累计",
   "thailandMissionAtlas": "泰国宣教地理信息系统",
-  "cmiFieldGis03": "CMI　/　泰国工场　·　研习版 0.3",
+  "atlasVersion": "0.3",
   "n": "北",
   "churchesInstitutionsHistoryPeoplesChurchesCompare": [
     "教会分布",
@@ -112,7 +112,7 @@
   "mapGuideCoverageAndSources": "读图方法、统计范围与资料",
   "thisStudyUsesFourRegionsTheNorth": "四区为研习分组，泰北含下北部，中部合并曼谷、东部和西部。区域聚会人口占比按聚会人数合计除以持身份证人口合计计算。eSTAR 数据为 2026 年 12 月 12 日读取快照，调查日期可能不同，未实时同步。聚会人数不等于受洗人数。",
   "allMapsUseModernBoundariesHistoricalMarkers": "采用现代府界。历史标记为城市附近，未复原历史疆界。空白表示本版未收录。族群部分为定性选例，未绘制族群人口或教会密度。语言切换适用于本页，外部文献保留原文。",
-  "cmiThailandFieldGis03Works": "CMI 泰国工场 · 地理研习版 0.3　｜　离线浏览，原文链接需联网",
+  "atlasFooter": "0.3　｜　离线浏览，原文链接需联网",
   "forestCover": "森林覆盖率",
   "registeredResidents": "户籍人口",
   "densityPeopleKm": "人口密度 · 人/km²",

@@ -302,5 +302,5 @@ function footer() {
     " · " +
     sourceLink("cwt") +
     "</details>" +
-    tr("cmiThailandFieldGis03Works");
+    tr("atlasFooter");
 }

@@ -65,6 +65,17 @@ def render_review():
         nonlocal html
         require(html.count(before)==1,'Review integration anchor: '+before[:80])
         html=html.replace(before,after,1)
+    for locale,version in [('en','0.4 · Candidate'),('zh','0.4 · 候选')]:
+        messages=read('i18n/'+locale+'.json')
+        # Both languages share a version label, so update each language as a unit.
+        updated = messages.copy()
+        if locale == 'zh':
+            updated['southernFocus'], updated['fiveSouthernProvinces'] = '查看泰南五府对比', '泰南五府对比'
+        else:
+            updated['southernFocus'] = 'Compare 5 southern provinces'
+        for key in ['atlasVersion', 'atlasFooter']:
+            updated[key] = updated[key].replace('0.3', version)
+        once(encode(messages), encode(updated))
     db=encode(check(review_data()))
     extension=source('interface/review-v04.js')+'\n'+source('interface/statistical-regions.js')
     css=source('interface/review-v04.css')
@@ -93,13 +104,6 @@ def render_review():
     once('btn(tr("southernFocus"), "scope(3)")', 'btn(tr("southernFocus"), "showSouthernComparison()")')
     once('"<h3>" +\n              tr("fiveSouthernProvinces")',
          '"<h3 id=south-comparison tabindex=-1>" +\n              tr("fiveSouthernProvinces")')
-    for lang, shortcut, heading in [
-        ('zh', '查看泰南五府对比', '泰南五府对比'),
-        ('en', 'Compare 5 southern provinces', 'Five southern provinces')
-    ]:
-        labels = read('i18n/'+lang+'.json')
-        for key, value in [('southernFocus',shortcut), ('fiveSouthernProvinces',heading)]:
-            once(encode(key)+':'+encode(labels[key]), encode(key)+':'+encode(value))
     # The inline scrollTo in the frozen v0.3 shell resolves to the button on Android.
     once('<section>', '<section id="map-panel" tabindex="-1">')
     once('onclick="scrollTo(0, 0)"', 'type="button" aria-controls="map-panel"')
@@ -107,11 +111,6 @@ def render_review():
     once("cat=this.value;prov='';render()", "cat=this.value;render()")
     once("den=+this.value;prov='';render()", "den=+this.value;if(tab!==1)prov='';render()")
     once('      prov = "";\n      $("filters").querySelectorAll("select")[2].value = "";','')
-    for locale,version in [('en','0.4 · Candidate'),('zh','0.4 · 候选')]:
-        messages=read('i18n/'+locale+'.json')
-        for key in ['cmiFieldGis03','cmiThailandFieldGis03Works']:
-            old=messages[key]
-            once(encode(old),encode(old.replace('0.3',version)))
     once('</style>',css+'\n</style>')
     return html
 

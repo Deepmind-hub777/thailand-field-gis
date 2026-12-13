@@ -747,6 +747,47 @@ button:focus-visible {
   }
 }
 
+#language-directory {margin:16px 0 0;line-height:1.5}
+.ld-panel {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-radius:18px;overflow:hidden;border:1px solid #c6d8d2;background:white}
+.ld-intro {padding:24px;background:radial-gradient(ellipse at 110% -20%, #22766b,transparent 68%),#123d40;color:white}
+.ld-meta,.ld-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ld-meta {letter-spacing:1.6px;font-size:12px;color:#ffdaa4;font-weight:700}
+.ld-meta span {color:#d4eee9;border:1px solid #688e89;padding:2px 9px;border-radius:22px;letter-spacing:0}
+.ld-intro h2 {margin:13px 0 7px;font-size:clamp(22px,2.1vw,30px)}
+.ld-intro p {color:#d4eee9;font-size:15px;line-height:1.55}
+.ld-field {margin-top:18px;display:flex;align-items:center;gap:8px;padding-left:12px;border-radius:11px;background:white;color:#174c4c}
+.ld-field input {border:0;font-size:16px;min-width:0;width:100%;flex:1;min-height:48px;padding:6px 0;cursor:text}
+.ld-field input::placeholder {color:#526e6e;font-size:14px}
+.ld-field input::-webkit-search-cancel-button {display:none}
+.ld-field:focus-within {outline:3px solid #ffd796;outline-offset:3px}
+.ld-field input:focus {outline:none}
+#language-directory button {border:0;min-height:44px;font-weight:650}
+#ld-clear {width:44px;font-size:21px;padding:0}
+#ld-skip {margin-top:6px;background:none;color:#ffdaa4;padding:0}
+.ld-body {padding:14px 22px 18px;min-width:0}
+#ld-more {background:#e6f3ee;color:#12574e}
+.ld-head {margin-bottom:12px}
+#ld-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#ld-links a {display:flex;align-items:center;justify-content:space-between;min-height:49px;padding:10px 12px;border-radius:10px;background:#f6faf8;border:1px solid #cfdfd9;color:#124f4b;font-weight:600;font-size:15px;text-decoration:none;overflow-wrap:anywhere}
+#ld-links a:hover,#ld-more:hover {background:#daeee9;border-color:#20776a}
+#ld-links p {grid-column:1/-1;padding:18px;background:#f6f8f5}
+.ld-note {margin-top:14px;font-size:14px;color:#49645f}
+.ld-note a {white-space:nowrap}
+.ld-regions {margin-top:22px;scroll-margin:10px}
+.ld-regions small {font-size:14px}
+.ld-body :focus-visible,.ld-regions:focus-visible {outline:3px solid #0f6966;outline-offset:2px}
+#ld-skip:focus-visible {outline:3px solid #ffdaa4}
+@media(max-width:820px){
+ .ld-panel{display:block}
+ .ld-intro{padding:16px 16px 3px}
+ .ld-body{padding:12px 14px 16px}
+ .ld-field{margin-top:12px}
+ .ld-intro h2{margin-top:8px}
+ #ld-links a{padding:9px;font-size:14px}
+ .ld-intro p,.ld-note{font-size:14px}
+}
+.ld-field svg {width:21px;height:21px;min-height:0;flex:0 0 21px;pointer-events:none}
+
 </style>
   <main>
     <header>
@@ -1558,6 +1599,7 @@ function render() {
     $(id).setAttribute("aria-label", tr("zoomInZoomOutFitRegion")[i]),
   );
   filters();
+  languageDirectory();
   paintContent();
   footer();
 }
@@ -2087,6 +2129,115 @@ function refPanel() {
     )
   );
 }
+
+// Language filter labels observed in the public Harvest directory, 2026-12-13.
+// Only source codes, names and search aliases. No location or membership records.
+const harvestLanguages = [
+  [44,"Akha","阿卡语","阿克语"],
+  [46,"Burmese","缅甸语","缅语 Myanmar"],
+  [50,"Chinese","汉语","中文 华人 华语 华文 華語 華人 漢語"],
+  [68,"English","英语","英文"],
+  [43,"German","德语","德文"],
+  [49,"Hmong Daw","白苗语","苗语 Hmong White"],
+  [72,"Hmong Njua","青苗语","苗语 Hmong Green"],
+  [51,"Iu Mien","勉语","瑶语 瑶族"],
+  [74,"Kachin","克钦语","克欽"],
+  [63,"Karen, Padaung","克伦语 · Padaung","克倫語 巴东 巴洞"],
+  [45,"Karen, Pwo","克伦语 · Pwo","克倫語 波克伦 波克倫 普沃"],
+  [64,"Karen, Sgaw","克伦语 · Sgaw","克倫語 斯高 斯高克伦语"],
+  [53,"Khmer, Central","中部高棉语","柬埔寨 Central Khmer"],
+  [54,"Khmu","克木语","卡木语"],
+  [56,"Korean","韩语","朝鲜语 韩国"],
+  [57,"Kuy","奎语","库伊语 Kui"],
+  [58,"Lahu","拉祜语","拉祜族"],
+  [59,"Lao","老挝语","寮语 寮國"],
+  [52,"Lawa","拉瓦语 · Lawa","佤"],
+  [60,"Lisu","傈僳语","傈僳族"],
+  [61,"Lua","Lua 语","卢阿语"],
+  [65,"Palaung, Pale","德昂语 · Pale","崩龙"],
+  [47,"Shan","掸语","傣掸 撣語"],
+  [66,"So","So 语","索语"],
+  [75,"Swedish","瑞典语","瑞典"],
+  [73,"Tai Lu","傣泐语","傣仂 Tai Lue"],
+  [48,"Thai","泰语","泰文 泰国"],
+  [67,"Thai, Isaan","伊森语","泰语 东北泰语 Isan Northeast"],
+  [55,"Thai, Northern","北部泰语","泰北 甘勐 Northern Thai"]
+];
+const harvestBase = "https://thaichurches.org/church-locations";
+let languageQuery = "", allLanguages = false;
+function languageDirectory() {
+  let root = $("language-directory");
+  if (tab !== 3) { root?.remove(); return; }
+  if (!root) {
+    root = document.createElement("div");
+    root.id = "language-directory";
+    $("regions").before(root);
+  }
+  const t = reviewCopy;
+  const title = t("按语言查找教会","Find churches by language");
+  root.innerHTML = `
+    <div class="ld-panel">
+      <div class="ld-intro">
+        <div class="ld-meta">eSTAR · HARVEST <span>${t("全国","Thailand")}</span></div>
+        <h2>${title}</h2>
+        <p>${t("选择语言，在新窗口查看 eSTAR 教会分布图。教会使用的语言不一定代表会众的族裔。","Choose a language to open its eSTAR map in a new tab. A language label does not identify the ethnicity of a congregation.")}</p>
+        <div class="ld-field">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+          <input type="search" id="ld-search" maxlength="64" autocomplete="off" aria-label="${title}" placeholder="${t("搜索语言，如克伦、华语、Isan","Search languages, e.g. Karen or Isan")}">
+          <button id="ld-clear" aria-label="${t("清空搜索","Clear search")}">×</button>
+        </div>
+        <button id="ld-skip">${t("跳至四区研习","Skip to regional studies")} ↓</button>
+      </div>
+      <div class="ld-body">
+        <div class="ld-head"><strong id="ld-count" role="status"></strong><button id="ld-more" aria-controls="ld-links"></button></div>
+        <div id="ld-links"></div>
+        <p class="ld-note">${t("部分教会因隐私或安全原因未列出。查看原站地图需要联网。","Some churches are withheld for privacy. Missing entries do not imply absence. Maps require internet access.")} ${L(harvestBase,t("原站目录","Source directory"))}</p>
+      </div>
+    </div>
+    <div class="ld-regions" tabindex="-1" id="ld-regions"><h2>${t("四区研习","Regional studies")}</h2>
+    <small>${t("选择地区阅读族群与教会记录。下图按研习区着色，不随语言搜索变化。","Select a region to read community and church records. Map colors show study areas, independent of language search.")}</small></div>`;
+  const input = $("ld-search"), more = $("ld-more"), clear = $("ld-clear");
+  input.value = languageQuery;
+  function show() {
+    const normalize = s => s.toLowerCase().replace(/[,·，]/g," ").replace(/族$/g,"").trim();
+    const q = normalize(languageQuery);
+    const matches = harvestLanguages.filter(row => {
+      const words = normalize(row.slice(1).join(" "));
+      return q.split(/\s+/).every(w => words.includes(w));
+    });
+    const expanded = Boolean(q) || allLanguages;
+    const rows = expanded ? matches : [45,64,50,67,55,46].map(id => harvestLanguages.find(r=>r[0]===id));
+    clear.hidden = !input.value;
+    more.hidden = Boolean(q);
+    more.setAttribute("aria-expanded",String(expanded));
+    more.textContent = allLanguages ? t("收起 −","Show less −") : t("全部 "+harvestLanguages.length+" 种 ＋","All "+harvestLanguages.length+" ＋");
+    $("ld-count").textContent = q ? t("匹配 "+rows.length+" 种语言",rows.length+" matches") :
+      expanded ? t("全部语言","All languages") : t("快速查看","Quick links");
+    $("ld-links").innerHTML = rows.map(([id,source,zh]) =>
+      L(harvestBase+"?languageId="+id,en?source:zh)).join("") ||
+      '<p>'+t("目录没有匹配的语言标签。试试其他拼写，或清空搜索查看全部。","No matching language label. Try another spelling or clear your search to browse all.")+'</p>';
+  }
+  input.addEventListener("keydown", event => {
+    if (event.key === "Escape" && input.value) {
+      event.preventDefault();
+      clear.click();
+    }
+  });
+  input.oninput = () => {languageQuery=input.value;show();};
+  clear.onclick = () => {input.value=languageQuery="";allLanguages=true;show();input.focus();};
+  more.onclick = () => {allLanguages=!allLanguages;show();};
+  $("ld-skip").onclick = () => {const h=$("ld-regions");h.focus({preventScroll:true});h.scrollIntoView({block:"start"});};
+  show();
+}
+
+// A shareable entry point, independent of the visitor's search and map selection.
+if (location.hash === "#languages") tab = 3;
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#languages") {
+    change(3);
+    window.scrollTo(0, 0);
+  }
+});
 
 function paintContent() {
   if (tab === 4) {

@@ -1,0 +1,40 @@
+#language-directory {margin:16px 0 0;line-height:1.5}
+.ld-panel {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-radius:18px;overflow:hidden;border:1px solid #c6d8d2;background:white}
+.ld-intro {padding:24px;background:radial-gradient(ellipse at 110% -20%, #22766b,transparent 68%),#123d40;color:white}
+.ld-meta,.ld-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ld-meta {letter-spacing:1.6px;font-size:12px;color:#ffdaa4;font-weight:700}
+.ld-meta span {color:#d4eee9;border:1px solid #688e89;padding:2px 9px;border-radius:22px;letter-spacing:0}
+.ld-intro h2 {margin:13px 0 7px;font-size:clamp(22px,2.1vw,30px)}
+.ld-intro p {color:#d4eee9;font-size:15px;line-height:1.55}
+.ld-field {margin-top:18px;display:flex;align-items:center;gap:8px;padding-left:12px;border-radius:11px;background:white;color:#174c4c}
+.ld-field input {border:0;font-size:16px;min-width:0;width:100%;flex:1;min-height:48px;padding:6px 0;cursor:text}
+.ld-field input::placeholder {color:#526e6e;font-size:14px}
+.ld-field input::-webkit-search-cancel-button {display:none}
+.ld-field:focus-within {outline:3px solid #ffd796;outline-offset:3px}
+.ld-field input:focus {outline:none}
+#language-directory button {border:0;min-height:44px;font-weight:650}
+#ld-clear {width:44px;font-size:21px;padding:0}
+#ld-skip {margin-top:6px;background:none;color:#ffdaa4;padding:0}
+.ld-body {padding:14px 22px 18px;min-width:0}
+#ld-more {background:#e6f3ee;color:#12574e}
+.ld-head {margin-bottom:12px}
+#ld-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#ld-links a {display:flex;align-items:center;justify-content:space-between;min-height:49px;padding:10px 12px;border-radius:10px;background:#f6faf8;border:1px solid #cfdfd9;color:#124f4b;font-weight:600;font-size:15px;text-decoration:none;overflow-wrap:anywhere}
+#ld-links a:hover,#ld-more:hover {background:#daeee9;border-color:#20776a}
+#ld-links p {grid-column:1/-1;padding:18px;background:#f6f8f5}
+.ld-note {margin-top:14px;font-size:14px;color:#49645f}
+.ld-note a {white-space:nowrap}
+.ld-regions {margin-top:22px;scroll-margin:10px}
+.ld-regions small {font-size:14px}
+.ld-body :focus-visible,.ld-regions:focus-visible {outline:3px solid #0f6966;outline-offset:2px}
+#ld-skip:focus-visible {outline:3px solid #ffdaa4}
+@media(max-width:820px){
+ .ld-panel{display:block}
+ .ld-intro{padding:16px 16px 3px}
+ .ld-body{padding:12px 14px 16px}
+ .ld-field{margin-top:12px}
+ .ld-intro h2{margin-top:8px}
+ #ld-links a{padding:9px;font-size:14px}
+ .ld-intro p,.ld-note{font-size:14px}
+}
+.ld-field svg {width:21px;height:21px;min-height:0;flex:0 0 21px;pointer-events:none}

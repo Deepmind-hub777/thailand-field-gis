@@ -69,9 +69,9 @@ with sync_playwright() as pw:
         page.click('#event-H002 button')
         assert page.locator('#sg-ch').input_value()=='1'
         page.locator('.event-links button').last.click()
-        page.click('#course details summary')
+        page.locator('#course details summary').last.click()
         assert page.locator('#course h3').count()==4
-        page.locator('#course button').nth(2).click()
+        page.locator('#lab button').nth(1).click()
         assert '9.08%' in page.locator('#legend').inner_text()
         page.goto(url+'?lang='+language+'&read=full')
         assert page.locator('.transcript p:visible').count()==45

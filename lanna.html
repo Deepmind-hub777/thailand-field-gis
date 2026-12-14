@@ -331,6 +331,7 @@ function render(state){
  if(/^https?:/.test(u.protocol)){u.searchParams.set('lang',l);if(!fullText)u.searchParams.delete('read')}
  history.replaceState(null,'',u.href);
  $('home').href='index.html?lang='+l+'#siamese-gold-1';$('home').textContent='← '+t('暹罗之金 · 总览','Siamese Gold · Overview','ทองแห่งสยาม · ภาพรวม');
+ if(params.get('from')==='class'){$('home').href='index.html?lesson=2&lang='+l+'#orientation';$('home').textContent='← '+t('回到第二课','Back to lesson 2','กลับไปคาบที่ 2')}
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  const c=chapters[page],[title,date,...body]=c[l],num=i=>String(i+1).padStart(2,'0'),[sheet,col,row]=c.scene;
  const ratio=sheet==='river'?'301% 301%':sheet==='type'?'100% 201%':'cover';

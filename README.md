@@ -8,7 +8,11 @@ Use the link above for the current version. Switch languages in the upper right.
 
 ## v0.4 测试版 · 2026-12-14
 
-[五区九项指标](https://deepmind-hub777.github.io/thailand-field-gis/#indicators) · [全文与听书](https://deepmind-hub777.github.io/thailand-field-gis/?read=full) · [四课研习](https://deepmind-hub777.github.io/thailand-field-gis/#orientation) · [口径与复核](docs/atlas-indicators.md)
+[曼谷 50 区 · Bangkok](https://deepmind-hub777.github.io/thailand-field-gis/bangkok.html) · [兰纳的种子 · Seeds of Lanna](https://deepmind-hub777.github.io/thailand-field-gis/lanna.html) · [数据及复核说明](docs/bangkok-orientation.md)
+
+两篇共 27 章，支持中英泰三语点读、自动跟读和整篇听书。试读版仍需母语审校。离线时完整解压仓库并保留目录结构。
+
+[五区九项指标](https://deepmind-hub777.github.io/thailand-field-gis/#indicators) · [全文与听书](https://deepmind-hub777.github.io/thailand-field-gis/?read=full) · [初到泰国 · 四课实习](https://deepmind-hub777.github.io/thailand-field-gis/#orientation) · [口径与复核](docs/atlas-indicators.md)
 
 - [暹罗之金 · 信仰故事 / Siamese Gold](https://deepmind-hub777.github.io/thailand-field-gis/#siamese-gold-1) 为本版首页，含 15 章、45 幅 AI 情境插画。故事可切换中文、[English](https://deepmind-hub777.github.io/thailand-field-gis/?lang=en#siamese-gold-1)、[ไทย](https://deepmind-hub777.github.io/thailand-field-gis/?lang=th#siamese-gold-1)，放大阅读、从章节进入相关府，再返回故事。下载 index.html 可离线使用地图与图文，章末 PDF 可联网打开并另存离线阅读，详见[史料说明](docs/siamese-gold.md)。
 - [族群与教会 · Peoples & churches](https://deepmind-hub777.github.io/thailand-field-gis/#languages) 支持 29 个教会语言选项、分区地图和全国缩略图。约 1° 的网格仅示意分布，不表示教会位置、数量或族群身份。可自愿打开 eSTAR 原站核对。

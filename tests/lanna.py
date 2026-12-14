@@ -22,15 +22,44 @@ with sync_playwright() as pw:
         p.on('console',lambda m: print(m.text[:125]) if m.type=='error' else None)
         p.add_init_script('window.tracks=[];window.Audio=class extends Audio{constructor(){super();tracks.push(this)}}')
         p.set_default_timeout(4500)
+        def until(expr):
+            for _ in range(90):
+                if p.evaluate(expr):return
+                p.wait_for_timeout(75)
+            raise AssertionError(expr)
         p.goto(url+'?lang='+l)
         print(l,errors)
         if os.getenv('PREVIEW'):p.screenshot(path='screen'+l+'.png')
         for i in range(12):
             p.select_option('#chapters',str(i))
-            assert p.locator('article p').count()==3
+            assert p.locator('figcaption').count()==3
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth && !document.body.innerText.includes("undefined")')
-            assert p.locator('.plate img').evaluate('async e=>{await e.decode();return e.naturalWidth>0}')
+            assert p.locator('.sg-pic').first.evaluate('e=>e.offsetWidth>0')
             assert not p.locator('.listen').is_visible()
+            assert p.locator('figcaption').all_text_contents()==chapters[i][l][2:]
+            assert p.locator('#toggle').is_visible()
+            assert p.evaluate("timing[l][page].flat().every(([n,t],j,a)=>n>0&&t>recordings[l][page]&&t<recordings[l][page+1]&&(!j||t>a[j-1][1]))")
+            if i in [0,5,11]:
+                p.locator('#toggle').click()
+                until("!tracks.at(-1).paused&&tracks.at(-1).readyState>=2&&Math.abs(tracks.at(-1).currentTime-recordings[l][page])<2")
+                p.locator('#toggle').click()
+                assert p.evaluate("tracks.at(-1).paused")
+                p.locator('#follow').click()
+                p.locator('.phrase').nth(1).click()
+                until("!tracks.at(-1).paused&&!tracks.at(-1).seeking&&Math.abs(tracks.at(-1).currentTime-timing[l][page].flat()[1][1])<1.6&&document.querySelectorAll('.phrase')[1].hasAttribute('aria-current')")
+                p.evaluate("tracks.at(-1).currentTime=timing[l][page][1][0][1]+.05")
+                until("document.querySelectorAll('figcaption')[1].firstChild.hasAttribute('aria-current')")
+                p.click('#readmode')
+                assert p.evaluate("!tracks.at(-1).paused&&fullText")
+                p.click('#readmode')
+                assert p.evaluate("!tracks.at(-1).paused&&!fullText")
+                p.click('#toggle')
+                p.locator('.phrase').last.focus()
+                p.keyboard.press('Enter')
+                until("!tracks.at(-1).paused&&document.querySelectorAll('figcaption')[2].lastChild.hasAttribute('aria-current')")
+                if i==0:
+                    p.evaluate("tracks.at(-1).currentTime=recordings[l][page+1]-.35")
+                    until("tracks.at(-1).paused&&!document.querySelector('.phrase[aria-current]')")
         p.select_option('#chapters','1')
         p.locator('.foot a').first.click()
         p.wait_for_selector('#regions')

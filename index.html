@@ -917,6 +917,22 @@ html[lang=th] header{flex-wrap:wrap}
 #scope-note{font-size:13px;margin:10px 0 4px;color:#42675f}
 #filters select{max-width:100%}
 #sg .sg-tools[hidden],#sg.fullread .event-links{display:none!important}
+#sg .inlinePlayer{display:flex;position:sticky;top:0;z-index:3;align-items:center;gap:5px;justify-content:space-between;background:#fff9ef;border-block:1px solid #ded1b4;padding:4px 0;margin:0 0 12px;font:14px system-ui;color:#225450}
+#sg .inlinePlayer button{padding:5px 7px;font:inherit;font-weight:600;border:0;min-height:42px;white-space:nowrap;background:transparent;color:#155952;cursor:pointer}
+#sg #follow[aria-pressed=true]{background:#dcebe2;color:#11483e;border-radius:8px}
+#sg #follow[aria-pressed=false]{text-decoration:line-through}
+#sg #prompt{font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+#sg.fullread .inlinePlayer,#sg.fullread .poster{display:none}
+#sg figure{position:relative}
+#sg .hear{position:absolute;top:9px;left:9px;z-index:1;color:white;background:#103e3cf2;border:1px solid #f9edd9;border-radius:30px;height:44px;width:44px;min-height:0;font:17px system-ui;cursor:pointer;padding:0}
+#sg .hear[aria-pressed=true]{background:#ffe3a0;color:#183e3d}
+#sg .phrase{scroll-margin-top:90px}
+@media(max-width:760px){#sg .sg-pages{grid-template-columns:1fr}#sg .sg-title{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px}#sg .sg-title h2{grid-area:1/2/2/4;margin:0}#sg .sg-title .sg-date{grid-area:2/1/3/3}#sg .sg-title #readmode{grid-area:2/3/3/4}}
+#sg .meter{background:#bd802a;position:absolute;left:0;bottom:-1px;width:var(--done,0);height:3px}
+#sg .phrase{cursor:pointer;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;scroll-margin-top:80px}
+#sg .phrase:focus-visible{outline:2px solid #19544f}
+@media(hover:hover){#sg .phrase:hover{background:#f4e8d1}}
+#sg .phrase[aria-current=true]{background:#ffe3a0;color:#3a290e;box-shadow:inset 0 -2px #bb7b22}
 </style>
   <main>
     <header>
@@ -2170,7 +2186,7 @@ function contrast(){
  const a=num(contextualMetrics[0].value),b=num(aggregate(P,3));
  return say3('教育部 2024 年统计新教建筑 '+a+' 处。eSTAR 的 77 府教会记录共 '+b+' 条，读取于 2026-12-12。计数对象和时间不同，不能据此计算增长。','MOE counted '+a+' Protestant buildings in 2024. eSTAR listed '+b+' church records across 77 provinces when accessed on 2026-12-12. Different units and dates preclude a growth comparison.','กระทรวงศึกษาธิการนับอาคารศาสนสถานโปรเตสแตนต์ '+a+' แห่งในปี 2024 ส่วน eSTAR มีรายการคริสตจักร '+b+' รายการรวม 77 จังหวัด เมื่อเข้าดูวันที่ 2026-12-12 หน่วยและเวลาต่างกันจึงคำนวณการเติบโตจากสองยอดนี้ไม่ได้')
 }
-const lannaPlaces=[["TH-50","TH-57"],["TH-10","TH-63","TH-50"],["TH-50"],["TH-50"],["TH-50"],["TH-50"],["TH-50","TH-10"],["TH-50"],["TH-50"],["TH-50","TH-10"],["TH-57"],["TH-50","TH-57"]];
+const lannaPlaces=[["TH-50","TH-57"],["TH-10","TH-63","TH-50"],["TH-50"],["TH-57"],["TH-50"],["TH-50"],["TH-50"],["TH-50","TH-10"],["TH-57"],[],[],["TH-50","TH-57"]];
 function lannaLinks(id){
  const lang=th?'th':en?'en':'zh';
  const list=lannaPlaces.map((a,i)=>a.includes(id)?i+1:0).filter(Boolean);
@@ -2911,30 +2927,73 @@ const sgT=reviewCopy;
 book.forEach((b,i)=>b.storyId='SG'+String(i+1).padStart(2,'0'));
 const recordings={"zh": [0, 45.648, 94.936, 140.784, 195.072, 245.28, 300.728, 347.096, 400.784, 452.768, 505.962, 558.604, 610.692, 668.683, 729.198, 770.366], "en": [0, 46.558, 99.566, 145.014, 203.673, 255.521, 306.329, 358.125, 407.493, 460.662, 510.27, 557.438, 602.086, 652.44, 702.728, 744.896], "th": [0, 47.445, 106.132, 158.14, 218.348, 268.956, 324.284, 376.532, 428.847, 492.415, 545.023, 601.944, 657.592, 714.186, 770.168, 813.336]};
 let stopStory=()=>{},fullText=new URLSearchParams(location.search).get('read')==='full';
-function storyAudio(){
+let carryVoice;const timing={"zh":[[[[9,3.25],[13,5.57],[13,8.71],[16,11.48],[19,15.25]],[[27,19.43],[26,25.61]],[[14,30.56],[16,32.89],[15,36.43],[19,40.86]]],[[[26,47.21],[28,54.75]],[[22,61.16],[19,66.41],[17,70.84],[31,74.61]],[[14,81.84],[22,85.05],[19,89.69]]],[[[7,96.67],[20,99.12],[29,103.33],[6,108.9],[14,110.77]],[[22,114.13],[13,118.92],[21,122.14]],[[21,127.15],[12,131.5],[28,134.2]]],[[[14,142.38],[31,147.05],[37,154.0]],[[16,162.9],[18,165.52],[26,170.05]],[[8,176.76],[14,178.67],[13,181.71],[11,183.92],[30,186.99]]],[[[32,198.24],[24,206.09]],[[33,212.78],[22,220.7],[24,225.84]],[[25,231.04],[16,236.45],[16,240.55]]],[[[10,248.12],[28,251.37],[20,258.22],[32,262.65]],[[9,269.51],[19,272.5],[32,277.46],[12,284.06]],[[11,286.85],[27,289.7],[18,295.6]]],[[[13,302.81],[27,306.28],[17,312.27],[17,315.52]],[[9,320.16],[24,322.19],[23,327.01],[27,332.15]],[[18,337.49],[9,340.99],[14,343.18]]],[[[11,349.41],[24,352.25],[55,359.15]],[[10,370.84],[12,372.85],[11,375.6],[16,378.03],[29,381.32]],[[21,387.59],[40,391.86]]],[[[15,402.46],[19,407.27],[29,411.73]],[[21,418.68],[30,422.86],[28,429.0],[13,434.91]],[[16,437.99],[15,441.62],[8,444.95],[21,447.3]]],[[[23,454.25],[16,460.93],[33,464.91]],[[26,471.97],[19,478.0],[37,483.45],[23,491.76]],[[15,496.77],[19,499.69],[5,503.18]]],[[[7,508.45],[8,510.56],[21,512.58],[19,517.52],[7,521.12]],[[27,523.7],[17,530.14],[51,534.23]],[[5,547.76],[23,549.18],[18,554.24]]],[[[12,560.9],[26,565.08],[24,570.82]],[[12,577.09],[28,579.9],[35,585.93]],[[21,594.0],[16,599.15],[37,602.61]]],[[[23,611.89],[25,619.17],[17,624.5],[16,628.64]],[[23,633.1],[18,638.28],[24,642.46],[17,647.06]],[[41,651.73],[28,661.48]]],[[[13,670.84],[34,676.01],[22,683.57]],[[37,688.62],[31,696.8],[24,704.8]],[[21,710.72],[15,714.86],[43,719.03]]],[[[12,730.56],[32,734.54],[17,741.15]],[[21,744.83],[45,749.37],[15,759.22]],[[31,763.06]]]],"en":[[[[18,2.91],[36,6.12],[85,8.48],[59,14.66]],[[97,18.86],[27,25.36],[57,27.31]],[[112,31.37],[22,39.04],[21,40.55],[43,42.59]]],[[[73,48.38],[93,55.24]],[[82,63.49],[56,69.99],[173,74.1]],[[42,86.74],[77,89.48],[59,94.05]]],[[[60,101.03],[79,107.45],[41,112.26],[51,114.73]],[[82,118.19],[48,123.42],[56,126.59]],[[28,130.77],[43,132.74],[44,135.46],[89,138.43]]],[[[45,147.29],[60,153.08],[80,158.26],[33,163.92],[31,167.65]],[[98,170.56],[96,177.24]],[[32,183.93],[56,186.05],[39,189.57],[58,192.18],[93,196.86]]],[[[70,205.73],[38,213.33],[66,217.65]],[[101,222.98],[65,231.75],[71,236.02]],[[80,243.07],[36,248.33],[61,250.97]]],[[[113,258.33],[61,266.76],[89,270.95]],[[49,277.38],[77,280.0],[106,285.08],[28,291.1]],[[35,293.43],[54,295.86],[97,299.42]]],[[[38,308.41],[105,313.32],[59,319.72],[46,323.21]],[[32,327.14],[74,329.93],[68,336.21],[99,341.46]],[[64,347.66],[24,351.96],[47,354.16]]],[[[43,360.46],[68,363.64],[27,368.24],[131,370.0]],[[92,378.46],[35,383.5],[58,385.74],[20,388.74],[26,389.96],[55,391.72]],[[65,395.42],[118,399.14]]],[[[53,410.02],[84,415.08],[108,420.56]],[[136,427.19],[102,436.16],[61,443.15]],[[81,447.51],[33,453.39],[70,455.57]]],[[[79,461.6],[48,469.23],[96,473.66]],[[86,480.8],[61,485.6],[82,490.1],[74,495.8]],[[89,501.57],[19,507.47]]],[[[78,511.89],[55,517.99],[48,523.06],[13,526.57]],[[67,528.18],[179,532.89]],[[103,546.24],[53,552.52]]],[[[72,560.64],[60,565.21],[40,570.28]],[[80,573.64],[38,578.22],[98,581.0]],[[75,586.81],[23,591.87],[28,593.36],[89,595.4]]],[[[57,603.25],[72,610.52],[55,614.64],[26,617.88]],[[67,620.31],[63,624.37],[64,628.52],[46,632.24]],[[121,635.56],[104,644.85]]],[[[45,654.28],[87,658.55],[67,665.76]],[[59,669.64],[42,673.03],[72,675.87],[68,680.8]],[[29,685.3],[81,687.33],[135,691.87]]],[[[42,704.81],[86,709.49],[44,714.35]],[[77,717.5],[74,723.39],[99,729.35]],[[108,736.1]]]],"th":[[[[22,2.8],[36,4.49],[44,7.3],[44,10.81]],[[53,14.95],[47,19.24],[48,23.46]],[[34,26.63],[34,30.45],[48,33.68],[48,38.29],[48,42.56]]],[[[57,49.83],[27,55.86],[54,58.42]],[[64,63.78],[50,71.28],[46,77.78],[21,81.62],[33,84.0],[37,86.6]],[[30,90.18],[65,93.6],[59,98.98]]],[[[52,108.15],[61,114.63],[65,119.85]],[[61,127.21],[36,134.22],[62,138.1]],[[27,141.89],[44,145.67],[31,150.22],[48,153.46]]],[[[49,159.92],[55,164.54],[53,170.76],[46,176.18]],[[45,180.99],[43,185.08],[35,189.07],[45,192.25]],[[23,196.99],[41,198.85],[48,202.32],[35,206.9],[34,210.5],[35,213.89]]],[[[34,220.17],[37,224.13],[63,227.25],[34,232.2]],[[85,235.88],[30,244.73],[32,246.34],[40,249.08],[35,252.38]],[[70,254.56],[49,261.25],[24,265.9]]],[[[100,271.78],[47,280.77],[75,284.92]],[[39,291.41],[49,295.31],[49,300.42],[24,304.67],[27,306.49]],[[59,309.44],[41,315.08],[54,318.08]]],[[[29,328.19],[27,331.05],[56,333.69],[39,339.35],[33,342.44]],[[46,346.37],[49,350.94],[50,355.32],[67,360.86]],[[39,366.42],[28,369.88],[32,372.26]]],[[[48,379.59],[42,384.28],[50,387.94],[71,391.76],[20,396.0]],[[85,398.67],[23,405.03],[54,407.0],[48,411.38]],[[64,415.37],[27,421.04],[50,423.39]]],[[[40,430.03],[37,435.59],[41,440.37],[66,444.89]],[[25,450.59],[39,453.74],[36,456.68],[42,460.24],[49,464.65],[50,469.51]],[[48,473.44],[50,478.13],[39,483.68],[42,487.77]]],[[[21,494.84],[37,496.86],[35,500.44],[30,504.62],[60,507.8]],[[66,512.21],[45,519.78],[74,524.29],[52,531.04]],[[40,535.16],[44,539.43],[14,542.6]]],[[[26,546.7],[29,549.63],[67,551.97],[39,557.19],[43,559.79]],[[64,563.42],[52,570.64],[59,575.65],[43,580.98],[27,586.4]],[[28,589.75],[44,592.56],[50,596.28]]],[[[75,604.66],[28,611.58],[38,614.27],[17,617.46]],[[59,619.65],[44,626.51],[36,630.23],[64,633.33]],[[41,639.28],[39,642.86],[59,646.22],[68,651.37]]],[[[23,658.91],[41,661.49],[34,665.28],[32,668.38],[47,671.31],[38,674.97]],[[42,678.63],[41,681.27],[41,684.7],[42,687.79],[37,691.14]],[[44,694.58],[31,699.19],[35,702.31],[65,705.67],[35,710.23]]],[[[50,716.19],[50,722.87],[56,727.38]],[[49,732.21],[35,736.17],[48,739.74],[53,742.95],[31,748.17]],[[45,750.75],[51,755.67],[30,759.78],[40,762.21],[41,765.49]]],[[[38,771.83],[37,776.33],[45,779.28],[35,783.4]],[[64,786.53],[48,792.45],[41,797.28],[28,801.65]],[[44,804.73],[45,808.8]]]]};
+function storyAudio(state){
  const lang=th?'th':en?'en':'zh', col=th?6:+en,
   words=(z,e,t)=>th?t:en?e:z, title=i=>book[i][col][0],
   marks=recordings[lang], url='audio/siamese-gold-'+lang+'.mp3',
   clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),
   play=words('播放','Play','เล่น'), hold=words('暂停','Pause','หยุดชั่วคราว'),
-  chapter=words('只听本章','Chapter only','ฟังตอนนี้'), whole=words('听全书','Full book','ฟังทั้งเล่ม'),
+
   mode=words('全文 · 听书','Read & listen','อ่านและฟัง'),pics=words('图文阅读','Illustrated','อ่านพร้อมภาพ');
  const root=$('sg'),audio=new Audio();
  root.querySelector('.sg-title').insertAdjacentHTML('beforeend','<button id="readmode"></button>');
  root.querySelector('.sg-pages').insertAdjacentHTML('beforebegin',`
  <div class="listen">
-  <div class="listen-row"><button id="say"></button><button id="allmode"></button>
+  <div class="listen-row"><button id="say"></button>
    <select id="speed" aria-label="${words('语速','Speed','ความเร็ว')}">${[0.85,1,1.15,1.3].map(n=>'<option '+(n===1?'selected':'')+' value="'+n+'">'+n+'×</option>').join('')}</select>
   </div>
   <div class="track"><span id="elapsed"></span><input id="seek" type="range" min="0" step="0.1" aria-label="${words('播放进度','Playback position','ตำแหน่งเสียง')}"><span id="duration"></span></div>
   <small id="now"></small><small role="status" id="aerr" hidden></small>
  </div><div class="transcript" hidden></div>`);
- let all=true,at=0,pos=0,solo=page,loading=false,active=false;
+ let all=fullText,at=fullText?0:page,pos=fullText?0:marks[page],solo=page,loading=false,active=false;
  const script=root.querySelector('.transcript'),start=()=>all?0:marks[solo],end=()=>all?marks[15]:marks[solo+1];
+ const article=root.querySelector('.sg-pages');
+ const hear=words('听本章','Listen','ฟังตอนนี้'),hint=words('点正文，从这里听','Tap text to listen','แตะข้อความเพื่อฟัง');
+ article.insertAdjacentHTML('beforebegin','<div class="inlinePlayer"><button id="toggle"></button><span id="prompt"></span><button id="follow" aria-pressed="true">'+words('跟读','Follow','เลื่อนตาม')+'</button><div class="meter"></div></div><small role="status" id="inlineError" hidden></small>');
+ const nodes=[],times=[];
+ article.querySelectorAll('figcaption').forEach((p,i)=>{
+   const btn=document.createElement('button');btn.className='hear';btn.setAttribute('aria-label',play+' · '+(i+1));
+   p.before(btn);btn.onclick=()=>{if(btn.getAttribute('aria-pressed')==='true'){pause();return}move(timing[lang][page][i][0][1]);resume()};
+   const text=p.textContent;p.textContent='';let off=0;
+   timing[lang][page][i].forEach(([length,time])=>{
+     const el=document.createElement('span');
+     el.textContent=text.slice(off,off+length);off+=length;
+     el.tabIndex=0;el.setAttribute('role','button');el.className='phrase';
+     el.onclick=()=>{if(!window.getSelection()?.isCollapsed)return;
+       if(active&&el===current){pause();return}
+       move(time);resume()
+     };
+     el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}};
+     nodes.push(el);times.push(time);p.append(el)
+   })
+ });
+ let current=null,follow=true;
+ $('follow').onclick=()=>{follow=!follow;$('follow').setAttribute('aria-pressed',follow);if(follow&&current)bring(current)};
+ function bring(el){
+   const r=el.getBoundingClientRect();
+   if(r.top<72||r.bottom>innerHeight-32)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+ function sync(){
+   if(fullText)return;
+   const label=active?'Ⅱ '+hold:pos>marks[page]?'▶ '+words('继续','Resume','ฟังต่อ'):'▶ '+hear;
+   $('toggle').textContent=label;
+   $('prompt').textContent=pos===marks[page]&&!active?hint:clock(Math.max(0,pos-marks[page]))+' / '+clock(marks[page+1]-marks[page]);
+   root.style.setProperty('--done',100*(pos-marks[page])/(marks[page+1]-marks[page])+'%');
+   const target=nodes[times.reduce((a,x,i)=>x<=pos?i:a,-1)]||null;
+   article.querySelectorAll('.hear').forEach((b,i)=>{const on=active&&(target?b.parentElement.contains(target):i===0);b.textContent=on?'Ⅱ':'▶';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?hold:play)+' · '+(i+1))});
+   if(current!==target){
+     current?.removeAttribute('aria-current');current=target;
+     if(current){current.setAttribute('aria-current','true');if(active&&follow)bring(current)}
+   }
+ }
+ $('toggle').onclick=()=>active?pause():resume();
+
  function refresh(){
+  sync();
   const n=marks.slice(0,15).reduce((a,t,i)=>pos>=t?i:a,0);
   $('say').textContent=active?'Ⅱ '+hold:'▶ '+play;
-  $('allmode').textContent=all?chapter:whole;
+
   $('seek').max=end()-start();$('seek').value=pos-start();
   $('elapsed').textContent=clock(Math.max(0,pos-start()));$('duration').textContent=clock(end()-start());
   $('now').textContent=words('AI 女声 · 普通话','AI narration · English','เสียงผู้หญิง AI · ภาษาไทย')+'　'+(all?'01–15 · ':'')+String(n+1).padStart(2,'0')+'　'+title(n);
@@ -2948,14 +3007,14 @@ function storyAudio(){
   root.querySelector('.sg-tools').hidden=fullText;
   const heading=fullText?words('暹罗之金','Siamese Gold','ทองแห่งสยาม'):title(page);
   root.querySelector('.sg-title h2').textContent=heading;
-  root.querySelector('.sg-index').textContent=fullText?'01 – 15':String(page+1).padStart(2,'0')+' / 15';
+  root.querySelector('.sg-index').textContent=fullText?'01 – 15':String(page+1).padStart(2,'0')+' / 12';
   root.querySelector('.sg-date').textContent=fullText?mode:book[page][col][1];
   if(/^https?:$/.test(location.protocol)){
    const u=new URL(location.href);if(fullText)u.searchParams.set('read','full');else u.searchParams.delete('read');
    if(u.href!==location.href)history.replaceState(null,'',u.href)
   }
   root.querySelector('.listen').hidden=!fullText;
-  $('allmode').hidden=false;
+
   script.hidden=!fullText;$('readmode').textContent=fullText?pics:mode;
   if(fullText&&!script.children.length){
    script.innerHTML=book.map((item,i)=>`<section><h3><button data-cue="${i}" aria-label="${play+' '+title(i)}">▶</button>${String(i+1).padStart(2,'0')}　${title(i)}</h3><small>${item[col][1]}</small>${item[col].slice(2).map(x=>'<p>'+x+'</p>').join('')}</section>`).join('');
@@ -2964,12 +3023,12 @@ function storyAudio(){
   refresh()
  }
  function fail(){
-  loading=active=false;audio.pause();$('aerr').hidden=false;
-  $('aerr').textContent=words('暂时无法播放。请检查网络，离线阅读时请把 MP3 放在网页旁的 audio 文件夹。','Audio unavailable. Check the connection or place the MP3 in the audio folder next to the offline page.','เปิดเสียงไม่ได้ โปรดตรวจสอบอินเทอร์เน็ตหรือเก็บ MP3 ในโฟลเดอร์ audio ข้างไฟล์หน้าเว็บ');refresh()
+  loading=active=false;audio.pause();$('inlineError').hidden=false;$('inlineError').textContent=words('无法播放，请检查网络或确认离线包已完整解压。','Check your connection or unzip the entire offline folder.','ตรวจสอบอินเทอร์เน็ตหรือแตกไฟล์ทั้งหมดก่อนเปิด');$('aerr').hidden=false;
+  $('aerr').textContent=words('暂时无法播放。请检查网络，离线阅读时请把 MP3 放在audio 文件夹。','Audio unavailable. Check the connection or place the MP3 in the audio folder.','เปิดเสียงไม่ได้ โปรดตรวจสอบอินเทอร์เน็ตหรือเก็บ MP3 ในโฟลเดอร์ audio ข้างไฟล์หน้าเว็บ');refresh()
  }
  function resume(){
-  $('aerr').hidden=true;active=true;refresh();
-  if(!audio.getAttribute('src')||audio.error){loading=true;audio.src=url}
+  $('aerr').hidden=$('inlineError').hidden=true;active=true;refresh();
+  if(!audio.getAttribute('src')||audio.error){loading=true;audio.src=url;audio.currentTime=pos}
   if(!loading)audio.currentTime=pos;
   audio.playbackRate=+$('speed').value;
   audio.play().catch(e=>{if(e.name!=='AbortError'&&active)fail()})
@@ -2978,16 +3037,16 @@ function storyAudio(){
  function move(t){pos=t;if(!loading&&audio.readyState)audio.currentTime=pos;refresh()}
  function finish(){pause();move(start())}
  audio.onloadedmetadata=()=>{loading=false;audio.currentTime=pos};
- audio.onplay=()=>{active=true;refresh()};audio.onended=finish;audio.onerror=fail;
+ audio.onplay=()=>{if(!audio.paused){active=true;refresh()}};audio.onended=finish;audio.onerror=fail;
  audio.onpause=()=>{if(!loading&&audio.paused&&!audio.ended&&active){active=false;refresh()}};
  audio.ontimeupdate=()=>{if(!active||loading||audio.seeking)return;pos=audio.currentTime;if(pos>=end())finish();else refresh()};
  $('speed').onchange=e=>audio.playbackRate=+e.target.value;
  $('say').onclick=()=>active?pause():resume();
  $('seek').oninput=e=>move(start()+Number(e.target.value));
- $('allmode').onclick=()=>{solo=at;all=!all;move(start());resume()};
+
  $('readmode').onclick=()=>{
-   if(fullText&&at!==page&&pos>0){storyPage(at);return}
-   fullText=!fullText;if(!fullText)pause();view()
+   if(fullText&&at!==page&&(pos>0||active)){const time=pos,playing=active;carryVoice={time,playing};storyPage(at);return}
+   fullText=all=!fullText;solo=page;if(!all&&(pos<marks[page]||pos>=marks[page+1]))move(marks[page]);view()
   };
  script.onclick=e=>{
   const b=e.target.closest('button[data-cue]');if(!b)return;
@@ -2995,8 +3054,9 @@ function storyAudio(){
   all=true;if(at!==i||pos===marks[at])move(marks[i]);resume()
  };
  stopStory=()=>{active=false;audio.onplay=audio.onloadedmetadata=audio.ontimeupdate=audio.onended=audio.onpause=audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load()};
- view()
+ view();if(state){move(state.time);if(state.playing)resume()}
 }
+
 
 function storyPage(n,scroll=true){
   fullText=false;
@@ -3045,7 +3105,7 @@ function storyRender(){
     ${evidence(item)}
     <div class="event-links">${courseLink()}</div>
     <dialog id="sg-dialog"><img alt=""><div class="sg-line"><span></span><button>${t("关闭","Close")} ×</button></div></dialog>`;
-  storyAudio();
+  storyAudio(carryVoice);carryVoice=null;
   $("sg-ch").onchange=e=>storyPage(+e.target.value);
   $("sg-prev").onclick=()=>storyPage(page-1);
   $("sg-forward").onclick=()=>storyPage(page+1);

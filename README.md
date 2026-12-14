@@ -6,9 +6,11 @@
 
 Use the link above for the current version. Switch languages in the upper right. Downloaded copies stay at the version you saved.
 
-## v0.4 测试版 · 2026-12-13
+## v0.4 测试版 · 2026-12-14
 
-- [族群与教会 · Peoples & churches](https://deepmind-hub777.github.io/thailand-field-gis/#languages) 提供 eSTAR 的 29 个语言筛选入口。可离线查找语言，分布图在原站打开。语言标签不代表族群身份。
+- [暹罗之金 · 信仰故事 / Siamese Gold](https://deepmind-hub777.github.io/thailand-field-gis/#siamese-gold-1) 为本版首页，含 15 章、45 幅 AI 情境插画。可切换中英文、放大阅读、从章节进入相关府，再返回故事。下载 index.html 可离线使用地图与图文，外部参考资料需要联网。
+- [族群与教会 · Peoples & churches](https://deepmind-hub777.github.io/thailand-field-gis/#languages) 支持 29 个教会语言选项、分区地图和全国缩略图。约 1° 的网格仅示意分布，不表示教会位置、数量或族群身份。可自愿打开 eSTAR 原站核对。
+- The illustrated reader opens by default. All 15 chapters, 45 illustrations and regional language maps are embedded in index.html. Map symbols indicate approximate areas, not individual churches, counts or ethnic identities. External sources are optional.
 - 支持 77 府地图、历史时间轴、机构名录、族群与教会研习及区域对比。“查看泰南五府对比”直接定位到所选指标的五府列表。手机端可用页尾“回到地图”返回。
 - 研习区、2018 年宗教调查区和 2020 年统计区分别呈现。2018 年宗教比例不推算到各府。2025 年教育数字仅含教育部所属五类机构。
 - 资料供研习参考。年份、覆盖范围和来源见各图层。引用时请列出原始出处。各项资料保留各自的使用条件。

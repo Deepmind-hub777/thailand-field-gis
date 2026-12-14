@@ -747,46 +747,51 @@ button:focus-visible {
   }
 }
 
-#language-directory {margin:16px 0 0;line-height:1.5}
-.ld-panel {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-radius:18px;overflow:hidden;border:1px solid #c6d8d2;background:white}
-.ld-intro {padding:24px;background:radial-gradient(ellipse at 110% -20%, #22766b,transparent 68%),#123d40;color:white}
-.ld-meta,.ld-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ld-meta {letter-spacing:1.6px;font-size:12px;color:#ffdaa4;font-weight:700}
-.ld-meta span {color:#d4eee9;border:1px solid #688e89;padding:2px 9px;border-radius:22px;letter-spacing:0}
-.ld-intro h2 {margin:13px 0 7px;font-size:clamp(22px,2.1vw,30px)}
-.ld-intro p {color:#d4eee9;font-size:15px;line-height:1.55}
-.ld-field {margin-top:18px;display:flex;align-items:center;gap:8px;padding-left:12px;border-radius:11px;background:white;color:#174c4c}
-.ld-field input {border:0;font-size:16px;min-width:0;width:100%;flex:1;min-height:48px;padding:6px 0;cursor:text}
-.ld-field input::placeholder {color:#526e6e;font-size:14px}
-.ld-field input::-webkit-search-cancel-button {display:none}
-.ld-field:focus-within {outline:3px solid #ffd796;outline-offset:3px}
-.ld-field input:focus {outline:none}
-#language-directory button {border:0;min-height:44px;font-weight:650}
-#ld-clear {width:44px;font-size:21px;padding:0}
-#ld-skip {margin-top:6px;background:none;color:#ffdaa4;padding:0}
-.ld-body {padding:14px 22px 18px;min-width:0}
-#ld-more {background:#e6f3ee;color:#12574e}
-.ld-head {margin-bottom:12px}
-#ld-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#ld-links a {display:flex;align-items:center;justify-content:space-between;min-height:49px;padding:10px 12px;border-radius:10px;background:#f6faf8;border:1px solid #cfdfd9;color:#124f4b;font-weight:600;font-size:15px;text-decoration:none;overflow-wrap:anywhere}
-#ld-links a:hover,#ld-more:hover {background:#daeee9;border-color:#20776a}
-#ld-links p {grid-column:1/-1;padding:18px;background:#f6f8f5}
-.ld-note {margin-top:14px;font-size:14px;color:#49645f}
-.ld-note a {white-space:nowrap}
-.ld-regions {margin-top:22px;scroll-margin:10px}
-.ld-regions small {font-size:14px}
-.ld-body :focus-visible,.ld-regions:focus-visible {outline:3px solid #0f6966;outline-offset:2px}
-#ld-skip:focus-visible {outline:3px solid #ffdaa4}
-@media(max-width:820px){
- .ld-panel{display:block}
- .ld-intro{padding:16px 16px 3px}
- .ld-body{padding:12px 14px 16px}
- .ld-field{margin-top:12px}
- .ld-intro h2{margin-top:8px}
- #ld-links a{padding:9px;font-size:14px}
- .ld-intro p,.ld-note{font-size:14px}
+#language-directory {margin:13px 0 0;scroll-margin:6px}
+.ld-pick {display:flex;align-items:center;gap:12px;padding:10px 14px;background:#124746;color:white;border-radius:14px}
+.ld-pick label {font-weight:700;font-size:15px}
+.ld-pick select {color:#103b3f;min-width:0;flex:1;font-size:16px;font-weight:650}
+.ld-pick button {background:#ffe0a3;color:#183d38;font-weight:700;border:0}
+#language-directory :is(input,select,button) {min-height:44px}
+#ld-panel {border-radius:12px;padding:10px;background:white}
+#ld-panel input {width:100%;font-size:16px;cursor:text}
+#ld-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;max-height:220px;overflow:auto;margin-top:8px}
+#ld-list p {grid-column:1/-1}
+.language-mode .grid{grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr)}
+.language-mode #regions button.ld-present b:after {content:"";display:inline-block;width:8px;height:8px;background:#be491f;border-radius:100%;margin-left:6px;vertical-align:middle}
+.language-mode #regions button.ld-present.on b:after{background:#ffbf77}
+.language-mode #legend {display:flex;align-items:center;justify-content:space-between;gap:6px;color:#154b47;font-size:16px}
+.language-mode #legend span {font-size:12px;color:#526d67;white-space:nowrap}
+.language-mode #map {height:clamp(440px,64vh,720px)}
+.language-mode #hint {font-size:14px;line-height:1.5}
+.language-mode #hint strong{color:#983a18}
+.language-mode #hint details {padding:6px 0 0;margin-top:6px}
+.language-mode .ctl button{min-height:44px;width:44px}
+.language-mode #filters {display:flex;flex-wrap:nowrap}
+.language-mode #filters select {flex:1;min-width:0}
+.language-mode #filters button{color:#155b56;font-weight:650}
+#ld-inset{position:absolute;right:9px;top:10px;border-radius:11px;background:#ffffffed;border:1px solid #c0d6cf;padding:6px;pointer-events:none;text-align:center;font-size:11px;font-weight:600}
+#ld-inset svg {min-height:0;width:clamp(42px,5vw,69px);height:auto;margin:auto}
+#ld-empty {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#123d40;color:white;font-weight:600;font-size:13px;border-radius:12px;padding:7px 10px;pointer-events:none;text-align:center}
+@media(max-width:760px){
+ .ld-pick {padding:7px;gap:6px}
+ .ld-pick label {font-size:13px;max-width:65px}
+ .ld-pick select {padding:6px 3px;font-size:14px}
+ .ld-pick button {padding:6px 9px}
+ .language-mode #map{height:clamp(350px,111vw,540px)}
+ .language-mode #legend{font-size:14px;padding:9px}
+ .language-mode #regions button.ld-present b:after{width:6px;height:6px;margin-left:3px}
+ #ld-inset {top:4px;right:4px;padding:3px;font-size:10px}
+ #ld-inset svg{width:36px;height:62px}
+ .language-mode .compass{left:7px;top:6px}
+ .language-mode .ctl{bottom:5px;left:5px}
+ .language-mode #hint{font-size:13px}
 }
-.ld-field svg {width:21px;height:21px;min-height:0;flex:0 0 21px;pointer-events:none}
+.language-mode #frame:has(#map [data-zone]) :is(.compass,.ctl){display:none}
+#hint #ld-source{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;min-height:44px;margin-top:8px;padding:6px 10px;color:#11514d;background:#e6f2ee;border-radius:9px;text-decoration:none}
+#ld-source span{font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#ld-source small{font-size:12px;color:#435e59}
+#hint #ld-source:is(:hover,:focus-visible){background:#d3e9e2}
 
 #tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 #tabs button{min-height:44px}
@@ -1513,6 +1518,7 @@ function choose(id, scroll = true) {
 function change(i) {
   exitStory();
   halt();
+  if(i===3 && tab!==3){ languageOrigin=[reg,prov]; if(reg<0) reg=regionsWithMarks()[0] ?? -1; } else if(tab===3 && i!==3) [reg,prov]=languageOrigin;
   tab = i;
   den = 2;
   cat = "A";
@@ -1672,6 +1678,7 @@ function setView() {
   $("map").style.touchAction = zoom > 1 ? "none" : "pan-y";
 }
 function draw(events) {
+  if(tab===3){drawLanguage();return;}
   let a = group(),
     br = {
       5: [0.1, 0.25, 0.5, 1, 5],
@@ -2188,6 +2195,7 @@ function refPanel() {
   );
 }
 
+const zones={"checked":"2026-12-13","source":"https://thaichurches.org/church-locations","resolution":"1 degree, visual estimate","anchors":{"0-9818":[98.5,18.5],"0-9817":[98.54,17.54],"0-9918":[99.5,18.5],"0-9917":[99.5,17.5],"0-10018":[100.5,18.5],"2-9814":[98.7,14.65],"2-9913":[99.57,13.51],"0-9919":[99.5,19.5],"2-10112":[101.51,12.82],"3-9810":[98.86,10.34],"0-9719":[97.91,19.28],"0-9920":[99.67,20.16],"0-10019":[100.43,19.42],"2-10013":[100.51,13.69],"3-9807":[98.43,7.91],"3-10007":[100.25,7.43],"3-10006":[100.54,6.72],"1-10217":[102.49,17.48],"1-10116":[101.72,16.42],"1-10216":[102.5,16.5],"1-10316":[103.5,16.5],"1-10416":[104.43,16.46],"1-10415":[104.5,15.5],"1-10515":[105.27,15.48],"1-10414":[104.49,14.69],"0-9718":[97.8,18.47],"0-10017":[100.49,17.5],"0-9816":[98.79,16.58],"0-9916":[99.5,16.5],"0-10020":[100.25,20.16],"0-9819":[98.5,19.37],"1-10117":[101.59,17.43],"2-9815":[98.61,15.21],"2-9914":[99.5,14.5],"3-9808":[98.63,8.56],"0-10118":[101.1,18.57],"0-10116":[101.28,16.58],"1-10315":[103.5,15.5],"1-10314":[103.49,14.68],"0-10119":[101.13,19.29],"3-10106":[101.44,6.4],"1-10318":[103.55,18.18],"1-10417":[104.34,17.41],"1-10214":[102.5,14.58],"1-10317":[103.5,17.5],"1-10215":[102.5,15.5],"2-10212":[102.36,12.56],"2-9911":[99.52,11.46],"3-9908":[99.49,8.49]},"index":{"45":["0-9818","0-9817","0-9918","0-9917","0-10018","2-9814","2-9913"],"64":["0-9919","0-9818","2-9814","2-10112","3-9810"],"63":["0-9719"],"50":["0-9919","0-9920","0-10019","0-9918","2-10013","3-9807","3-10007","3-10006"],"67":["1-10217","1-10116","1-10216","1-10316","1-10416","1-10415","1-10515","1-10414"],"55":["0-9718","0-9818","0-9918","0-10018","0-9919","0-9920","0-10019","0-10017","0-9816","0-9916","0-9817","0-10020","0-9819","1-10117"],"44":["0-9919","0-9816"],"46":["0-9918","0-9817","0-9816","2-9815","2-9814","2-9914","2-9913","2-10013","3-9807"],"68":["0-9919","0-10017","1-10216","2-10013","3-9808"],"43":["0-9918"],"49":["0-9919","0-9916"],"72":["0-9719","0-9718","0-9818","0-9918","0-9919","0-10019","0-10018","0-10118","0-10020","0-9816","0-9817","0-10116","2-10013"],"51":["0-9920","0-10020","0-10019","0-10018","0-9918","0-9916"],"74":["0-9819","0-9919","0-9918"],"53":["1-10315","1-10314"],"54":["0-10020","0-10019","0-10119","0-9918"],"56":["0-9919","0-9918","2-10013"],"57":["1-10314"],"58":["0-9919","0-9816","3-10106"],"59":[],"52":["0-9718","0-9818","0-9919","0-9918","0-10119"],"60":["0-9819","0-9916"],"61":["0-10119","0-10018","0-10118"],"65":["0-9919"],"47":["0-9719","0-9819","0-9919","0-9920"],"66":["1-10318","1-10417","1-10416","1-10214","2-10013"],"75":["2-10013"],"73":["0-9918"],"48":["0-9919","0-9917","1-10317","1-10215","1-10415","2-10013","2-10212","2-9911","3-9908"]}};
 // Language filter labels observed in the public Harvest directory, 2026-12-13.
 // Only source codes, names and search aliases. No location or membership records.
 const harvestLanguages = [
@@ -2221,81 +2229,132 @@ const harvestLanguages = [
   [67,"Thai, Isaan","伊森语","泰语 东北泰语 Isan Northeast"],
   [55,"Thai, Northern","北部泰语","泰北 甘勐 Northern Thai"]
 ];
-const harvestBase = "https://thaichurches.org/church-locations";
-let languageQuery = "", allLanguages = false;
-function languageDirectory() {
-  let root = $("language-directory");
-  if (tab !== 3) { root?.remove(); return; }
-  if (!root) {
-    root = document.createElement("div");
-    root.id = "language-directory";
-    $("regions").before(root);
-  }
-  const t = reviewCopy;
-  const title = t("按语言查找教会","Find churches by language");
-  root.innerHTML = `
-    <div class="ld-panel">
-      <div class="ld-intro">
-        <div class="ld-meta">eSTAR · HARVEST <span>${t("全国","Thailand")}</span></div>
-        <h2>${title}</h2>
-        <p>${t("选择语言，在新窗口查看 eSTAR 教会分布图。教会使用的语言不一定代表会众的族裔。","Choose a language to open its eSTAR map in a new tab. A language label does not identify the ethnicity of a congregation.")}</p>
-        <div class="ld-field">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
-          <input type="search" id="ld-search" maxlength="64" autocomplete="off" aria-label="${title}" placeholder="${t("搜索语言，如克伦、华语、Isan","Search languages, e.g. Karen or Isan")}">
-          <button id="ld-clear" aria-label="${t("清空搜索","Clear search")}">×</button>
-        </div>
-        <button id="ld-skip">${t("跳至四区研习","Skip to regional studies")} ↓</button>
-      </div>
-      <div class="ld-body">
-        <div class="ld-head"><strong id="ld-count" role="status"></strong><button id="ld-more" aria-controls="ld-links"></button></div>
-        <div id="ld-links"></div>
-        <p class="ld-note">${t("部分教会因隐私或安全原因未列出。查看原站地图需要联网。","Some churches are withheld for privacy. Missing entries do not imply absence. Maps require internet access.")} ${L(harvestBase,t("原站目录","Source directory"))}</p>
-      </div>
-    </div>
-    <div class="ld-regions" tabindex="-1" id="ld-regions"><h2>${t("四区研习","Regional studies")}</h2>
-    <small>${t("选择地区阅读族群与教会记录。下图按研习区着色，不随语言搜索变化。","Select a region to read community and church records. Map colors show study areas, independent of language search.")}</small></div>`;
-  const input = $("ld-search"), more = $("ld-more"), clear = $("ld-clear");
-  input.value = languageQuery;
-  function show() {
-    const normalize = s => s.toLowerCase().replace(/[,·，]/g," ").replace(/族$/g,"").trim();
-    const q = normalize(languageQuery);
-    const matches = harvestLanguages.filter(row => {
-      const words = normalize(row.slice(1).join(" "));
-      return q.split(/\s+/).every(w => words.includes(w));
-    });
-    const expanded = Boolean(q) || allLanguages;
-    const rows = expanded ? matches : [45,64,50,67,55,46].map(id => harvestLanguages.find(r=>r[0]===id));
-    clear.hidden = !input.value;
-    more.hidden = Boolean(q);
-    more.setAttribute("aria-expanded",String(expanded));
-    more.textContent = allLanguages ? t("收起 −","Show less −") : t("全部 "+harvestLanguages.length+" 种 ＋","All "+harvestLanguages.length+" ＋");
-    $("ld-count").textContent = q ? t("匹配 "+rows.length+" 种语言",rows.length+" matches") :
-      expanded ? t("全部语言","All languages") : t("快速查看","Quick links");
-    $("ld-links").innerHTML = rows.map(([id,source,zh]) =>
-      L(harvestBase+"?languageId="+id,en?source:zh)).join("") ||
-      '<p>'+t("目录没有匹配的语言标签。试试其他拼写，或清空搜索查看全部。","No matching language label. Try another spelling or clear your search to browse all.")+'</p>';
-  }
-  input.addEventListener("keydown", event => {
-    if (event.key === "Escape" && input.value) {
-      event.preventDefault();
-      clear.click();
-    }
-  });
-  input.oninput = () => {languageQuery=input.value;show();};
-  clear.onclick = () => {input.value=languageQuery="";allLanguages=true;show();input.focus();};
-  more.onclick = () => {allLanguages=!allLanguages;show();};
-  $("ld-skip").onclick = () => {const h=$("ld-regions");h.focus({preventScroll:true});h.scrollIntoView({block:"start"});};
-  show();
+let languageId = 45, languageOrigin = [-1,""];
+const languageName = row => row[en ? 1 : 2];
+const regionsWithMarks = () => [...new Set(zones.index[languageId].map(k => Number(k[0])))];
+function selectLanguage(id) {
+  languageId = id;
+  const areas = regionsWithMarks();
+  scope(areas.includes(reg) ? reg : (areas[0] ?? -1));
+  $("ld-select").focus({preventScroll:true});
+  if (innerWidth < 761) $("language-directory").scrollIntoView({block:"start"});
 }
-
-// A shareable entry point, independent of the visitor's search and map selection.
-if (location.hash === "#languages") tab = 3;
-window.addEventListener("hashchange", () => {
-  if (location.hash === "#languages") {
-    change(3);
-    window.scrollTo(0, 0);
+function languageDirectory() {
+  $("ld-inset")?.remove();
+  $("ld-empty")?.remove();
+  $("map").removeAttribute("aria-label");
+  const host = $("map").closest("main");
+  host.classList.toggle("language-mode",tab===3);
+  $("language-directory")?.remove();
+  if (tab!==3) {
+    $("legend").removeAttribute("aria-live");
+    $("aside").removeAttribute("tabindex");
+    return;
   }
-});
+  const t=reviewCopy, root=document.createElement("div");
+  root.id="language-directory";
+  $("regions").before(root);
+  const label=t("教会语言","Church language");
+  const options=harvestLanguages.map(row=>'<option value="'+row[0]+'" '+(row[0]===languageId?'selected':'')+'>'+languageName(row)+'</option>').join("");
+  root.innerHTML=`<div class="ld-pick"><label for="ld-select">${label}</label>
+    <select id="ld-select">${options}</select>
+    <button id="ld-find" aria-expanded="false" aria-controls="ld-panel">${t("搜索","Search")}</button></div>
+    <div hidden id="ld-panel"><input type="search" maxlength="64" id="ld-search" aria-label="${label}" placeholder="${t("中英文搜索，如华语、克伦、Isan","Search 29 languages, e.g. Chinese, Karen")}"><div id="ld-list"></div></div>`;
+  $("ld-select").onchange=e=>selectLanguage(Number(e.target.value));
+  const search=$("ld-search"), panel=$("ld-panel"), find=$("ld-find");
+  function update(){
+    const words=search.value.toLowerCase().replace(/[,，·]/g," ").trim().replace(/族$/,"").split(/\s+/);
+    const rows=harvestLanguages.filter(row=>words.every(w=>row.slice(1).join(" ").toLowerCase().includes(w)));
+    $("ld-list").innerHTML=rows.map(r=>'<button data-lang="'+r[0]+'">'+languageName(r)+'</button>').join("") ||
+      '<p role="status">'+t("未找到匹配标签，请尝试其他拼写。","No matching label. Try another spelling.")+'</p>';
+  }
+  find.onclick=()=>{
+    panel.hidden=!panel.hidden;find.setAttribute("aria-expanded",String(!panel.hidden));
+    find.textContent=panel.hidden?t("搜索","Search"):t("关闭","Close");
+    if(!panel.hidden){update();search.focus();}
+  };
+  search.oninput=update;
+  search.onkeydown=e=>{
+    if(e.key==="Escape"){e.preventDefault();find.click();find.focus();}
+    if(e.key==="Enter"&&!e.isComposing&&$("ld-list").childElementCount===1)$("ld-list").querySelector("button")?.click();
+  };
+  $("ld-list").onclick=e=>{if(e.target.dataset.lang)selectLanguage(Number(e.target.dataset.lang));};
+  const areas=regionsWithMarks();
+  [...$("regions").children].forEach((b,i)=>{
+    if(!i)b.innerHTML='<b>'+t("四区","All")+'</b><span>'+t("总览","Overview")+'</span>';
+    else if(areas.includes(i-1))b.classList.add("ld-present");
+    b.setAttribute("aria-pressed",String(i-1===reg));
+  });
+  const link=document.createElement("button");
+  link.textContent=t("查看区域研习 ↓","Regional notes ↓");
+  link.onclick=()=>{const a=$("aside");a.tabIndex=-1;a.focus({preventScroll:true});a.scrollIntoView({block:"start"});};
+  $("filters").append(link);
+}
+const ldBounds=[[97.34,14.93,101.80,20.47],[100.88,14.08,105.64,18.45],[98.18,10.95,102.94,15.67],[97.64,5.61,102.10,11.04]];
+function drawLanguage() {
+  const t=reviewCopy, svg=$("map"), all=reg<0;
+  const current=languageName(harvestLanguages.find(r=>r[0]===languageId));
+  const areas=regionsWithMarks();
+  const caption=current+" · "+(all?t("四区总览","Regional overview"):region(reg));
+  $("legend").innerHTML='<strong>'+caption+'</strong><span>'+t("约 1° 网格","~1° grid")+'</span>';
+  $("legend").setAttribute("aria-live","polite");
+  svg.setAttribute("aria-label",caption);
+  const box=i=>{
+    const [w,s,e,n]=ldBounds[i], [x,y]=project([w,n]),[x1,y1]=project([e,s]);
+    return [x,y,x1-x,y1-y];
+  };
+  let shapes="",marks="",labels="";
+  const view=all?[0,0,480,544]:box(reg);
+  if(!all){view[0]-=15;view[1]-=12;view[2]+=30;view[3]+=24;}
+  if(!bounds){bounds=view;px=view[0]+view[2]/2;py=view[1]+view[3]/2;}
+  for(const i of all?[0,1,2,3]:[reg]){
+    const [x,y,w,h]=box(i), k=all?Math.min(211/w,216/h):1;
+    const left=i%2*240, top=Math.floor(i/2)*272;
+    const trf=all?'translate('+(left+120-w*k/2)+' '+(top+150-h*k/2)+') scale('+k+') translate('+(-x)+' '+(-y)+')':'';
+    if(all) shapes+='<g data-zone="'+i+'" style="cursor:pointer"><rect x="'+(left+4)+'" y="'+(top+4)+'" width="232" height="264" rx="10" fill="#f6faf8" stroke="#c7d7d4"/><text x="'+(left+120)+'" y="'+(top+29)+'" font-size="17" font-weight="700" text-anchor="middle" fill="#174d48">'+region(i)+' ＋</text></g>';
+    const members=P.filter(r=>r[7]===i);
+    shapes+='<g transform="'+trf+'" fill-rule="evenodd">'+members.map(r=>'<path '+(all?'data-zone="'+i+'" ':'')+'data-id="'+r[0]+'" d="'+paths[r[0]]+'" fill="'+(prov===r[0]?'#f5d798':'#b9d9cb')+'" stroke="#fff" stroke-width="1.3" vector-effect="non-scaling-stroke"><title>'+name(r)+'</title></path>').join("")+'</g>';
+    const dots=zones.index[languageId].filter(key=>Number(key[0])===i).map(key=>project(zones.anchors[key]));
+    marks+='<g transform="'+trf+'">'+dots.map(([cx,cy])=>'<g class="ld-spot" transform="translate('+cx+' '+cy+')"><circle r="12" fill="#b34518" opacity=".16"/><circle r="5" stroke="#fff" stroke-width="1.6" fill="#b84418"/></g>').join("")+'</g>';
+    if(!all){
+      const refs=[[57,50,55,63,65,60],[41,48,40,34,30],[71,10,20,23,77],[86,84,83,90,96]][i];
+      const placed=[];
+      for(const ref of new Set((prov?[prov]:[]).concat(refs.map(v=>"TH-"+v)))){
+        const [cx,cy]=centers[ref],title=name(by(ref)),size=en?7.6:9.5;
+        const half=title.length*(en?2.15:4.9)+3;
+        const tx=Math.max(view[0]+half+2,Math.min(cx,view[0]+view[2]-half-2));
+        const ty=[0,12,-12,22,-22].map(offset=>cy+offset).find(v=>v>view[1]+5 && v<view[1]+view[3]-5 &&
+          placed.every(([a,b,c])=>Math.abs(v-b)>12||Math.abs(tx-a)>half+c) &&
+          dots.every(([a,b])=>Math.abs(v-b)>11||Math.abs(tx-a)>half+6));
+        if(ty==null)continue;
+        placed.push([tx,ty,half]);
+        labels+='<text x="'+tx+'" y="'+ty+'" dominant-baseline="central" font-size="'+size+'" text-anchor="middle" font-weight="650" fill="#133e40" stroke="#fafffa" stroke-width="2.2" paint-order="stroke">'+title+'</text>';
+      }
+    }
+  }
+  svg.innerHTML='<g id="polys">'+shapes+'</g><g pointer-events="none">'+marks+labels+'</g>';
+  setView();
+  $("ld-inset")?.remove();$("ld-empty")?.remove();
+  if(!all){
+    const inset=document.createElement('div');
+    inset.id='ld-inset';
+    inset.innerHTML='<svg viewBox="88 12 396 682" aria-hidden="true">'+P.map(r=>'<path d="'+paths[r[0]]+'" fill="'+(r[7]===reg?'#125a52':'#c1d5d0')+'"/>').join("")+'</svg>'+t("全国","Thailand");
+    $("frame").append(inset);
+  }
+  if(!areas.length||(!all&&!areas.includes(reg))){
+    const empty=document.createElement("div");
+    empty.id="ld-empty";
+    empty.textContent=areas.length?t("本区未见可辨点群","No visible cluster here"):t("原站未返回记录","No source records returned");
+    $("frame").append(empty);
+  }
+  $("hint").innerHTML='<strong>'+t("橙点表示原图点群的大致范围","Orange dots indicate approximate clusters")+'</strong> · '+t("地名仅供定位。点数不代表教会数，空白不代表没有教会。","Labels are reference areas. Dots are not counts. Blank areas may have churches.")+
+    '<a id="ld-source" href="https://thaichurches.org/church-locations?languageId='+languageId+'" target="_blank" rel="noopener noreferrer">'+
+    '<span>'+t("查看 eSTAR 原站地图","View map on eSTAR")+' ↗</span><small>'+t("需联网","Internet required")+'</small></a>'+
+    '<details><summary>eSTAR · Harvest　2026-12-13 · '+t("读图说明","Map notes")+'</summary>'+
+    t("根据原站语言筛选图人工判读，按约一度网格合并，符号放在格内陆地区域。原图有重叠和合并点，边界附近存在误差。请勿据此判断具体府、堂址或族群人口。部分教会未公开。","Read manually from language-filtered maps, grouped into roughly one-degree cells and drawn on land within them. Overlap, clustering and boundary uncertainty limit coverage. Do not infer province membership, addresses or ethnicity. Some churches are omitted.")+'</details>';
+}
+if(!location.hash||location.hash==="#languages"){tab=3;reg=0;}
+window.addEventListener("hashchange",()=>{if(location.hash==="#languages"){change(3);window.scrollTo(0,0);}});
 
 function paintContent() {
   if (tab === 4) {
@@ -2553,11 +2612,11 @@ function paintContent() {
             "</p>" +
             small(refs(e[6])) +
             '<hr style="border:0;border-top:1px solid #e3ebe5">' +
-            small(region(i) + tr("protestantTotalsForTheEntireRegion")) +
+            small(region(i) + reviewCopy(" · 全区新教合计（所有语言）"," · Protestant totals, all languages")) +
             stats(totals(P.filter((v) => v[7] === i))) +
             btn(
               zone < 0 ? tr("exploreRegion") : tr("viewProvincialData"),
-              zone < 0 ? "scope(" + i + ")" : "reg=" + i + ";change(0)",
+              zone < 0 ? "scope(" + i + ")" : "reg=" + i + ";languageOrigin=[reg,prov];change(0)",
             ),
         );
       }
@@ -2593,7 +2652,7 @@ $("map").onclick = (e) => {
   let z = e.target.closest("[data-zone]"),
     g = e.target.closest("[data-id]");
   if (z) scope(+z.dataset.zone);
-  else if (g) choose(g.dataset.id);
+  else if (g) choose(g.dataset.id,tab!==3);
 };
 $("plus").onclick = () => {
   zoom = Math.min(5, zoom * 1.45);
@@ -2691,6 +2750,7 @@ function storyHash(){
   else reading=false;
 }
 storyHash();
+if(!location.hash)reading=true;
 window.addEventListener("hashchange",()=>{storyHash();render()});
 
 render();

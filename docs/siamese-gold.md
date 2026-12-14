@@ -3,7 +3,7 @@
 
 在导航中点「信仰故事」，或在 index.html 后加 `#siamese-gold-1` 至 `#siamese-gold-15`。手机逐格阅读，宽屏三格并排。目录可换章，点图放大。章末地名链接进入现代府级地图，点「返回故事」回到原章。右上角可切换中文、English、ไทย。插画为 AI 情境重现，章节注明参考范围及书目。
 
-Open Faith stories from the navigation. Each chapter has three illustrated panels, a province lookup and source notes. The reader works from a downloaded index.html without external requests. External bibliography links require a connection. The story is an independent retelling. Modern province boundaries are for orientation only. Download PDFs separately for offline reading. Thai story text is a draft. Some map detail panels still use English.
+Open Faith stories from the navigation. Each chapter has three illustrated panels, a province lookup and source notes. The reader works from a downloaded index.html without external requests. External bibliography links require a connection. The story is an independent retelling. Modern province boundaries are for orientation only. Download PDFs separately for offline reading. Thai story text is a draft. Thai map panels include provisional institution names. Expand ชื่อภาษาอังกฤษ to compare with the English directory.
 
 ## 本章参考与核对范围
 
@@ -22,3 +22,8 @@ Chromium 离线模拟 320、412、1280 px，三语各 15 章，检查三图与�
 - 365 px 触控模拟，逐个检查 20 个府级入口和原章返回。没有自动请求外部资料。
 - 仅增加 data: 图片许可。史料链接由读者主动打开。此处记录离线浏览器测试，未覆盖手机实机。
 - 合入离线分区地图，29 个语言选项共用 49 个示意网格。参考点按网格与分区陆地的交集生成。保留 eSTAR 可选来源链接。
+
+## 泰文地图复核 · 2026-12-14
+
+- 补齐官方医疗教育、宗教调查、地方习俗、全国与伊森概况、统计区、四区语言与教会介绍、30 条历史事件、20 个地名及 42 家机构的泰文。机构支持泰文检索，可展开英文名核对。保留原文书目、出处和署名。译名尚未逐项核对注册名称。
+- 离线 Chromium 320 px 下检查 191 个状态。逐府核对教育部数字与内置数据、逐府检查统计区显示，并切换 8 个时间段和 29 个语言选项。检查侧栏泰文、未定义值、意外中文及页面宽度。三语 320、412、1280 px 回归通过。未用手机实机复测，测试不代表外部史料核验或母语审定。

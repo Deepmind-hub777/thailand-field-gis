@@ -1,0 +1,270 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self';media-src 'self';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"><title>SG · 01</title>
+<style>
+#sg{--ink:#123e3c;--paper:#fffaf0;--copper:#875321;color:var(--ink);margin:14px auto 0;background:var(--paper);border:1px solid #ded7bf;border-radius:16px;padding:clamp(13px,2.3vw,32px)}
+#sg button,#sg select,#sg-return{min-height:44px}
+#sg button,#sg select{background:transparent;border:1px solid #ccbf9e}
+#sg .sg-line,#sg .sg-foot,#sg .sg-places{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#sg .sg-line,#sg .sg-foot{justify-content:space-between}
+#sg .sg-line{padding-bottom:16px;border-bottom:1px solid #d8c69f}
+#sg .sg-book{font:600 21px Georgia,serif;letter-spacing:1px;color:var(--copper)}
+#sg .sg-book:before{content:"◆";font-size:12px;vertical-align:middle;margin-right:9px}
+#sg .sg-tools{display:flex;gap:6px;align-items:center}
+#sg .sg-tools select{width:min(310px,50vw);font-weight:600;min-width:0;text-overflow:ellipsis}
+#sg .sg-tools button{min-width:44px;font-size:20px;padding:5px}
+#sg button:disabled{opacity:.35;cursor:default}
+#sg .sg-index{font:600 13px Georgia,serif;letter-spacing:2px;color:var(--copper)}
+#sg .sg-title{display:flex;align-items:center;gap:14px;margin:20px 0 16px;flex-wrap:wrap}
+#sg h2{font-size:clamp(24px,2.55vw,36px);margin:0;line-height:1.24}
+#sg .sg-date{font-size:14px;color:#76502a;margin-left:auto}
+#sg .sg-pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px)}
+#sg figure{margin:0}
+#sg .sg-pic{padding:0;position:relative;display:block;width:100%;overflow:hidden;border:0;border-radius:5px;background:#251f15}
+#sg img{width:100%;display:block;aspect-ratio:545/305;object-fit:cover}
+#sg .sg-pic span{position:absolute;bottom:0;left:0;font:16px Georgia;color:#fff3cb;background:#102c28ed;padding:6px 12px;border-radius:0 5px 0 0}
+#sg .sg-pic:after{content:"⤢";position:absolute;bottom:6px;right:8px;color:white;font-size:20px;text-shadow:0 1px 4px black}
+#sg figcaption{font:18px/1.85 Georgia,"Songti SC","Noto Serif CJK SC",serif;color:#332b20;margin:13px 1px 8px}
+#sg .sg-foot{border-top:1px solid #d8c69f;padding-top:14px;margin:12px 0}
+#sg .sg-places{gap:6px;font-size:14px}
+#sg .sg-next,#sg-return{background:#124844;color:#fff7df;padding:10px 18px;border:none;font-weight:600}
+#sg-return{margin:12px 0 0}
+#sg details{font-size:14px;color:#564d3e;padding:0;margin:0}
+#sg summary{cursor:pointer;padding:10px 0}
+#sg p{margin:8px 0}
+#sg-dialog{width:min(96vw,1050px);background:#101d1d;color:white;padding:10px;border:0;border-radius:10px}
+#sg-dialog::backdrop{background:#030b0ee0}
+#sg-dialog img{max-height:80vh;object-fit:contain}
+#sg-dialog button{background:#fffaf0;color:#123e3c}
+@media(max-width:850px){
+ #tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #sg .sg-pages{grid-template-columns:1fr;gap:20px}
+ #sg{max-width:590px}
+ #sg .sg-title{gap:8px}
+ #sg .sg-date{width:100%;margin:0}
+ #sg .sg-tools,#sg .sg-next{width:100%}
+ #sg .sg-tools select{flex:1;width:0}
+ #sg figcaption{margin:10px 2px 0}
+ #sg .sg-book{font-size:19px}
+ #sg .sg-line{gap:12px}
+}
+#sg .sg-menu{position:relative;min-width:0;width:min(310px,50vw);border:1px solid #ccbf9e;border-radius:10px;padding:9px 32px 9px 12px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#sg .sg-menu:after{content:"⌄";position:absolute;right:12px;top:6px}
+#sg .sg-menu:focus-within{outline:2px solid #b66b25}
+#sg .sg-menu select{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;z-index:1}
+@media(max-width:850px){#sg .sg-menu{flex:1;width:0;font-size:14px}}
+#languages-ui{display:flex;gap:3px;padding:3px;border:1px solid #c4d7cf;background:white;border-radius:13px;flex-shrink:0}
+#languages-ui button{font:600 14px/1.4 system-ui,sans-serif;min-height:44px;min-width:50px;background:white;border:none;color:#154942;padding:6px 11px}
+#languages-ui [aria-pressed="true"]{background:#12534c;color:white}
+#sg .proof{border-top:1px solid #ccbf9e;margin-top:20px;padding:20px 0 4px;font-size:15px;line-height:1.7;color:#344441;overflow-wrap:anywhere}
+#sg .proof h3{font-size:21px}
+#sg .proof>.finding{border-left:3px solid #bf8947;background:#f7eed9;padding:10px 14px}
+#sg .citation{margin:14px 0;padding:15px 0 0;border-top:1px solid #e7dcc4}
+#sg .citation strong{color:#174844;font-size:17px}
+#sg .citation p{font-size:14px}
+.papers{display:flex;gap:8px;flex-wrap:wrap}
+#sg a.paper{display:inline-flex;align-items:center;min-height:44px;background:#e7efe9;color:#114b45;padding:8px 13px;border:1px solid #cbdbcf;border-radius:9px;text-decoration:none;font-weight:600;font-size:14px}
+#sg a.paper:hover{background:#d1e7dc}
+#sg .proof small{display:block;font-size:13px}
+:lang(th) #sg figcaption{font:18px/1.85 "Noto Serif Thai",serif}
+html[lang=th] :is(h1,h2,#sg h2,#sg .sg-book){font-family:"Noto Serif Thai",serif;letter-spacing:0;line-height:1.52}
+html[lang=th] :is(button,select,#regions b){overflow-wrap:anywhere;line-height:1.5}
+html[lang=th] #regions b{font-size:13px}
+html[lang=th] #sg .sg-date{margin-left:0}
+html[lang=th] #tabs button{padding:4px 2px;font-size:13px}
+html[lang=th] header{flex-wrap:wrap}
+#thai-note{font-size:14px;margin:8px 0;color:#365c55}
+@media(max-width:680px){header{flex-wrap:wrap;gap:6px;padding-bottom:10px}#languages-ui{margin-left:auto}#languages-ui button{font-size:14px}html[lang=th] h1{font-size:20px}#sg .sg-title{overflow-wrap:anywhere}#sg .sg-date{margin:0}html[lang=th] #tabs button{font-size:12px}#sg .proof{font-size:15px}}
+:lang(th) .review-table th{overflow-wrap:anywhere}html:lang(th) #aside{line-height:1.65;overflow-wrap:anywhere}html:lang(th) #tabs button{white-space:normal}#sg .listen{background:#103e3c;color:#fff9e9;border-radius:12px;padding:12px 16px;margin:0 0 18px;display:grid;gap:7px}
+#sg .listen-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+#sg .listen button{font:inherit;color:inherit;margin:0;padding:6px 11px;border-color:#ffffff61}
+#sg button#say{background:#ffdf9c;color:#173933;border:0;font-weight:700;min-width:92px}
+#sg .listen #allmode{font-size:14px}
+#sg .listen #allmode[aria-pressed=true]{background:#fff4d6;color:#103e3c}
+#sg .listen a{font-size:14px;color:#ffdf9c;margin-left:auto;line-height:2}
+#sg .listen select{padding:4px;background:#103e3c;color:#fff;border:0;width:auto;font-size:14px}
+#sg .track{display:flex;align-items:center;gap:10px;font:13px system-ui;font-variant-numeric:tabular-nums}
+#sg .track input{accent-color:#f9da9c;min-width:0;width:100%;flex:1;height:26px;margin:0;cursor:pointer}
+#sg .listen small{font-size:13px;color:#d7e8df;line-height:1.55}
+#sg #readmode{color:var(--ink);font-weight:600;background:#f4ead2;margin-left:auto;padding:6px 12px}
+#sg .transcript{max-width:700px;margin:0 auto}
+#sg .transcript section{border-top:1px solid #e2d3b5;padding:18px 0;scroll-margin-top:16px}
+#sg .transcript h3{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:21px}
+#sg .transcript button{padding:6px 10px;min-width:50px;color:#124844;flex-shrink:0}
+#sg .transcript section.playing button{background:#124844;color:#fff}
+#sg .transcript p{font:19px/1.85 Georgia,"Songti SC",serif;color:#342b21;margin:12px 0}
+#sg.fullread :is(.sg-pages,.sg-foot,.proof){display:none}
+#sg .listen [hidden],#sg .transcript[hidden]{display:none}
+@media(max-width:600px){#sg .listen{padding:10px 12px}#sg .listen-row{gap:3px 6px}#sg .listen button{padding:6px 9px}#sg .listen a{margin-left:0}#sg .listen select{margin-left:auto}}
+#sg.fullread .listen{position:sticky;top:4px;z-index:4;box-shadow:0 2px 6px #12292322}
+#sg .transcript section{scroll-margin-top:210px}
+@media(max-width:600px){#sg .sg-title{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;margin:12px 0}#sg .sg-title h2{grid-area:1/2/2/4;font-size:22px}#sg .sg-date{grid-area:2/1/3/3;margin:0}#sg #readmode{grid-area:2/3/3/4;padding:5px 8px;font-size:14px}#sg .listen-row{justify-content:space-between}#sg .listen a{font-size:13px}#sg .listen #speed{font-size:13px;padding:0}}
+#regions.official{grid-template-columns:repeat(6,minmax(0,1fr))}
+#regions.official button{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){#regions.official{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#sg .listen[hidden],#sg .transcript[hidden]{display:none!important}
+#sg .sg-title #readmode{margin-left:auto;white-space:normal;max-width:100%;background:transparent;border:0;color:#80531d;font-size:14px;padding:3px 6px}
+#sg .sg-title .sg-date{margin-left:0}
+#sg .event-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.metric-value{font:600 24px Georgia,serif}
+#legend small{display:block;line-height:1.55;margin-top:5px}
+#course{width:min(630px,94vw);max-height:85dvh;border:none;color:#123e3c;background:#fffaf0;border-radius:16px;padding:24px;line-height:1.7}
+#course::backdrop{background:#062321aa}
+#course h3,#course details{margin-top:17px;border-top:1px solid #d8c69f;padding-top:12px}
+#course p{margin:6px 0 10px}
+#course form{float:right}
+#course button,#sg .event-links button{padding:7px 12px;min-height:42px;background:#e3efe8;color:#103e3c}
+#course summary{font-weight:700;cursor:pointer}
+#sg .transcript section{position:static}
+#sg .listen-row{justify-content:flex-start}
+#sg .listen-row select{margin-left:auto}
+#sg .listen-row button[hidden]{display:none}
+#scope-note{font-size:13px;margin:10px 0 4px;color:#42675f}
+#filters select{max-width:100%}
+#sg .sg-tools[hidden],#sg.fullread .event-links{display:none!important}
+
+*{box-sizing:border-box}body{margin:0;background:#ede9df;color:#123e3c;font:16px/1.6 system-ui,sans-serif;padding:0 14px 40px}
+body>header,#sg{max-width:1080px;margin:auto}body>header,.bar,.pager,.foot,.refs{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}body>header{padding:13px 1px}
+a{color:#165950;text-underline-offset:4px}button,select,.foot a{font:inherit;border:1px solid #c8c2ad;padding:7px 12px;color:inherit;border-radius:9px;background:none;cursor:pointer;max-width:100%;min-height:42px}button:hover,button[aria-pressed=true],#sg .forward{background:#124844;color:#fff8db}
+#sg{padding:clamp(14px,3.8vw,44px);overflow-wrap:anywhere}
+.brand{font-size:13px;color:#875321;letter-spacing:1.6px;font-weight:600}.mast h1{font:600 clamp(28px,5vw,44px)/1.4 Georgia,serif;margin:5px 0}.mast{margin:0 0 17px;border-bottom:1px solid #ccbf9e;padding-bottom:16px}
+#sg .sg-title{display:flex;align-items:center;gap:8px;margin:16px 0;flex-wrap:wrap}#sg .sg-title h2{font-size:clamp(21px,3vw,29px)}#sg .sg-date{margin-left:0}#sg .sg-tools{display:flex;gap:5px;min-width:0}#sg-tools select,#sg .sg-tools select{width:min(49vw,270px);font-size:15px}
+.scene{display:block;width:100%;background-size:cover;background-repeat:no-repeat;aspect-ratio:16/8.94;border-radius:6px}#sg .sg-pages{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(16px,3vw,34px);align-items:start}#sg .sg-pages article p{font:clamp(18px,1.7vw,21px)/1.86 Georgia,"Songti SC",serif;color:#32271e;margin:0 0 14px}
+#sg .sg-pages article p:first-child:first-letter{color:#91541b;font-size:1.32em}html[lang=th] #sg .sg-pages article p:first-child:first-letter{font-size:inherit}
+#sg small{font-size:13px;color:#685941}#sg .listen small{color:#d7e8df}#sg .plate{display:flex;align-items:center;gap:14px;margin-top:16px;text-decoration:none;border-top:1px solid #decfb3;padding-top:14px}#sg .plate img{width:34%;max-height:166px;object-fit:contain;aspect-ratio:auto;border-radius:0;background:#e9e1d0}#sg .plate b{display:block}
+#sg .foot{border-block:1px solid #dacbb0;padding:14px 0;margin:14px 0}#sg .foot a{text-decoration:none;display:inline-block;font-size:15px}#sg .refs{align-items:start;justify-content:flex-start;gap:11px 20px;font-size:14px}#sg .note{font-size:15px;color:#53483a}#sg .transcript section{position:static}
+#sg.fullread .chap{display:none}#sg .bar .lang{padding:6px}#sg [hidden]{display:none!important}
+@media(max-width:740px){#sg .sg-pages{grid-template-columns:1fr}#sg .visual{display:contents}#sg .plate{order:3;margin-top:0}body{padding-inline:9px}body>header{font-size:14px}.brand{letter-spacing:.7px}#sg .sg-tools select{width:calc(100% - 102px);min-width:0}#sg .sg-tools{width:100%}#sg .sg-title h2{flex:1}#sg .sg-date{flex-basis:48%}#sg .sg-title #readmode{margin-left:auto}#sg .sg-pages article p{margin-bottom:11px}}
+</style>
+<header><a id="home"></a><div class="bar"><button data-l="zh">中文</button><button data-l="en">English</button><button data-l="th">ไทย</button></div></header>
+<main id="sg"></main>
+<script>
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
+let l=['en','th'].includes(params.get('lang'))?params.get('lang'):'zh',th=l==='th',en=l!=='zh',page=Math.max(0,Math.min(11,parseInt(location.hash.slice(1)) - 1||0));
+const t=(z,e,h)=>th?h:en?e:z,volume=()=>t('兰纳的种子','Seeds of Lanna','เมล็ดพันธุ์ในล้านนา');
+const chapters=[{"ids":["TH-50","TH-57"],"pages":"427–429","plate":"i428","caption":{"zh":"金婚时的麦吉尔夫雷夫妇","en":"The McGilvarys at their golden wedding","th":"พ่อครูและแม่ครูในวาระสมรสครบห้าสิบปี"},"note":{"zh":"银盘由清迈信徒设计。清莱送来的是祝福。封面是创作意象，未按原物复刻。","en":"Chiang Mai designed the tray. Chiang Rai sent a greeting. The cover imagines the gift without claiming to reproduce it.","th":"ถาดเป็นผลงานออกแบบของชาวเชียงใหม่ ส่วนเชียงรายส่งคำอวยพร ภาพปกเป็นจินตนาการ"},"scene":["tray",0,0],"zh":["银盘上的两座桥","1910","一九一〇年十二月六日，清迈。麦吉尔夫雷和妻子索菲娅结婚整整五十年了。远在美国的孩子们发来了电报。清莱的教会也捎来一段祝福，说这两位老师在他们心里，比金子还要宝贵。","清迈的信徒送来一只大银盘。图案是他们自己设计的。一头是一座旧桥，另一头，是刚造好的新桥。两旁各有一间屋子。一所是这对夫妇住了许多年的家。还有一所，原本连他们的家都算不上。","如果你想知道，四十三年以前，这对夫妇带着孩子来到清迈，起初住在什么地方，得先认出银盘上这间屋子。我们顺着宾河，往下游走一程。故事里，有个人正攥着一根绳子。"],"en":["Two bridges on a silver tray","1910","On December the sixth, 1910, a cable arrived in Chiang Mai from the children in America. Daniel and Sophia McGilvary had been married fifty years. A greeting came down from the church in Chiang Rai, too. To the people there, the two teachers were dearer than gold.","The Christians of Chiang Mai came to the house with a great silver tray. They had worked out the design themselves. At one end was the old bridge. At the other, a bridge so new it had only just been finished. Along the sides were two buildings. One was the home the couple had lived in for years. The other had never been meant for a family to live in at all.","How did that second building find its way onto a wedding present? Come back forty-three years, to a bend in the Ping River, well downstream from Chiang Mai. Somewhere out in the current a boatman has hold of a rope."],"th":["สะพานสองแห่งบนถาดเงิน","1910","วันที่หก ธันวาคม ค.ศ. 1910 ที่เชียงใหม่ มีโทรเลขมาจากลูก ๆ ที่อเมริกา วันนั้นแดเนียล แมคกิลวารี กับโซเฟีย ภรรยาของเขา แต่งงานกันมาครบห้าสิบปีพอดี ทางคริสตจักรเชียงรายก็ส่งคำอวยพรมา สำหรับพวกเขา พ่อครูกับแม่ครูเป็นที่รักยิ่งกว่าทองคำ","คริสเตียนเชียงใหม่พากันมาที่บ้านพร้อมถาดเงินใบใหญ่ พวกเขาออกแบบลายดุนกันเอง ปลายถาดข้างหนึ่งเป็นสะพานเก่า อีกข้างเป็นสะพานใหม่ที่เพิ่งสร้างเสร็จ ด้านข้างมีรูปอาคารอยู่สองหลัง หลังหนึ่งเป็นบ้านที่ทั้งคู่เคยอยู่มานาน อีกหลังหนึ่งเดิมทีไม่มีใครตั้งใจสร้างไว้ให้ครอบครัวไหนอยู่อาศัยเลย","แล้วอาคารหลังนั้นมาอยู่บนถาดเงินได้อย่างไร ลองย้อนกลับไปสักสี่สิบสามปี ลงไปตามลำน้ำปิงไกลจากตัวเมืองเชียงใหม่ ที่นั่น มีชายคนหนึ่งกำเชือกอยู่กลางกระแสน้ำ"]},{"ids":["TH-10","TH-63","TH-50"],"pages":"71–76","plate":"i076b","caption":{"zh":"宾河撑船","en":"Poling up the Ping","th":"ถ่อเรือทวนน้ำปิง"},"note":{"zh":"拉亨对应今日达府。急滩位置未作定位。","en":"Raheng is in present-day Tak. The rapid is not mapped.","th":"ระแหงอยู่ในจังหวัดตากปัจจุบัน ไม่ระบุจุดที่เรือผ่านแก่ง"},"scene":["river",0,0],"zh":["第二条船","1867 · 01","一八六七年一月，麦吉尔夫雷一家离开曼谷，乘船北上。走了四个星期，到了拉亨，换了两条走上游的大船。后来他写道，早知道，换三条小船就好了。","过急滩的时候，岸上的人攀着石头，钻过灌木，拉紧纤绳。船上的人俯下身去撑篙。还有人站在齐腰深的急水里，拼力把船身推离岩石。麦吉尔夫雷坐的那条船先过了滩。他停在水缓的地方，回头看着。","索菲娅和孩子们还在第二条船上。水流最急的地方，船忽然失去了控制，直冲对岸的石壁。一个水性极好的船夫拿着绳子，游向河心的一块石头，把绳子在石头上绕了一道。船给拽住了。写这段往事的人，记下了绳子怎么绕，却没留下船夫的名字。"],"en":["The second boat","1867 · 01","The family left Bangkok in January 1867. It took four weeks to reach Raheng, where they changed to two large boats built for the upper river. Three smaller ones, Daniel thought afterwards, would have been a better choice.","At the rapids, some of the crew scrambled over rocks and through brush, hauling on the towline. Others leaned into their poles. Men stood waist deep in the rush of water, pushing the hull clear of the rocks. Daniel made it through in the first boat. Once it was tied up in quiet water, he could watch the men going back for the second.","Sophia and the children were aboard. Just where the current ran hardest, the boat got away from the crew. It was going straight for a wall of rock. One of the boatmen swam out with a line and got a turn around a rock in midstream. It held. Daniel could still tell you what the man did with the rope. In this account, he never gives us his name."],"th":["เรือลำที่สอง","1867 · 01","เดือนมกราคม ปีหนึ่งพันแปดร้อยหกสิบเจ็ด ครอบครัวแมคกิลวารีลงเรือจากกรุงเทพฯ ทวนน้ำขึ้นเหนือ กว่าจะถึงระแหงก็ผ่านไปสี่สัปดาห์ ที่นั่นพวกเขาเปลี่ยนไปใช้เรือใหญ่สองลำสำหรับเดินทางทวนน้ำ แดเนียลมาเขียนไว้ทีหลังว่า ถ้าใช้เรือเล็กกว่านั้นสักสามลำคงจะดีกว่า","เวลาขึ้นแก่ง บางคนต้องปีนโขดหินลุยพุ่มไม้อยู่บนฝั่ง คอยสาวเชือกลากเรือ คนบนเรือก็โน้มตัวลงถ่อ บางคนยืนอยู่ในน้ำเชี่ยวลึกถึงเอว ออกแรงดันไม่ให้เรือกระแทกหิน เรือที่แดเนียลนั่งผ่านแก่งไปก่อน พอผูกเรือตรงที่น้ำนิ่งแล้ว เขาก็หันกลับไปดูอีกลำ","โซเฟียกับลูก ๆ อยู่ในเรือลำที่สอง พอถึงช่วงที่น้ำเชี่ยวที่สุด เรือก็หลุดการควบคุม พุ่งตรงเข้าหาหน้าผาหินฝั่งตรงข้าม คนเรือคนหนึ่งคว้าเชือกว่ายออกไปถึงโขดหินกลางน้ำ เอาเชือกคล้องหินไว้ได้ทัน แดเนียลจำได้แม้กระทั่งวิธีที่ชายคนนั้นคล้องเชือก แต่ในเรื่องตอนนี้ เราไม่พบชื่อของเขา"]},{"ids":["TH-50"],"pages":"77–78","plate":"i318b","caption":{"zh":"后来在清迈的家","en":"The later family home","th":"บ้านที่ครอบครัวอยู่ภายหลัง"},"note":{"zh":"照片是后来的住所。凉亭的形制据作者回忆。","en":"The photograph shows the later home. The shelter is described in the memoir.","th":"ภาพเก่าเป็นบ้านหลังต่อมา ลักษณะศาลามาจากความทรงจำของผู้เขียน"},"scene":["river",50,0],"zh":["东门外的凉亭","1867 · 04","到四月，清迈终于到了。坐了几个月的船，一家人盼着上岸能好好歇一歇。偏偏城主带兵在外，归期还早。在城里，一时连一间能住的房子也找不到。","东门外有座新盖的凉亭。一位从拉亨来的官员，照着佛教的习俗，为了积德，修了这座供行人歇脚的亭子。他征得城主代表的同意，把亭子借给了这一家人。","瓦顶，柚木地板，三面有墙，正面敞开。床架、桌椅、风琴和大大小小的箱子，一件挨着一件。吃饭、睡觉、会客、读书，都在这同一间屋里。他们一住就是一年多。四十三年后，清迈的基督徒把它刻在了银盘上。福音初到这里，讲福音的人，先领受了别人的款待。"],"en":["Outside the east gate","1867 · 04","By April they had reached Chiang Mai. For months they had been living in a boat. The prospect of a good rest on land must have been sweet. But the prince was away on a military campaign. He would be gone for weeks. Meanwhile there was no house to be had.","Just outside the east gate stood a new public shelter. An official from Raheng had built it as an act of Buddhist merit, a place for travellers to rest. With the consent of the prince’s representative, he offered it to the family.","A tiled roof. Teak underfoot. Three walls and an open front facing a veranda. Tables and chairs, a bedstead, an organ, boxes and trunks all crowded into one room. Here they slept and studied, ate and received visitors, for over a year. This was the shelter the Christians put on the tray. One of the first things the family who brought the gospel to Chiang Mai received there was hospitality."],"th":["ศาลานอกประตูเมือง","1867 · 04","เข้าเดือนเมษายนก็มาถึงเชียงใหม่เสียที หลังจากใช้ชีวิตอยู่บนเรือมาหลายเดือน ทุกคนหวังว่าจะได้ขึ้นบกพักให้สบาย แต่เจ้าหลวงออกทัพไป อีกนานกว่าจะกลับ เวลานั้นในเมืองหาบ้านให้ครอบครัวนี้พักสักหลังก็ยังไม่ได้","นอกประตูเมืองด้านตะวันออก มีศาลาพักร้อนเพิ่งสร้างเสร็จ ขุนนางท่านหนึ่งจากระแหงสร้างไว้ให้คนเดินทางได้แวะพัก เป็นการทำบุญตามธรรมเนียมชาวพุทธ เมื่อได้รับความเห็นชอบจากผู้แทนเจ้าหลวงแล้ว ท่านก็ยกศาลาให้ครอบครัวนี้ใช้พักอาศัย","หลังคามุงกระเบื้อง พื้นไม้สัก มีฝาสามด้าน ด้านหน้าเปิดออกสู่ระเบียง โต๊ะ เก้าอี้ เตียง ออร์แกน หีบเล็กหีบใหญ่ เบียดกันอยู่ในห้องเดียว ทั้งกิน ทั้งนอน รับแขก อ่านหนังสือ อยู่ตรงนั้นนานกว่าหนึ่งปี นี่เองคือศาลาบนถาดเงิน สิ่งแรก ๆ ที่ครอบครัวผู้มาบอกข่าวประเสริฐได้รับในเชียงใหม่ คือน้ำใจของผู้คนที่นี่"]},{"ids":["TH-50"],"pages":"96–97","plate":"i238a","caption":{"zh":"麦吉尔夫雷 · 1881","en":"Daniel McGilvary · 1881","th":"แดเนียล แมคกิลวารี · 1881"},"note":{"zh":"信仰经历经由麦吉尔夫雷转述。","en":"Daniel is the source for this account of Nan Inta’s experience.","th":"ผู้เล่าประสบการณ์ของหนานอินต๊ะในเอกสารนี้คือแมคกิลวารี"},"scene":["river",100,0],"zh":["来客问起赦免","1867–1868","亭子外面有条木板路。人要进城，经过这片湿地，得从这里走。有人停下来，想看看远道而来的一家人。也有人是来求一服药的。","麦吉尔夫雷一直记得，有个高个子男人，面带深思，咳嗽着来找他。他叫南因塔，曾做过寺院住持。药让咳嗽缓了一些，他又来了。他还想问问，这位外国老师所传的信仰究竟是怎么回事。","南因塔认真遵行自己所信的道。照麦吉尔夫雷的记述，使他反复思量的，恰恰是那些自己没能做到的事。人犯下的过错，谁能赦免？他听说，耶稣基督愿意为罪人承担他们担不起的债，叫人白白得着赦免。这个消息吸引他，也让他为难。他得花时间，想明白自己究竟信什么。"],"en":["A visitor with a question","1867–1868","There was a shaky plank walkway across the wet ground just outside. People took it on their way into town. Some stopped for a look at the strangers. Others hoped the family might have a little medicine to spare.","Daniel remembered a tall, thoughtful man who came with a cough. His name was Nan Inta. He had been the abbot of a monastery. The medicine gave him enough relief to bring him back. But he also wanted to know about the faith this foreign teacher had come to share.","Nan Inta had taken great pains to live by his convictions. In Daniel’s telling, what troubled him was everything he had failed to do. What could become of all those wrongs? Now he was hearing that Jesus Christ would take on a debt the sinner could never settle, and that forgiveness could be given freely. The very thing that drew him to this teaching also gave him pause. He would need time."],"th":["คนมาขอยากับคำถามเรื่องการอภัย","1867–1868","ข้างศาลามีทางเดินปูด้วยไม้กระดานโยกเยกทอดข้ามที่ลุ่ม คนจะเข้าเมืองต้องผ่านทางนี้ บางคนแวะมาดูหน้าตาครอบครัวที่มาจากแดนไกล บางคนมาขอยากลับไปสักหน่อย","แดเนียลจำชายร่างสูงคนหนึ่งได้ดี ท่าทางเป็นคนช่างคิด วันนั้นเขามาหายาแก้ไอ เขาชื่อหนานอินต๊ะ เคยเป็นเจ้าอาวาสมาก่อน พอกินยาแล้วอาการทุเลา ก็กลับมาอีก แต่ยังมีอีกเรื่องที่อยากถาม ครูชาวต่างชาติคนนี้มาสอนศาสนาอะไร","หนานอินต๊ะตั้งใจประพฤติตามคำสอนที่ตนยึดถือ แดเนียลเล่าว่า สิ่งที่ท่านครุ่นคิดก็คือ บรรดาสิ่งที่รู้ว่าควรทำ แต่ทำไม่ได้ แล้วความผิดที่ทำไป ใครจะยกให้ได้ คราวนี้ท่านได้ยินว่าพระเยซูคริสต์ทรงยอมรับภาระหนี้บาปที่มนุษย์ชำระเองไม่ไหว และประทานการอภัยให้เปล่า ๆ เรื่องนี้ดึงดูดใจท่านมาก แต่ก็ทำให้ลังเล ต้องใช้เวลาไตร่ตรองอีกนาน"]},{"ids":["TH-50"],"pages":"97–99","plate":"i274b","caption":{"zh":"田间收割","en":"In the harvest field","th":"ฤดูเก็บเกี่ยว"},"note":{"zh":"田间经历由作者转述。受洗日期另见泰文文献第 7 页。","en":"The field episode is reported by Daniel. The Thai history gives the baptism date on p. 7.","th":"เรื่องกลางทุ่งมาจากบันทึก ส่วนวันรับบัพติศมาดูเอกสารไทย หน้า 7"},"scene":["river",0,50],"zh":["田间的一段路","1868–1869","那两个人也谈地理，谈天上的事。有一年，麦吉尔夫雷事先告诉南因塔，太阳在什么时候会被遮住。日食那天，南因塔从一桶水里，看着太阳的影子一点一点地缺了，又渐渐圆了。","这件事后来常被人提起。讲到这里，很容易把故事讲完。老师算准了日食，学生就信了老师所传的福音。可是，翻到回忆录的下一页，你会发现，麦吉尔夫雷还记下了南因塔自己的一段回忆。","后来有一天，南因塔走在田间，心里还在反复思想。这些事才向他明朗起来。至于那是哪一块田，他走到哪一步停下来，书里没有交代。一八六九年一月三日，南因塔受了洗。这一年，还有另外两个人的名字，我们得记住。"],"en":["A walk in the fields","1868–1869","They talked about geography, too, and about the sky. One day Daniel told Nan Inta when to expect an eclipse. When the day came, Nan Inta followed the sun’s reflection in a bucket of water as a piece of it went missing and, little by little, came back.","It makes a fine ending to a story. A prediction comes true, and a man believes the gospel. Only, if you turn the page in Daniel’s book, there’s more. He has left room for something Nan Inta himself remembered.","It was later, walking through the fields, still turning the matter over in his mind, that it all became clear to him. Which field? How far had he walked? The book doesn’t say. On January the third, 1869, Nan Inta was baptized. Before that year was out, two other names would be written into the history of this little church. They deserve a moment of our time."],"th":["ระหว่างเดินอยู่กลางทุ่ง","1868–1869","ทั้งสองคนยังคุยกันเรื่องภูมิศาสตร์และเรื่องบนท้องฟ้า ครั้งหนึ่งแดเนียลบอกหนานอินต๊ะไว้ล่วงหน้าว่าจะเกิดสุริยุปราคาเมื่อไร พอถึงวันนั้น หนานอินต๊ะเฝ้าดูเงาดวงอาทิตย์ในถังน้ำ เห็นดวงกลมค่อย ๆ แหว่งไป แล้วค่อย ๆ กลับมาเต็มดวงอีกครั้ง","เรื่องนี้เล่าสืบต่อกันมาบ่อย ถ้าจะจบตรงครูทำนายสุริยุปราคาได้ถูก ลูกศิษย์เลยเชื่อข่าวประเสริฐที่ครูสอน ก็ดูเหมือนจะจบได้พอดี แต่ลองพลิกหนังสือไปอีกหน้าหนึ่ง แดเนียลยังบันทึกสิ่งที่หนานอินต๊ะเล่าถึงประสบการณ์ของตัวเองไว้ด้วย","หลังจากนั้นวันหนึ่ง ขณะเดินอยู่กลางทุ่ง ท่านยังขบคิดเรื่องนี้อยู่ แล้วทุกอย่างก็แจ่มชัดขึ้นในใจ ทุ่งไหน เดินไปถึงตรงไหน หนังสือไม่ได้บอกไว้ วันที่สาม มกราคม ปีหนึ่งพันแปดร้อยหกสิบเก้า หนานอินต๊ะรับบัพติศมา ในปีเดียวกันนั้น ยังมีอีกสองชื่อที่อยากชวนให้เราจดจำ"]},{"ids":["TH-50"],"pages":"113–117","plate":"i274a","caption":{"zh":"清迈集市","en":"Chiang Mai market","th":"ตลาดเชียงใหม่"},"note":{"zh":"南猜妻子的经历见第 116–117 页。两位遇难者姓名的转写有异，中文沿用总览。","en":"See pp. 116–117 for the wife’s journey. The memoir uses Noi Sunya. This edition follows the overview for names.","th":"เรื่องภรรยาหนานชัยดูหน้า 116–117 ใช้ชื่อตามเอกสารภาษาไทยหน้า 7"},"scene":["river",50,50],"zh":["没有走到的家门","1869 · 09","那年九月十四日，清迈的两位基督徒，诺伊·素里亚和南猜，被处死了。关于那些日子，传来的消息很乱。麦吉尔夫雷把他们后来查访、整理的一份记述，收进了自己的回忆录。","里面有一小段，讲的是南猜的妻子。她原想到宣教士家里求助。已经看得见那所房子了，村里派来的人却赶上她，警告她，再往前走，自己的性命也会有危险。她只好回去，在看守的眼皮底下，挨着丈夫坐了一会儿。","一个女人，看得见要去的地方，却走不到门前。往后我们再读到信仰自由这几个字，请先记一记她走过的这段路。她后来怎样度过那些日子，这一段史料没有告诉我们。我们也不替她说话。"],"en":["Within sight of the house","1869 · 09","On September the fourteenth, 1869, two local Christians, Noi Suriya and Nan Chai, were put to death. The stories reaching the missionaries were confused. Daniel included in his book an account put together after they had tried to sort out what had happened.","There’s a short passage about Nan Chai’s wife. She was on her way to ask the missionaries for help. She could already see their house when a messenger from the village caught up with her. If she went on, she was risking her own life. She turned back. For a little while, under the close watch of a guard, she sat beside her husband.","A woman could see the house she needed to reach and couldn’t go as far as the door. When we come to the words freedom of religion, it’s worth remembering that stretch of road. The account gives us no way of knowing how she lived through the days that followed. We can leave that silence to her."],"th":["มองเห็นบ้านแล้ว","1869 · 09","วันที่สิบสี่ กันยายน ปีหนึ่งพันแปดร้อยหกสิบเก้า คริสเตียนเชียงใหม่สองคน คือน้อยสุยะกับหนานชัย ถูกประหารชีวิต ตอนนั้นมีข่าวเล่าลือกันไปต่าง ๆ นานา แดเนียลนำบันทึกที่รวบรวมหลังจากสืบถามเรื่องราวมาแล้ว มาลงไว้ในหนังสือของเขาด้วย","มีอยู่ตอนสั้น ๆ ที่พูดถึงภรรยาของหนานชัย เธอกำลังเดินไปขอความช่วยเหลือจากมิชชันนารี ไปจนมองเห็นตัวบ้านแล้ว คนที่ทางหมู่บ้านส่งมาก็ตามมาทัน เขาเตือนว่าถ้าเธอไปต่อ ชีวิตของเธอเองก็จะตกอยู่ในอันตราย เธอจึงย้อนกลับไป ได้นั่งข้างสามีอยู่พักหนึ่ง ท่ามกลางสายตาของคนที่คอยเฝ้าดูอยู่","ผู้หญิงคนหนึ่งมองเห็นบ้านที่ตั้งใจจะไป แต่ไปไม่ถึงประตู วันหน้าถ้าเราอ่านพบคำว่าเสรีภาพในการนับถือศาสนา ลองนึกถึงทางช่วงสั้น ๆ ที่เธอเดินไปไม่ถึง บันทึกตอนนี้ไม่ได้เล่าว่าหลังจากวันนั้นเธอใช้ชีวิตอย่างไร เราคงต้องเว้นที่ตรงนั้นไว้ให้เธอ"]},{"ids":["TH-50","TH-10"],"pages":"207–219","plate":"i318a","caption":{"zh":"清迈第一教会","en":"First Church, Chiang Mai","th":"คริสตจักรที่หนึ่ง เชียงใหม่"},"note":{"zh":"第 219 页记南因塔带副本返村。未将公告等同现代全面宗教自由。","en":"Page 219 records Nan Inta taking the copy home. The edict was a historical protection of limited scope.","th":"หน้า 219 บันทึกการนำสำเนากลับหมู่บ้าน ประกาศมีขอบเขตตามบริบทในเวลานั้น"},"scene":["river",100,50],"zh":["盖着印的那一份","1878","九年过去。又有一户人家，为了一场婚礼，找到了麦吉尔夫雷。年轻人想照基督徒的礼仪成婚，女方家族旧有的礼俗和费用问题，却拦住了这场婚事。宾客到了，喜宴也办了，两个人没能在那天结婚。","呈文送往曼谷。一八七八年十月八日那份关于信仰自由的公告，给当地基督徒带来了新的凭据。要读懂其中的分量，不妨看看，谁把一份盖着印的副本带回了村子。","是南因塔。当年来亭子里取药的人，如今能亲自向乡亲说明，公开承认自己信耶稣，有了怎样的保障。宣教士可以写信，可以递交呈文。可是从公文到村庄，还有一段路。走这段路的人，跟村里的人说着同一种家乡话。"],"en":["The copy with the seal","1878","Nine years went by. Another family came to Daniel, this time over a wedding. A young couple wanted a Christian ceremony. A dispute over a customary payment for a family ritual brought the proceedings to a halt. The guests had their dinner. The couple didn’t get married that day.","A petition went to Bangkok. The proclamation dated October the eighth, 1878, gave local Christians something they could point to in defence of their freedom to believe. To get a sense of what that meant, follow one particular copy of it home.","Nan Inta was the man carrying it, with the seal on it. The visitor who had come to the shelter with a cough could now explain to his neighbours what protection they had if they openly professed faith in Jesus. A missionary could write a letter and get a petition on its way. Between an official paper and a village there was still a journey to make. The man who made it spoke the language of home."],"th":["ฉบับที่มีตราประทับ","1878","ผ่านไปเก้าปี อีกครอบครัวหนึ่งมาหาแดเนียลด้วยเรื่องงานแต่งงาน หนุ่มสาวคู่หนึ่งอยากแต่งงานตามแบบคริสเตียน แต่ติดเรื่องค่าใช้จ่ายในการประกอบพิธีตามธรรมเนียมเดิมของตระกูลฝ่ายหญิง แขกมาถึงแล้ว งานเลี้ยงก็จัดแล้ว แต่วันนั้นทั้งสองคนไม่ได้เข้าพิธีแต่งงาน","มีการส่งคำร้องไปกรุงเทพฯ ประกาศเรื่องเสรีภาพในการนับถือศาสนาลงวันที่แปด ตุลาคม ปีหนึ่งพันแปดร้อยเจ็ดสิบแปด ทำให้คริสเตียนในท้องถิ่นมีหลักฐานไว้ยืนยันสิทธิของตน ถ้าอยากรู้ว่ากระดาษแผ่นนี้มีความหมายแค่ไหน ลองตามสำเนาฉบับหนึ่งกลับไปที่หมู่บ้าน","คนที่ถือสำเนาประทับตรากลับไปคือหนานอินต๊ะ ชายที่เคยมาขอยาแก้ไอที่ศาลา บัดนี้ท่านอธิบายให้ชาวบ้านฟังได้เองว่าคนที่ประกาศตนว่าเชื่อพระเยซูได้รับความคุ้มครองอย่างไร มิชชันนารีเขียนจดหมายยื่นคำร้องได้ แต่จากหนังสือราชการไปถึงชาวบ้านยังมีทางอีกช่วงหนึ่ง คนที่เดินทางช่วงนี้พูดภาษาเดียวกับพวกเขา"]},{"ids":["TH-50"],"pages":"177–178","plate":"i284","caption":{"zh":"清迈女校 · 1892","en":"Girls’ school · 1892","th":"โรงเรียนหญิง · 1892"},"note":{"zh":"原书没有确定最初学生数。1892 年照片不能识别第一班学生。","en":"The first class size is uncertain. The 1892 photograph does not identify those first pupils.","th":"จำนวนรุ่นแรกไม่แน่นอน ภาพปี 1892 ไม่ได้ระบุว่าเป็นนักเรียนรุ่นแรก"},"scene":["river",0,100],"zh":["六个，还是八个","≈ 1870–1879","在这许多年间，索菲娅也在家里做一件事。最初有多少个女孩子跟着她念书？她丈夫写回忆录时，给了个很不整齐的数字。六个，或者八个。","最早几户基督徒人家，女儿多。孩子跟索菲娅住在一个院子里，过着一家人的日子。她得照管自己的家，体力和时间都有限。想来的孩子渐渐多起来，多到她没法一个个好好地教。于是，他们写信，请求派两位能专心教书的女老师来。","从提出请求到等到老师，隔了四年。书里没有列出最早那一班的完整名册，倒记下了一件事。索菲娅教过的学生里，有两个，后来已经能帮着教别的孩子了。要看一所学校长到多大，除了数一数坐着听课的人，也可以看看，有谁已经站起来教了。"],"en":["Six girls, or eight","≈ 1870–1879","All this time, something else had been happening at home. How many girls did Sophia teach at first? When her husband sat down to write his account, the best he could do was six, or possibly eight.","There were more daughters than sons in the first Christian families. The girls lived on the premises and shared in the life of the household. Sophia had a family to care for, and only so much strength in a day. Soon more girls wanted to come than she could teach properly. The mission asked for two women who could give all their time to the school.","Four years passed before the teachers arrived. We don’t have a class list here, but Daniel did remember that two of Sophia’s own pupils soon became assistants. There’s more than one way to measure the growth of a school. Count the girls who sat down for a lesson. Then see how many stood up to teach one."],"th":["หกคนหรือแปดคน","≈ 1870–1879","ตลอดหลายปีนั้น ที่บ้านโซเฟียก็ทำงานอีกอย่างหนึ่ง จำได้ไหมว่าเมื่อเริ่มสอนหนังสือ มีเด็กผู้หญิงมาเรียนกับเธอกี่คน ตอนเขียนเรื่องนี้ สามีของเธอให้ตัวเลขไว้คร่าว ๆ ว่าหกคน หรืออาจจะแปดคน","ครอบครัวคริสเตียนรุ่นแรก ๆ มีลูกสาวมากกว่าลูกชาย เด็ก ๆ มาอยู่ในบริเวณบ้านเดียวกับโซเฟีย ใช้ชีวิตเหมือนคนในครอบครัว เธอมีลูกมีบ้านต้องดูแล ทั้งเวลาและเรี่ยวแรงก็มีจำกัด ต่อมาเด็กที่อยากมาเรียนมีมากเกินกว่าที่เธอจะสอนได้ทั่วถึง ทางคณะจึงเขียนจดหมายขอครูผู้หญิงสองคนมาช่วยสอนเต็มเวลา","จากวันที่เอ่ยปากขอจนถึงวันที่ครูมาถึง ต้องรอถึงสี่ปี เราไม่พบรายชื่อเด็กครบทั้งชั้นในบันทึกหน้านี้ แต่มีเรื่องหนึ่งที่แดเนียลจำได้ ลูกศิษย์ของโซเฟียสองคนได้เป็นผู้ช่วยสอนในเวลาต่อมา ถ้าอยากรู้ว่าโรงเรียนเติบโตแค่ไหน นอกจากนับคนที่นั่งเรียนแล้ว ลองนับดูด้วยว่า มีกี่คนที่ลุกขึ้นมาสอนคนอื่นได้"]},{"ids":["TH-50"],"pages":"221–222","plate":"i076a","caption":{"zh":"宾河急滩间歇息","en":"A rest between rapids","th":"พักเรือระหว่างแก่ง"},"note":{"zh":"本章所写月夜来自回忆录，图版是宾河的另一处河段。","en":"The memoir describes a moonlit meeting. The plate shows another stretch of the Ping.","th":"ภาพเก่าเป็นลำน้ำปิงอีกช่วงหนึ่ง เรื่องคืนเดือนหงายมาจากบันทึก"},"scene":["river",50,100],"zh":["河湾里的灯","1879 · 04","一八七九年四月，清迈传来船快到了的消息。麦吉尔夫雷带着三个孩子坐上小船，顺流去迎。河水浅，天都黑了，还没碰上。他们只好找地方把船系住。","上了岸，才知道大家停在同一个河湾。来人的船，就在下游几百码远的地方。他们趁着月光走过去，没多久就看见了灯。远道来的两位老师，科尔小姐和坎贝尔小姐，已经歇下，正打算读一会儿书。那晚，大伙儿一直谈到十点。","第二天，船靠近住处，岸上已有当地的基督徒等着迎接。学校很快就有了二十个学生。现在，老师有了，学生也有了。可只要把一本书放到孩子面前，大人们就得回答一个难题，孩子该学哪一种文字？"],"en":["Lights around the bend","1879 · 04","In April 1879, word came that the teachers were nearly there. Daniel took three children in a little boat to meet them. The river was low. Darkness fell without a sign of the travellers, and there was nothing for it but to tie up for the night.","Once ashore they discovered that both parties had picked the very same bend in the river. The other boats were just a few hundred yards downstream. They walked in the moonlight until they could see the lamps. Miss Cole and Miss Campbell had turned in for a little reading before sleep. That night the conversation went on until ten.","The next day, as the boats drew near the mission, the local Christians were there to welcome them. Soon the school had twenty pupils. Now put a book in front of one of those children, and a question that had divided the adults comes into focus. Which script should she learn to read?"],"th":["แสงไฟตรงคุ้งน้ำ","1879 · 04","เดือนเมษายน ปีหนึ่งพันแปดร้อยเจ็ดสิบเก้า มีข่าวว่าเรือของครูใกล้จะถึงแล้ว แดเนียลพาเด็กสามคนลงเรือลำเล็กล่องไปรับ น้ำตื้นมาก จนมืดค่ำก็ยังไม่เจอกัน สุดท้ายต้องหาที่ผูกเรือค้างคืน","พอขึ้นฝั่งถึงได้รู้ว่าเรือทั้งสองฝ่ายมาจอดอยู่ในคุ้งน้ำเดียวกัน ห่างลงไปทางท้ายน้ำเพียงไม่กี่ร้อยหลา พวกเขาเดินไปท่ามกลางแสงจันทร์ ไม่นานก็มองเห็นแสงไฟ มิสโคลกับมิสแคมป์เบลล์ ครูทั้งสองที่เดินทางมาไกล เข้าที่พักแล้ว กำลังจะอ่านหนังสือก่อนนอน คืนนั้นกว่าจะคุยกันเสร็จก็สี่ทุ่ม","วันรุ่งขึ้น พอเรือเข้าใกล้ที่พัก คริสเตียนในเมืองก็มารอต้อนรับกันแล้ว อีกไม่นานโรงเรียนก็มีนักเรียนยี่สิบคน ถึงตอนนี้มีทั้งครูทั้งนักเรียน แต่พอจะวางหนังสือลงตรงหน้าเด็กสักคน ผู้ใหญ่กลับมีเรื่องที่ยังเห็นไม่ตรงกัน เด็กควรหัดอ่านตัวหนังสือแบบไหน"]},{"ids":["TH-50","TH-10"],"pages":"223–225","plate":"i332","caption":{"zh":"索菲娅 · 1893","en":"Sophia McGilvary · 1893","th":"โซเฟีย แมคกิลวารี · 1893"},"note":{"zh":"原书用 Lāo 描述当地语言文字。铅字下落见第 225 页注 11。","en":"The author uses Lāo for the local language and script. See p. 225, note 11, on the type.","th":"ต้นฉบับใช้คำว่า Lāo เรื่องตัวพิมพ์ดูเชิงอรรถ 11 หน้า 225"},"scene":["type",0,0],"zh":["拼完了，下一页呢","1873–1889","在兰纳，人们有本地的语言和文字。曼谷来的书，用的却是暹罗的文字。照麦吉尔夫雷的回忆，当时他们手里有用北方文字编的拼读表。孩子拼熟了，接下来要读的那本书，却拿不出来。","用暹罗文字，已经有印好的圣经和别的读物。用本地文字，孩子能从熟悉的语言入手。教书的人意见不一。一度商量出来的办法，是女校继续用暹罗文字，男孩子这边试用北方文字。","这件事，麦吉尔夫雷自己也碰过壁。早在一八七三年，他就为了一套北方铅字，专程去了纽约。圣经公会愿意出钱，可是铸字和排印的难题，他解决不了。那一趟，钱花了，字没带回来。后来同工威尔逊好容易弄到一套，他只带回了几个样字。其余的铅字没能送到清迈。"],"en":["After the spelling chart","1873–1889","People in Lanna had a language and a script of their own. The books from Bangkok used Siamese script. Daniel remembered having spelling charts in the local letters. Once a child had mastered the chart, there was no reader in that script in the teachers’ hands to give her next.","In Siamese they already had printed Scriptures and other books. In the northern language a child could begin with familiar words. The teachers disagreed. For a time the compromise was to keep Siamese in the girls’ school and try the local script with the boys.","Daniel knew the difficulty firsthand. In 1873 he had gone all the way to New York to get printing type made. The American Bible Society offered funds. But the technical problems were beyond him, and he came away empty-handed. His colleague Wilson later secured a set of type and brought back a few samples. The rest never reached Chiang Mai."],"th":["สะกดได้แล้ว อ่านอะไรต่อ","1873–1889","คนล้านนามีทั้งภาษาพูดและตัวหนังสือของตน ส่วนหนังสือที่ส่งขึ้นมาจากกรุงเทพฯ ใช้อักษรไทยกลาง แดเนียลเล่าว่า พวกเขามีตารางฝึกสะกดคำด้วยอักษรพื้นเมืองอยู่ แต่พอเด็กอ่านได้คล่องแล้ว ครูกลับไม่มีหนังสืออ่านต่อด้วยอักษรแบบเดียวกันให้เด็กเลย","ถ้าใช้อักษรไทยกลางก็มีทั้งพระคัมภีร์และหนังสืออื่นพิมพ์ไว้แล้ว ถ้าใช้ภาษาพื้นเมือง เด็กก็เริ่มจากคำที่คุ้นหูได้ ครูแต่ละคนคิดต่างกัน ช่วงหนึ่งจึงตกลงให้โรงเรียนหญิงใช้อักษรไทยกลางต่อไป ส่วนเด็กผู้ชายให้ลองเรียนด้วยอักษรพื้นเมือง","แดเนียลเคยไปถึงนิวยอร์กตั้งแต่ปีหนึ่งพันแปดร้อยเจ็ดสิบสาม เพื่อหาตัวพิมพ์อักษรพื้นเมือง สมาคมพระคริสตธรรมอเมริกันยินดีออกทุน แต่ปัญหาการหล่อและใช้ตัวพิมพ์เกินกำลังของเขา ต้องกลับมามือเปล่า ต่อมาวิลสันเพื่อนร่วมงานหาตัวพิมพ์มาได้ชุดหนึ่ง เขานำตัวอย่างกลับมาเพียงไม่กี่ตัว ที่เหลือสูญหายไป ไม่เคยมาถึงเชียงใหม่"]},{"ids":["TH-57"],"pages":"280–281","plate":"i202b","caption":{"zh":"南苏万长老","en":"Elder Nan Suwan","th":"ผู้ปกครองหนานสุวรรณ"},"note":{"zh":"奎娇据原书 Kuī Kêo 暂译。歌声细节是作者听闻，非亲见。","en":"The original gives Kuī Kêo. The singing incident is secondhand.","th":"หนังสือสะกดว่า Kuī Kêo ชื่อไทยถอดเสียงโดยประมาณ เรื่องเสียงเพลงเป็นคำบอกเล่า"},"scene":["river",100,100],"zh":["清盛的邻居","清盛","我们先把那套铅字搁一搁，往更北边去。清莱往清盛的路上，有一户人家，为了让出门传道的人有个住处，也让乡亲们有地方一同敬拜，盖了一间很大的房子。麦吉尔夫雷他们到的时候，主人一家已经搬去住棚子，把屋子腾了出来。","到了清盛，他们住进南苏万家。他的女儿，书里记作奎娇，曾在清迈女校读书。她在当地教主日学。平日里，也抽空教一教邻居。起先有些年轻人拿她的信仰取笑她，后来却很尊敬她。","回忆录记下一件听来的小事。有几个年轻人，唱着粗俗的歌走过她家门口，会把声音放低一点。我们不知道她平日教的每一课。可是在清盛一条街上，经过那扇门的人，知道屋里住着谁。"],"en":["The neighbours in Chiang Saen","Chiang Saen","Let’s leave the missing type for a moment and go north. Beyond Chiang Rai, on the road to Chiang Saen, one family built a generous house with room for visiting preachers and space for neighbours to worship together. By the time Daniel arrived, the family had moved into a shed to make room for the visitors.","In Chiang Saen the travellers stayed with Nan Suwan. His daughter, whose name Daniel wrote as Kui Keo, had been to the girls’ school in Chiang Mai. She taught Sunday school. During the week, when she could, she taught her neighbours. Some young men who had made fun of her faith came to hold her in high regard.","Daniel passes on a small detail he was told. Young fellows singing bawdy songs in the street would lower their voices as they passed her house. We have little idea what her lessons sounded like. But on one street in Chiang Saen, people knew who lived behind that door."],"th":["เพื่อนบ้านที่เชียงแสน","เชียงแสน","พักเรื่องตัวพิมพ์ไว้ก่อน แล้วขึ้นเหนือไปอีกหน่อย บนเส้นทางจากเชียงรายไปเชียงแสน มีครอบครัวหนึ่งสร้างบ้านหลังใหญ่ เผื่อที่ไว้ให้คนที่เดินทางมาประกาศข่าวประเสริฐได้พัก และให้เพื่อนบ้านมานมัสการด้วยกัน พอคณะของแดเนียลไปถึง เจ้าของบ้านก็ย้ายครอบครัวไปอยู่เพิง ยกบ้านให้แขกพัก","ที่เชียงแสน พวกเขาไปพักที่บ้านหนานสุวรรณ ลูกสาวของท่านซึ่งในบันทึกเรียกว่ากุยแก้ว เคยเรียนที่โรงเรียนหญิงในเชียงใหม่ เธอสอนรวีวารศึกษา ระหว่างสัปดาห์ก็หาเวลาสอนเพื่อนบ้าน ชายหนุ่มบางคนที่เคยล้อเลียนเธอเรื่องความเชื่อ ต่อมากลับให้ความเคารพเธอมาก","แดเนียลเล่าเรื่องเล็ก ๆ ที่มีคนบอกเขามาอีกที พวกหนุ่ม ๆ ที่เดินร้องเพลงหยาบคายมาตามถนน พอผ่านหน้าบ้านเธอก็จะเบาเสียงลง เราไม่ค่อยรู้ว่าแต่ละวันเธอสอนอะไรบ้าง แต่บนถนนสายหนึ่งในเชียงแสน คนที่เดินผ่านหน้าประตูนั้นรู้ดีว่าใครอยู่ข้างใน"]},{"ids":["TH-50","TH-57"],"pages":"320, 429","plate":"i238b","caption":{"zh":"索菲娅 · 1881","en":"Sophia McGilvary · 1881","th":"โซเฟีย แมคกิลวารี · 1881"},"note":{"zh":"印刷记述见第 320 页。结尾默想取意于《马可福音》4:26–29，家门内的场景为文学想象。","en":"The printing account is on p. 320. The reflection draws on Mark 4:26–29. The last doorway is imagined.","th":"เรื่องพิมพ์หนังสืออยู่หน้า 320 ข้อคิดมาจากมาระโก 4:26–29 ฉากสุดท้ายเป็นจินตนาการ"},"scene":["type",0,100],"zh":["留给别人的一页","1910","后来，清迈终于有了能用的北方铅字和印刷设备。麦吉尔夫雷记下，印刷所最先印的，是索菲娅翻译的《马太福音》。想一想，当年那几个女孩子，拼读表念完了，手里缺的是一本能接着读下去的书。","现在，让我们回到那只银盘前。旧桥和新桥遥遥相对，两旁是初到时借住的凉亭，和后来的家。清迈的信徒把这些刻了下来。那位在急流里挽住绳子的船夫，南猜的妻子，还有在清盛教邻居的姑娘，都不在他描述的图案里。","耶稣讲过一个撒种的比喻。人睡觉，起来，黑夜白日，种子就发芽渐长，怎么长的，那人却不晓得。麦吉尔夫雷用很长的一生，讲述他所看见的。可有多少粒种子，早已被别人带到了他看不见的地方？也许就在一扇平常的家门里。有人把书摊开，往旁边让了让，好叫另一个人，也能读到这一页。"],"en":["Room for another reader","1910","At last Chiang Mai had the type and the equipment to print in the northern script. The first work off the press, Daniel tells us, was Sophia’s translation of the Gospel of Matthew. Think of those girls who could get to the end of the spelling chart. Here was a book they could go on reading.","Come back to the silver tray. There are the two bridges, the borrowed shelter and the family home. In Daniel’s account of the design you won’t find the boatman holding the line, Nan Chai’s wife, or the young woman teaching her neighbours in Chiang Saen.","Jesus told a story about a man scattering seed. Night and day, while he sleeps and while he’s awake, the seed sprouts and grows. How, he doesn’t know. Daniel had a lifetime to tell us what he saw. How much seed had already travelled beyond his sight? Imagine an ordinary doorway. Someone opens a book and moves over a little, making room for one more person to read the page."],"th":["ขยับให้อีกคนได้อ่าน","1910","ในที่สุดเชียงใหม่ก็มีทั้งตัวพิมพ์อักษรพื้นเมืองและอุปกรณ์การพิมพ์ แดเนียลบันทึกว่า งานชิ้นแรกที่โรงพิมพ์พิมพ์ออกมาคือพระกิตติคุณมัทธิวฉบับที่โซเฟียแปล ลองนึกถึงเด็กหญิงกลุ่มนั้นที่อ่านตารางสะกดคำจนจบ สิ่งที่ขาดอยู่ในมือเด็กคือหนังสือสักเล่มที่จะอ่านต่อไปได้","กลับมาดูถาดเงินใบนั้นกันอีกที สะพานเก่าอยู่ตรงข้ามสะพานใหม่ ข้างหนึ่งเป็นศาลาที่ยืมเขาอยู่ อีกข้างเป็นบ้านของครอบครัว ในคำบรรยายลายบนถาดของแดเนียล เราไม่พบคนเรือที่คว้าเชือก ภรรยาของหนานชัย หรือหญิงสาวที่สอนเพื่อนบ้านในเชียงแสน","พระเยซูทรงเล่าเรื่องคนหว่านเมล็ดพืช กลางคืนเขานอน กลางวันเขาตื่น เมล็ดพืชก็งอกและเติบโตขึ้น ตัวเขาเองไม่รู้ว่ามันโตได้อย่างไร แดเนียลใช้เวลาทั้งชีวิตเล่าสิ่งที่เห็น แล้วมีเมล็ดอีกสักกี่เมล็ดที่คนอื่นพาไปไกลเกินสายตาเขา ลองนึกภาพประตูบ้านธรรมดาสักหลัง ข้างในมีคนเปิดหนังสือ แล้วขยับออกนิดหนึ่ง ให้อีกคนได้อ่านหน้านั้นด้วย"]}];
+const book=chapters.map(c=>[c.zh,c.en,c.ids,null,null,null,c.th]);
+const recordings={"zh": [0, 61.728, 127.607, 195.615, 264.143, 325.297, 383.24, 445.488, 508.416, 567.496, 636.424, 701.161, 779.137], "en": [0, 55.008, 114.576, 179.235, 237.043, 297.371, 360.819, 423.507, 479.035, 539.043, 598.971, 653.863, 713.151], "th": [0, 65.328, 138.936, 211.694, 282.767, 354.161, 427.73, 500.764, 574.892, 640.46, 710.308, 775.916, 854.097]};
+let stopStory=()=>{},fullText=new URLSearchParams(location.search).get('read')==='full';
+function storyAudio(){
+ const lang=th?'th':en?'en':'zh', col=th?6:+en,
+  words=(z,e,t)=>th?t:en?e:z, title=i=>book[i][col][0],
+  marks=recordings[lang], url='season01/lanna/'+lang+'.mp3',
+  clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),
+  play=words('播放','Play','เล่น'), hold=words('暂停','Pause','หยุดชั่วคราว'),
+  chapter=words('只听本章','Chapter only','ฟังตอนนี้'), whole=words('听全书','Full book','ฟังทั้งเล่ม'),
+  mode=words('全文 · 听书','Read & listen','อ่านและฟัง'),pics=words('图文阅读','Illustrated','อ่านพร้อมภาพ');
+ const root=$('sg'),audio=new Audio();
+ root.querySelector('.sg-title').insertAdjacentHTML('beforeend','<button id="readmode"></button>');
+ root.querySelector('.sg-pages').insertAdjacentHTML('beforebegin',`
+ <div class="listen">
+  <div class="listen-row"><button id="say"></button><button id="allmode"></button>
+   <select id="speed" aria-label="${words('语速','Speed','ความเร็ว')}">${[0.85,1,1.15,1.3].map(n=>'<option '+(n===1?'selected':'')+' value="'+n+'">'+n+'×</option>').join('')}</select>
+  </div>
+  <div class="track"><span id="elapsed"></span><input id="seek" type="range" min="0" step="0.1" aria-label="${words('播放进度','Playback position','ตำแหน่งเสียง')}"><span id="duration"></span></div>
+  <small id="now"></small><small role="status" id="aerr" hidden></small>
+ </div><div class="transcript" hidden></div>`);
+ let all=true,at=0,pos=0,solo=page,loading=false,active=false;
+ const script=root.querySelector('.transcript'),start=()=>all?0:marks[solo],end=()=>all?marks[12]:marks[solo+1];
+ function refresh(){
+  const n=marks.slice(0,12).reduce((a,t,i)=>pos>=t?i:a,0);
+  $('say').textContent=active?'Ⅱ '+hold:'▶ '+play;
+  $('allmode').textContent=all?chapter:whole;
+  $('seek').max=end()-start();$('seek').value=pos-start();
+  $('elapsed').textContent=clock(Math.max(0,pos-start()));$('duration').textContent=clock(end()-start());
+  $('now').textContent=words('AI 女声 · 普通话','AI narration · English','เสียงผู้หญิง AI · ภาษาไทย')+'　'+(all?'01–12 · ':'')+String(n+1).padStart(2,'0')+'　'+title(n);
+  if(n!==at||script.dataset.state!==String(active)){
+   at=n;script.dataset.state=String(active);
+   script.querySelectorAll('section').forEach((el,i)=>{el.classList.toggle('playing',i===n&&active);el.querySelector('button').textContent=i===n&&active?'Ⅱ':'▶'})
+  }
+ }
+ function view(){
+  root.classList.toggle('fullread',fullText);
+  root.querySelector('.sg-tools').hidden=fullText;
+  const heading=fullText?volume():title(page);
+  root.querySelector('.sg-title h2').textContent=heading;
+  root.querySelector('.sg-index').textContent=fullText?'01 – 12':String(page+1).padStart(2,'0')+' / 12';
+  root.querySelector('.sg-date').textContent=fullText?mode:book[page][col][1];
+  if(/^https?:$/.test(location.protocol)){
+   const u=new URL(location.href);if(fullText)u.searchParams.set('read','full');else u.searchParams.delete('read');
+   if(u.href!==location.href)history.replaceState(null,'',u.href)
+  }
+  root.querySelector('.listen').hidden=!fullText;
+  $('allmode').hidden=false;
+  script.hidden=!fullText;$('readmode').textContent=fullText?pics:mode;
+  if(fullText&&!script.children.length){
+   script.innerHTML=book.map((item,i)=>`<section><h3><button data-cue="${i}" aria-label="${play+' '+title(i)}">▶</button>${String(i+1).padStart(2,'0')}　${title(i)}</h3><small>${item[col][1]}</small>${item[col].slice(2).map(x=>'<p>'+x+'</p>').join('')}</section>`).join('');
+   script.dataset.state='';
+  }
+  refresh()
+ }
+ function fail(){
+  loading=active=false;audio.pause();$('aerr').hidden=false;
+  $('aerr').textContent=words('暂时无法播放。请检查网络，离线阅读时请把 MP3 放在season01/lanna 文件夹。','Audio unavailable. Check the connection or place the MP3 in the season01/lanna folder.','เปิดเสียงไม่ได้ โปรดตรวจสอบอินเทอร์เน็ตหรือเก็บ MP3 ในโฟลเดอร์ season01/lanna ข้างไฟล์หน้าเว็บ');refresh()
+ }
+ function resume(){
+  $('aerr').hidden=true;active=true;refresh();
+  if(!audio.getAttribute('src')||audio.error){loading=true;audio.src=url}
+  if(!loading)audio.currentTime=pos;
+  audio.playbackRate=+$('speed').value;
+  audio.play().catch(e=>{if(e.name!=='AbortError'&&active)fail()})
+ }
+ function pause(){active=false;audio.pause();refresh()}
+ function move(t){pos=t;if(!loading&&audio.readyState)audio.currentTime=pos;refresh()}
+ function finish(){pause();move(start())}
+ audio.onloadedmetadata=()=>{loading=false;audio.currentTime=pos};
+ audio.onplay=()=>{active=true;refresh()};audio.onended=finish;audio.onerror=fail;
+ audio.onpause=()=>{if(!loading&&audio.paused&&!audio.ended&&active){active=false;refresh()}};
+ audio.ontimeupdate=()=>{if(!active||loading||audio.seeking)return;pos=audio.currentTime;if(pos>=end())finish();else refresh()};
+ $('speed').onchange=e=>audio.playbackRate=+e.target.value;
+ $('say').onclick=()=>active?pause():resume();
+ $('seek').oninput=e=>move(start()+Number(e.target.value));
+ $('allmode').onclick=()=>{solo=at;all=!all;move(start());resume()};
+ $('readmode').onclick=()=>{
+   if(fullText&&at!==page&&pos>0){storyPage(at);return}
+   fullText=!fullText;if(!fullText)pause();view()
+  };
+ script.onclick=e=>{
+  const b=e.target.closest('button[data-cue]');if(!b)return;
+  const i=+b.dataset.cue;if(active&&at===i){pause();return}
+  all=true;if(at!==i||pos===marks[at])move(marks[i]);resume()
+ };
+ stopStory=()=>{active=false;audio.onplay=audio.onloadedmetadata=audio.ontimeupdate=audio.onended=audio.onpause=audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load()};
+ view()
+}
+
+
+function storyPage(i){fullText=false;page=i;render();window.scrollTo(0,0)}
+function render(){
+ stopStory();th=l==='th';en=l!=='zh';
+ document.documentElement.lang=l;document.title=volume()+' · '+chapters[page][l][0];
+ const u=new URL(location.href);u.hash=page+1;
+ if(/^https?:/.test(u.protocol))u.searchParams.set('lang',l);
+ history.replaceState(null,'',u.href);
+ $('home').href='index.html?lang='+l+'#siamese-gold-1';$('home').textContent='← '+t('暹罗之金 · 总览','Siamese Gold · Overview','ทองแห่งสยาม · ภาพรวม');
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ const c=chapters[page],[title,date,...body]=c[l],num=i=>String(i+1).padStart(2,'0'),[sheet,col,row]=c.scene;
+ const ratio=sheet==='river'?'301% 301%':sheet==='type'?'100% 201%':'cover';
+ const archive='season01/lanna/plates/'+c.plate+'.jpg';
+ $('sg').innerHTML=`
+ <div class="mast"><div class="brand">SG · S01 / E01　·　${t('三语试读','Review edition','ฉบับทดลองอ่าน')}</div>
+ <div class="bar"><div><h1>${volume()}</h1>${t('麦吉尔夫雷与泰北的福音故事','Daniel McGilvary in northern Siam','แดเนียล แมคกิลวารี กับคริสตจักรในภาคเหนือ')}</div>
+ <div class="sg-tools"><button id="prev" aria-label="${t('上一章','Previous','ก่อนหน้า')}" ${page?'':'disabled'}>←</button><select id="chapters" aria-label="${t('章节','Contents','สารบัญ')}">${chapters.map((c,i)=>'<option value="'+i+'" '+(i===page?'selected':'')+'>'+num(i)+'  '+c[l][0]+'</option>').join('')}</select><button id="next" aria-label="${t('下一章','Next','ถัดไป')}" ${page===11?'disabled':''}>→</button></div></div></div>
+ <div class="sg-title"><span class="sg-index"></span><h2></h2><span class="sg-date"></span></div>
+ <div class="sg-pages">
+ <div class="visual"><figure><div class="scene" role="img" aria-label="${title}" style="background-image:url(season01/lanna/${sheet}.png);background-position:${col}% ${row}%;background-size:${ratio};${sheet==='type'?'aspect-ratio:2/1':''}"></div><small>${t('AI 情境插画 · 非实物或人物照片','AI illustration · imagined scene','ภาพจำลองด้วย AI ไม่ใช่ภาพถ่ายจริง')}</small></figure>
+ <a target="_blank" rel="noopener" href="${archive}" class="plate"><img src="${archive}" alt="${c.caption[l]}"><span><small>${t('1912 年版图录','1912 edition · plate','ภาพจากหนังสือฉบับปี 1912')}</small><b>${c.caption[l]} ↗</b><small>${t('背景资料，非本场景实拍','Historical context, not the scene depicted','ภาพประกอบบริบท มิใช่ภาพเหตุการณ์ข้างต้น')}</small></span></a></div>
+ <article>${body.map(x=>'<p>'+x+'</p>').join('')}</article></div>
+ <div class="chap"><div class="foot"><div class="bar"><small>${t('在地图上查看','View on map','ดูบนแผนที่')}</small>${c.ids.map(id=>'<a href="index.html?lang='+l+'&lanna='+(page+1)+'&place='+id+'#indicators">'+places[id][l]+' ↗</a>').join('')}</div><button class="forward" onclick="storyPage(${(page+1)%12})">${page===11?t('再读一次','Read again','อ่านอีกครั้ง'):chapters[page+1][l][0]} →</button></div>
+ <div class="refs"><b>${t('本章参考','Chapter sources','เอกสารอ้างอิง')}</b><a href="https://www.gutenberg.org/files/63818/63818-h/63818-h.htm#Page_${parseInt(c.pages)}" target="_blank" rel="noopener">${t('麦吉尔夫雷回忆录','McGilvary’s autobiography','บันทึกของแมคกิลวารี')} · ${c.pages} ↗</a>
+ <a href="season01/lanna/plates/i326.jpg" target="_blank" rel="noopener">${t('暹罗北部历史地图','Map of northern Siam','แผนที่สยามภาคเหนือ')} · 326 ↗</a>
+ <a href="https://library.payap.ac.th/christianity/doc/history_christian_chiangmai_lamphun.pdf#page=7" target="_blank" rel="noopener">${t('清迈基督教史','Chiang Mai church history','ประวัติศาสตร์คริสต์ศาสนาในเชียงใหม่')} · 7–9 ↗</a>
+ <a href="https://www.herbswanson.com/_files/ugd/4cfa9b_151ec1fa115d41be91907c37d0a42ddd.pdf" target="_blank" rel="noopener">${t('历史研究 · 斯旺森','Swanson · At the Headwaters','งานวิจัยของสวอนสัน')} ↗</a></div>
+ <p class="note">${c.note[l]}</p><details><summary>${t('史料、叙事与声音','A note on sources and narration','ที่มาและการเล่าเรื่อง')}</summary>
+ ${t('据麦吉尔夫雷回忆录改写。回忆带有作者的立场，信仰反思和提问属于本篇叙述。原书图版与事件未必同时。地图使用现代府界。三语均为合成女声，译名和读音待母语审校。','Retold from Daniel McGilvary’s recollections, which reflect his perspective. Reflections and questions belong to the narrator. The plates may date from other years. The atlas uses modern boundaries. AI narration and names await native review.','เรียบเรียงจากบันทึกของแดเนียล แมคกิลวารี ซึ่งสะท้อนมุมมองของผู้เขียน ข้อคิดและคำถามเป็นของผู้เล่า ภาพเก่าอาจมาจากต่างปี แผนที่ใช้เขตจังหวัดปัจจุบัน เสียงสังเคราะห์และชื่อเฉพาะยังรอการตรวจทานโดยเจ้าของภาษา')}
+ <a href="https://www.gutenberg.org/ebooks/63818" target="_blank" rel="noopener">Project Gutenberg 63818 ↗</a></details></div>`;
+ $('chapters').onchange=e=>storyPage(+e.target.value);$('next').onclick=()=>storyPage(page+1);$('prev').onclick=()=>storyPage(page-1);
+ storyAudio()
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=b.dataset.l;render()});
+const places={"TH-10":{"zh":"曼谷","en":"Bangkok","th":"กรุงเทพมหานคร"},"TH-50":{"zh":"清迈","en":"Chiang Mai","th":"เชียงใหม่"},"TH-57":{"zh":"清莱","en":"Chiang Rai","th":"เชียงราย"},"TH-63":{"zh":"达府","en":"Tak","th":"ตาก"}};
+render();
+</script></html>

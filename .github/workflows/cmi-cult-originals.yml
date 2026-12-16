@@ -1,0 +1,41 @@
+name: CMI-CULT-001 original image archive
+on:
+  push:
+    branches:
+      - '2-从须弥山到皇家孔剧图文研习作品重编'
+    paths:
+      - '.github/workflows/cmi-cult-originals.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cmi-cult-001-originals
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/2-从须弥山到皇家孔剧图文研习作品重编'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '2-从须弥山到皇家孔剧图文研习作品重编'
+      - name: Download exact Wikimedia originals
+        id: download
+        continue-on-error: true
+        run: python3 culture/cmi-cult-001/assets/collect_originals.py
+      - name: Commit receipts and originals only to topic branch
+        if: always() && steps.download.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = '2-从须弥山到皇家孔剧图文研习作品重编'
+          git add -- culture/cmi-cult-001/assets/manifest.json culture/cmi-cult-001/assets/original-receipts.json
+          find culture/cmi-cult-001/assets -type f -path '*/originals/*.jpg' -print0 | xargs -0 -r git add --
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive exact Commons originals and receipts (#2)'
+          git push origin HEAD:refs/heads/2-从须弥山到皇家孔剧图文研习作品重编
+      - name: Report incomplete download
+        if: steps.download.outcome == 'failure'
+        run: exit 1

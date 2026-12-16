@@ -1,0 +1,2705 @@
+{
+  "schema_version": "1.0",
+  "project_id": "CMI-CULT-001",
+  "title": {
+    "zh": "从须弥山到皇家孔剧",
+    "en": "From Mount Meru to Royal Khon"
+  },
+  "issue": 2,
+  "scope": "Asset collection plan; no asset or permission verified by this template.",
+  "planned_count": 50,
+  "groups": [
+    {
+      "directory": "01-royal-ceremony",
+      "prefix": "ROYAL",
+      "section": "intro",
+      "title": {
+        "zh": "皇家葬礼",
+        "en": "Royal ceremony"
+      },
+      "planned_count": 5
+    },
+    {
+      "directory": "02-cosmology",
+      "prefix": "COSMOS",
+      "section": "cosmos",
+      "title": {
+        "zh": "须弥山与三界",
+        "en": "Mount Meru and the three worlds"
+      },
+      "planned_count": 6
+    },
+    {
+      "directory": "03-kingship",
+      "prefix": "KING",
+      "section": "kingship",
+      "title": {
+        "zh": "王权象征",
+        "en": "Symbols of kingship"
+      },
+      "planned_count": 5
+    },
+    {
+      "directory": "04-ramakien",
+      "prefix": "KHON",
+      "section": "khon",
+      "title": {
+        "zh": "拉玛坚人物图鉴",
+        "en": "Ramakien character atlas"
+      },
+      "planned_count": 12
+    },
+    {
+      "directory": "05-phrommat",
+      "prefix": "DRAMA",
+      "section": "khon",
+      "title": {
+        "zh": "梵天神箭篇",
+        "en": "Phrommat episode"
+      },
+      "planned_count": 6
+    },
+    {
+      "directory": "06-khon-art",
+      "prefix": "ART",
+      "section": "khon",
+      "title": {
+        "zh": "皇家孔剧艺术",
+        "en": "Royal Khon arts"
+      },
+      "planned_count": 6
+    },
+    {
+      "directory": "07-death",
+      "prefix": "DEATH",
+      "section": "death",
+      "title": {
+        "zh": "死亡观与礼仪",
+        "en": "Death and ritual"
+      },
+      "planned_count": 4
+    },
+    {
+      "directory": "08-theology",
+      "prefix": "THEO",
+      "section": "theology",
+      "title": {
+        "zh": "比较神学",
+        "en": "Comparative theology"
+      },
+      "planned_count": 4
+    },
+    {
+      "directory": "09-intercultural",
+      "prefix": "CULT",
+      "section": "culture",
+      "title": {
+        "zh": "跨文化研习",
+        "en": "Intercultural study"
+      },
+      "planned_count": 2
+    }
+  ],
+  "assets": [
+    {
+      "id": "ROYAL-001",
+      "group": "01-royal-ceremony",
+      "section": "intro",
+      "kind": "reference_image",
+      "slug": "sanam-luang-overview",
+      "title": {
+        "zh": "皇家田广场葬礼全景",
+        "en": "Sanam Luang royal ceremony overview"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ROYAL-002",
+      "group": "01-royal-ceremony",
+      "section": "intro",
+      "kind": "reference_image",
+      "slug": "crematorium-current",
+      "title": {
+        "zh": "本次皇家火葬亭全景（日期待核）",
+        "en": "Crematorium for the focal ceremony (date to verify)"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ROYAL-003",
+      "group": "01-royal-ceremony",
+      "section": "intro",
+      "kind": "reference_image",
+      "slug": "ceremonial-procession",
+      "title": {
+        "zh": "皇家礼仪队列",
+        "en": "Royal ceremonial procession"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ROYAL-004",
+      "group": "01-royal-ceremony",
+      "section": "intro",
+      "kind": "reference_image",
+      "slug": "khon-at-cremation",
+      "title": {
+        "zh": "火葬礼孔剧现场",
+        "en": "Khon at the royal cremation"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ROYAL-005",
+      "group": "01-royal-ceremony",
+      "section": "intro",
+      "kind": "reference_image",
+      "slug": "public-commemoration",
+      "title": {
+        "zh": "公众纪念场景",
+        "en": "Public commemoration"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "COSMOS-001",
+      "group": "02-cosmology",
+      "section": "cosmos",
+      "kind": "reference_image",
+      "slug": "traiphum-manuscript",
+      "title": {
+        "zh": "三界经手稿",
+        "en": "Traiphum manuscript"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "COSMOS-002",
+      "group": "02-cosmology",
+      "section": "cosmos",
+      "kind": "reference_image",
+      "slug": "cosmological-painting",
+      "title": {
+        "zh": "暹罗传统宇宙绘画",
+        "en": "Siamese cosmological painting"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "COSMOS-003",
+      "group": "02-cosmology",
+      "section": "cosmos",
+      "kind": "original_diagram",
+      "slug": "meru-seven-ranges",
+      "title": {
+        "zh": "须弥山与七重山海图解",
+        "en": "Mount Meru and seven mountain ranges diagram"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "COSMOS-004",
+      "group": "02-cosmology",
+      "section": "cosmos",
+      "kind": "original_diagram",
+      "slug": "three-worlds-31-planes",
+      "title": {
+        "zh": "三界三十一境界教学图",
+        "en": "Three worlds and thirty-one planes diagram"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "COSMOS-005",
+      "group": "02-cosmology",
+      "section": "cosmos",
+      "kind": "reference_image",
+      "slug": "crematorium-architecture",
+      "title": {
+        "zh": "历史皇家火葬亭建筑（年份明确）",
+        "en": "Historical royal crematorium architecture (dated)"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "COSMOS-006",
+      "group": "02-cosmology",
+      "section": "cosmos",
+      "kind": "reference_image",
+      "slug": "mythical-creatures",
+      "title": {
+        "zh": "火葬建筑神话动物雕塑",
+        "en": "Mythical creatures in crematorium art"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KING-001",
+      "group": "03-kingship",
+      "section": "kingship",
+      "kind": "reference_image",
+      "slug": "garuda",
+      "title": {
+        "zh": "迦楼罗王权象征",
+        "en": "Garuda in royal symbolism"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KING-002",
+      "group": "03-kingship",
+      "section": "kingship",
+      "kind": "reference_image",
+      "slug": "vishnu",
+      "title": {
+        "zh": "毗湿奴传统造像",
+        "en": "Traditional Vishnu image"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KING-003",
+      "group": "03-kingship",
+      "section": "kingship",
+      "kind": "reference_image",
+      "slug": "royal-crown",
+      "title": {
+        "zh": "泰国王冠及礼仪艺术",
+        "en": "Thai royal crown and ceremonial art"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KING-004",
+      "group": "03-kingship",
+      "section": "kingship",
+      "kind": "reference_image",
+      "slug": "nine-tier-umbrella",
+      "title": {
+        "zh": "九层华盖",
+        "en": "Nine-tiered royal umbrella"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KING-005",
+      "group": "03-kingship",
+      "section": "kingship",
+      "kind": "reference_image",
+      "slug": "historical-royal-art",
+      "title": {
+        "zh": "历史王室艺术",
+        "en": "Historical royal art"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-001",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "phra-ram-stage",
+      "title": {
+        "zh": "罗摩 พระราม：舞台全身造型",
+        "en": "Phra Ram: full stage costume"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-002",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "phra-ram-mural",
+      "title": {
+        "zh": "罗摩：传统壁画",
+        "en": "Phra Ram: traditional mural"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-003",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "sida-stage",
+      "title": {
+        "zh": "悉多 นางสีดา：舞台造型",
+        "en": "Sida: stage costume"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-004",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "sida-mural",
+      "title": {
+        "zh": "悉多：传统壁画",
+        "en": "Sida: traditional mural"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-005",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "hanuman-mask",
+      "title": {
+        "zh": "哈奴曼 หนุมาน：白色猴将面具",
+        "en": "Hanuman: white monkey mask"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-006",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "hanuman-stage",
+      "title": {
+        "zh": "哈奴曼：舞台造型",
+        "en": "Hanuman: stage costume"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-007",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "tosakanth-mask",
+      "title": {
+        "zh": "十首魔王 ทศกัณฐ์：面具",
+        "en": "Tosakanth: mask"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-008",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "tosakanth-stage",
+      "title": {
+        "zh": "十首魔王：舞台造型",
+        "en": "Tosakanth: stage costume"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-009",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "indrajit-mask",
+      "title": {
+        "zh": "因陀罗吉特 อินทรชิต：本体面具",
+        "en": "Indrajit: own mask"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-010",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "indrajit-disguise",
+      "title": {
+        "zh": "因陀罗吉特：梵天神箭篇伪装形象",
+        "en": "Indrajit: disguised form in Phrommat"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-011",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "indra-iconography",
+      "title": {
+        "zh": "因陀罗 พระอินทร์：传统造像",
+        "en": "Indra: traditional iconography"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "KHON-012",
+      "group": "04-ramakien",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "indra-erawan",
+      "title": {
+        "zh": "因陀罗与爱侣湾神象",
+        "en": "Indra and Erawan"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DRAMA-001",
+      "group": "05-phrommat",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "erawan-stage",
+      "title": {
+        "zh": "舞台爱侣湾神象",
+        "en": "Erawan on stage"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DRAMA-002",
+      "group": "05-phrommat",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "celestial-illusion",
+      "title": {
+        "zh": "天界幻象布景",
+        "en": "Celestial illusion scenery"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DRAMA-003",
+      "group": "05-phrommat",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "phrommat-overview",
+      "title": {
+        "zh": "梵天神箭篇演出全景",
+        "en": "Phrommat performance overview"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DRAMA-004",
+      "group": "05-phrommat",
+      "section": "khon",
+      "kind": "original_diagram",
+      "slug": "character-relations",
+      "title": {
+        "zh": "人物关系图",
+        "en": "Character relationship diagram"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DRAMA-005",
+      "group": "05-phrommat",
+      "section": "khon",
+      "kind": "original_diagram",
+      "slug": "plot-sequence",
+      "title": {
+        "zh": "剧情教学图解",
+        "en": "Narrative teaching diagram"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DRAMA-006",
+      "group": "05-phrommat",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "revival-performance",
+      "title": {
+        "zh": "孔剧复兴时期演出资料",
+        "en": "Performance record from the Khon revival"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ART-001",
+      "group": "06-khon-art",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "mask-making",
+      "title": {
+        "zh": "孔剧面具制作",
+        "en": "Khon mask making"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ART-002",
+      "group": "06-khon-art",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "embroidery",
+      "title": {
+        "zh": "金线刺绣工艺",
+        "en": "Gold-thread embroidery"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ART-003",
+      "group": "06-khon-art",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "costume-types",
+      "title": {
+        "zh": "角色服饰分类",
+        "en": "Character costume types"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ART-004",
+      "group": "06-khon-art",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "dance-gesture",
+      "title": {
+        "zh": "传统舞姿",
+        "en": "Classical dance gestures"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ART-005",
+      "group": "06-khon-art",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "piphat-ensemble",
+      "title": {
+        "zh": "传统乐队",
+        "en": "Traditional piphat ensemble"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "ART-006",
+      "group": "06-khon-art",
+      "section": "khon",
+      "kind": "reference_image",
+      "slug": "transmission",
+      "title": {
+        "zh": "孔剧传承及历史照片",
+        "en": "Khon transmission and historical photographs"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DEATH-001",
+      "group": "07-death",
+      "section": "death",
+      "kind": "reference_image",
+      "slug": "buddhist-funeral",
+      "title": {
+        "zh": "泰国佛教丧葬礼仪（尊重隐私）",
+        "en": "Thai Buddhist funeral ceremony (respect privacy)"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DEATH-002",
+      "group": "07-death",
+      "section": "death",
+      "kind": "reference_image",
+      "slug": "merit-making",
+      "title": {
+        "zh": "功德礼仪",
+        "en": "Merit-making ritual"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DEATH-003",
+      "group": "07-death",
+      "section": "death",
+      "kind": "original_diagram",
+      "slug": "impermanence-diagram",
+      "title": {
+        "zh": "无常与生死观教学图",
+        "en": "Impermanence and mortality diagram"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "DEATH-004",
+      "group": "07-death",
+      "section": "death",
+      "kind": "reference_image",
+      "slug": "communal-remembrance",
+      "title": {
+        "zh": "共同体纪念",
+        "en": "Communal remembrance"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "THEO-001",
+      "group": "08-theology",
+      "section": "theology",
+      "kind": "reference_image",
+      "slug": "new-jerusalem",
+      "title": {
+        "zh": "新耶路撒冷艺术（开放许可）",
+        "en": "New Jerusalem artwork (open licence)"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "THEO-002",
+      "group": "08-theology",
+      "section": "theology",
+      "kind": "reference_image",
+      "slug": "resurrection-art",
+      "title": {
+        "zh": "复活主题艺术（开放许可）",
+        "en": "Resurrection artwork (open licence)"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "THEO-003",
+      "group": "08-theology",
+      "section": "theology",
+      "kind": "original_diagram",
+      "slug": "cosmology-comparison",
+      "title": {
+        "zh": "宇宙观对读图",
+        "en": "Comparative cosmology diagram"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "THEO-004",
+      "group": "08-theology",
+      "section": "theology",
+      "kind": "original_diagram",
+      "slug": "new-creation",
+      "title": {
+        "zh": "新创造与神人同住教学图",
+        "en": "New creation and divine dwelling diagram"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "CULT-001",
+      "group": "09-intercultural",
+      "section": "culture",
+      "kind": "original_diagram",
+      "slug": "cultural-iceberg",
+      "title": {
+        "zh": "文化冰山教学图",
+        "en": "Cultural iceberg diagram"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    },
+    {
+      "id": "CULT-002",
+      "group": "09-intercultural",
+      "section": "culture",
+      "kind": "original_diagram",
+      "slug": "observation-framework",
+      "title": {
+        "zh": "跨文化观察框架",
+        "en": "Intercultural observation framework"
+      },
+      "status": "planned",
+      "path": null,
+      "source": {
+        "page_url": null,
+        "original_file_url": null,
+        "creator": null,
+        "institution": null,
+        "date": null,
+        "accessed_on": null
+      },
+      "rights": {
+        "license_id": null,
+        "license_url": null,
+        "attribution": null,
+        "redistribution_allowed": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "identity": {
+        "description": null,
+        "verified_by": null,
+        "verified_on": null
+      },
+      "caption": {
+        "zh": null,
+        "en": null
+      },
+      "alt": {
+        "zh": null,
+        "en": null
+      },
+      "file": {
+        "mime_type": null,
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "sha256": null,
+        "original_sha256": null,
+        "processing": null
+      },
+      "notes": null
+    }
+  ]
+}

@@ -1151,21 +1151,21 @@
         "zh": "哈奴曼 หนุมาน：白色猴将面具",
         "en": "Hanuman: white monkey mask"
       },
-      "status": "located",
-      "path": null,
+      "status": "downloaded",
+      "path": "04-ramakien/originals/KHON-005-hanuman-mask.jpg",
       "source": {
         "page_url": "https://commons.wikimedia.org/wiki/File:Small_hanuman_khon_mask.JPG",
-        "original_file_url": null,
+        "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Small_hanuman_khon_mask.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
         "creator": "Saerin",
         "institution": null,
-        "date": null,
+        "date": "2010-09-06",
         "accessed_on": "2026-12-16"
       },
       "rights": {
-        "license_id": null,
-        "license_url": null,
-        "attribution": null,
-        "redistribution_allowed": null,
+        "license_id": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "Saerin / Wikimedia Commons / CC BY-SA 3.0",
+        "redistribution_allowed": true,
         "reviewed_by": null,
         "reviewed_on": null
       },
@@ -1175,23 +1175,23 @@
         "verified_on": null
       },
       "caption": {
-        "zh": null,
-        "en": null
+        "zh": "2010年曼谷文化活动展出的哈奴曼缩制孔剧面具。",
+        "en": "Miniature Hanuman Khon mask exhibited at a Bangkok cultural event in 2010."
       },
       "alt": {
-        "zh": null,
-        "en": null
+        "zh": "2010年曼谷文化活动展出的哈奴曼缩制孔剧面具。",
+        "en": "Miniature Hanuman Khon mask exhibited at a Bangkok cultural event in 2010."
       },
       "file": {
-        "mime_type": null,
-        "width": null,
-        "height": null,
-        "bytes": null,
-        "sha256": null,
-        "original_sha256": null,
-        "processing": null
+        "mime_type": "image/jpeg",
+        "width": 2736,
+        "height": 3648,
+        "bytes": 4039245,
+        "sha256": "2ba4931462f65be3177ed18a828dd4b25457b6a94d0cf92c6c5692b016f554b3",
+        "original_sha256": "2ba4931462f65be3177ed18a828dd4b25457b6a94d0cf92c6c5692b016f554b3",
+        "processing": "none: exact source bytes"
       },
-      "notes": "Candidate located; source description and reported licence require live verification before download. No local file or checksum yet."
+      "notes": "Original bytes verified against Commons SHA-1; human identity/licence signoff pending."
     },
     {
       "id": "KHON-006",
@@ -1255,21 +1255,21 @@
         "zh": "十首魔王 ทศกัณฐ์：面具",
         "en": "Tosakanth: mask"
       },
-      "status": "located",
-      "path": null,
+      "status": "downloaded",
+      "path": "04-ramakien/originals/KHON-007-tosakanth-mask.jpg",
       "source": {
         "page_url": "https://commons.wikimedia.org/wiki/File:Khon_Mask_Tosakan.JPG",
-        "original_file_url": null,
+        "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Khon_Mask_Tosakan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
         "creator": "Saerin",
         "institution": null,
-        "date": null,
+        "date": "2010-09-06",
         "accessed_on": "2026-12-16"
       },
       "rights": {
-        "license_id": null,
-        "license_url": null,
-        "attribution": null,
-        "redistribution_allowed": null,
+        "license_id": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "Saerin / Wikimedia Commons / CC BY-SA 3.0",
+        "redistribution_allowed": true,
         "reviewed_by": null,
         "reviewed_on": null
       },
@@ -1279,23 +1279,23 @@
         "verified_on": null
       },
       "caption": {
-        "zh": null,
-        "en": null
+        "zh": "2010年曼谷文化活动展出的十首魔王孔剧面具。",
+        "en": "Tosakanth Khon mask exhibited at a Bangkok cultural event in 2010."
       },
       "alt": {
-        "zh": null,
-        "en": null
+        "zh": "2010年曼谷文化活动展出的十首魔王孔剧面具。",
+        "en": "Tosakanth Khon mask exhibited at a Bangkok cultural event in 2010."
       },
       "file": {
-        "mime_type": null,
-        "width": null,
-        "height": null,
-        "bytes": null,
-        "sha256": null,
-        "original_sha256": null,
-        "processing": null
+        "mime_type": "image/jpeg",
+        "width": 2736,
+        "height": 3648,
+        "bytes": 4221783,
+        "sha256": "91da10787b3dcad8e187156d66b3b2e15f0e8e01a35a641a7f217c9024f4ff8e",
+        "original_sha256": "91da10787b3dcad8e187156d66b3b2e15f0e8e01a35a641a7f217c9024f4ff8e",
+        "processing": "none: exact source bytes"
       },
-      "notes": "Candidate located; source description and reported licence require live verification before download. No local file or checksum yet."
+      "notes": "Original bytes verified against Commons SHA-1; human identity/licence signoff pending."
     },
     {
       "id": "KHON-008",

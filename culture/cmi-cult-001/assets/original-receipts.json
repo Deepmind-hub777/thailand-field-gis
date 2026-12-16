@@ -1,0 +1,137 @@
+[
+  {
+    "id": "KHON-004",
+    "status": "blocked",
+    "error": "ValueError: licence or creator mismatch"
+  },
+  {
+    "id": "KHON-005",
+    "status": "downloaded",
+    "path": "04-ramakien/originals/KHON-005-hanuman-mask.jpg",
+    "source": {
+      "page_url": "https://commons.wikimedia.org/wiki/File:Small_hanuman_khon_mask.JPG",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Small_hanuman_khon_mask.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Saerin",
+      "institution": null,
+      "date": "2010-09-06",
+      "accessed_on": "2026-12-16"
+    },
+    "rights": {
+      "license_id": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attribution": "Saerin / Wikimedia Commons / CC BY-SA 3.0",
+      "redistribution_allowed": true,
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    "file": {
+      "mime_type": "image/jpeg",
+      "width": 2736,
+      "height": 3648,
+      "bytes": 4039245,
+      "sha256": "2ba4931462f65be3177ed18a828dd4b25457b6a94d0cf92c6c5692b016f554b3",
+      "original_sha256": "2ba4931462f65be3177ed18a828dd4b25457b6a94d0cf92c6c5692b016f554b3",
+      "processing": "none: exact source bytes"
+    },
+    "sha1": "532fb845be7bd23ccd9e5a51ebce72763b1664c2",
+    "caption": {
+      "zh": "2010年曼谷文化活动展出的哈奴曼缩制孔剧面具。",
+      "en": "Miniature Hanuman Khon mask exhibited at a Bangkok cultural event in 2010."
+    },
+    "identity_review": "pending human review"
+  },
+  {
+    "id": "KHON-007",
+    "status": "downloaded",
+    "path": "04-ramakien/originals/KHON-007-tosakanth-mask.jpg",
+    "source": {
+      "page_url": "https://commons.wikimedia.org/wiki/File:Khon_Mask_Tosakan.JPG",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Khon_Mask_Tosakan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Saerin",
+      "institution": null,
+      "date": "2010-09-06",
+      "accessed_on": "2026-12-16"
+    },
+    "rights": {
+      "license_id": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attribution": "Saerin / Wikimedia Commons / CC BY-SA 3.0",
+      "redistribution_allowed": true,
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    "file": {
+      "mime_type": "image/jpeg",
+      "width": 2736,
+      "height": 3648,
+      "bytes": 4221783,
+      "sha256": "91da10787b3dcad8e187156d66b3b2e15f0e8e01a35a641a7f217c9024f4ff8e",
+      "original_sha256": "91da10787b3dcad8e187156d66b3b2e15f0e8e01a35a641a7f217c9024f4ff8e",
+      "processing": "none: exact source bytes"
+    },
+    "sha1": "c4b742e7986457763085e25b561f810f6ce460e4",
+    "caption": {
+      "zh": "2010年曼谷文化活动展出的十首魔王孔剧面具。",
+      "en": "Tosakanth Khon mask exhibited at a Bangkok cultural event in 2010."
+    },
+    "identity_review": "pending human review"
+  },
+  {
+    "id": "KHON-012",
+    "status": "blocked",
+    "error": "ValueError: licence or creator mismatch"
+  },
+  {
+    "id": "KHON-008",
+    "status": "manual_review_first"
+  },
+  {
+    "id": "COSMOS-001",
+    "status": "manual_review_first"
+  },
+  {
+    "id": "COSMOS-005",
+    "status": "manual_review_first"
+  },
+  {
+    "id": "REF-KHON-RAMA-MASK",
+    "status": "downloaded",
+    "path": "04-ramakien/originals/REF-KHON-RAMA-MASK.jpg",
+    "source": {
+      "page_url": "https://commons.wikimedia.org/wiki/File:Khon_Mask_Rama.JPG",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Khon_Mask_Rama.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Saerin",
+      "institution": null,
+      "date": "2010-09-06",
+      "accessed_on": "2026-12-16"
+    },
+    "rights": {
+      "license_id": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attribution": "Saerin / Wikimedia Commons / CC BY-SA 3.0",
+      "redistribution_allowed": true,
+      "reviewed_by": null,
+      "reviewed_on": null
+    },
+    "file": {
+      "mime_type": "image/jpeg",
+      "width": 2736,
+      "height": 3648,
+      "bytes": 4681476,
+      "sha256": "2c703848a033c7aadbde7f172f6423ad91bcb858f9ed2557d88b1592dbc273e5",
+      "original_sha256": "2c703848a033c7aadbde7f172f6423ad91bcb858f9ed2557d88b1592dbc273e5",
+      "processing": "none: exact source bytes"
+    },
+    "sha1": "cfb6bcf14cf80ed172cc9a852ef1c206916fcb51",
+    "caption": {
+      "zh": "罗摩面具资料；不替代计划中的全身舞台图。",
+      "en": "Rama mask reference; not a substitute for the planned full stage costume."
+    },
+    "identity_review": "pending human review"
+  },
+  {
+    "id": "REF-KHON-INDRAJIT-MURAL",
+    "status": "blocked",
+    "error": "ValueError: licence or creator mismatch"
+  }
+]

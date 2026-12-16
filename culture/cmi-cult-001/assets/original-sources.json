@@ -1,0 +1,120 @@
+{
+  "description": "First research batch. Candidate metadata, not downloaded files. Supplementary items are not counted toward the 50 planned slots.",
+  "candidates": [
+    {
+      "slot": "KHON-004",
+      "name": "Ramakien 16.jpg",
+      "creator": "Prof Ranga Sai",
+      "license": "CC0 1.0",
+      "zh": "玉佛寺《拉玛坚》壁画中的悉多（2025年拍摄）。",
+      "en": "Sida in a Ramakien mural at Wat Phra Kaeo (photographed in 2025).",
+      "width": 8400,
+      "height": 6300,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Ramakien_16.jpg",
+      "review": "candidate_source",
+      "archive_policy": "download_after_live_metadata_match"
+    },
+    {
+      "slot": "KHON-005",
+      "name": "Small hanuman khon mask.JPG",
+      "creator": "Saerin",
+      "license": "CC BY-SA 3.0",
+      "zh": "2010年曼谷文化活动展出的哈奴曼缩制孔剧面具。",
+      "en": "Miniature Hanuman Khon mask exhibited at a Bangkok cultural event in 2010.",
+      "width": 2736,
+      "height": 3648,
+      "sha1": "532fb845be7bd23ccd9e5a51ebce72763b1664c2",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Small_hanuman_khon_mask.JPG",
+      "review": "candidate_source",
+      "archive_policy": "download_after_live_metadata_match"
+    },
+    {
+      "slot": "KHON-007",
+      "name": "Khon Mask Tosakan.JPG",
+      "creator": "Saerin",
+      "license": "CC BY-SA 3.0",
+      "zh": "2010年曼谷文化活动展出的十首魔王孔剧面具。",
+      "en": "Tosakanth Khon mask exhibited at a Bangkok cultural event in 2010.",
+      "width": 2736,
+      "height": 3648,
+      "sha1": "c4b742e7986457763085e25b561f810f6ce460e4",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Khon_Mask_Tosakan.JPG",
+      "review": "candidate_source",
+      "archive_policy": "download_after_live_metadata_match"
+    },
+    {
+      "slot": "KHON-012",
+      "name": "Temple Wat Arun 4.jpg",
+      "creator": "Welcome to Thailand",
+      "license": "CC0 1.0",
+      "zh": "郑王庙中央塔身的因陀罗与爱侣湾神象雕塑。",
+      "en": "Indra riding Erawan on the central prang of Wat Arun.",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Temple_Wat_Arun_4.jpg",
+      "review": "candidate_source",
+      "archive_policy": "download_after_live_metadata_match"
+    },
+    {
+      "slot": "KHON-008",
+      "name": "Actor Tosakanth The Masked Play.jpg",
+      "creator": null,
+      "license": "CC BY-SA 3.0",
+      "zh": "十首魔王孔剧舞台造型；拍摄背景待核。",
+      "en": "Tosakanth in Khon costume; performance context pending review.",
+      "width": 1936,
+      "height": 2592,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Actor_Tosakanth_The_Masked_Play.jpg",
+      "review": "candidate_source",
+      "archive_policy": "manual_review_first"
+    },
+    {
+      "slot": "COSMOS-001",
+      "name": "Bangkok National Museum 2024-06-01 (054).jpg",
+      "creator": null,
+      "license": null,
+      "zh": "曼谷国家博物馆展出的三界经手稿；馆藏编号6058/1–10。",
+      "en": "Traiphum manuscript displayed at the Bangkok National Museum, accession 6058/1–10.",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Bangkok_National_Museum_2024-06-01_(054).jpg",
+      "review": "candidate_source",
+      "archive_policy": "manual_review_first"
+    },
+    {
+      "slot": "COSMOS-005",
+      "name": "Royal crematorium of King Rama IX - Day.jpg",
+      "creator": null,
+      "license": null,
+      "zh": "2017年拉玛九世皇家火葬亭，并非本次王太后葬礼建筑。",
+      "en": "Royal crematorium of King Rama IX in 2017, not the Queen Mother's focal ceremony.",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Royal_crematorium_of_King_Rama_IX_-_Day.jpg",
+      "review": "candidate_source",
+      "archive_policy": "manual_review_first"
+    },
+    {
+      "slot": null,
+      "id": "REF-KHON-RAMA-MASK",
+      "name": "Khon Mask Rama.JPG",
+      "creator": "Saerin",
+      "license": "CC BY-SA 3.0",
+      "zh": "罗摩面具资料；不替代计划中的全身舞台图。",
+      "en": "Rama mask reference; not a substitute for the planned full stage costume.",
+      "width": 2736,
+      "height": 3648,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Khon_Mask_Rama.JPG",
+      "review": "candidate_source",
+      "archive_policy": "download_after_live_metadata_match"
+    },
+    {
+      "slot": null,
+      "id": "REF-KHON-INDRAJIT-MURAL",
+      "name": "Ramakien 01.jpg",
+      "creator": "Prof Ranga Sai",
+      "license": "CC0 1.0",
+      "zh": "玉佛寺壁画中的因陀罗吉特战车形象；不是本体面具或伪装形象。",
+      "en": "Indrajit in his chariot in a Wat Phra Kaeo mural, not his mask or disguise.",
+      "width": 11200,
+      "height": 8400,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Ramakien_01.jpg",
+      "review": "candidate_source",
+      "archive_policy": "download_after_live_metadata_match"
+    }
+  ]
+}

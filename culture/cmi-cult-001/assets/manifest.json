@@ -371,15 +371,15 @@
         "zh": "三界经手稿",
         "en": "Traiphum manuscript"
       },
-      "status": "planned",
+      "status": "located",
       "path": null,
       "source": {
-        "page_url": null,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Bangkok_National_Museum_2024-06-01_(054).jpg",
         "original_file_url": null,
         "creator": null,
         "institution": null,
         "date": null,
-        "accessed_on": null
+        "accessed_on": "2026-12-16"
       },
       "rights": {
         "license_id": null,
@@ -411,7 +411,7 @@
         "original_sha256": null,
         "processing": null
       },
-      "notes": null
+      "notes": "Candidate located; source description and reported licence require live verification before download. No local file or checksum yet."
     },
     {
       "id": "COSMOS-002",
@@ -579,15 +579,15 @@
         "zh": "历史皇家火葬亭建筑（年份明确）",
         "en": "Historical royal crematorium architecture (dated)"
       },
-      "status": "planned",
+      "status": "located",
       "path": null,
       "source": {
-        "page_url": null,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Royal_crematorium_of_King_Rama_IX_-_Day.jpg",
         "original_file_url": null,
         "creator": null,
         "institution": null,
         "date": null,
-        "accessed_on": null
+        "accessed_on": "2026-12-16"
       },
       "rights": {
         "license_id": null,
@@ -619,7 +619,7 @@
         "original_sha256": null,
         "processing": null
       },
-      "notes": null
+      "notes": "Candidate located; source description and reported licence require live verification before download. No local file or checksum yet."
     },
     {
       "id": "COSMOS-006",
@@ -1099,15 +1099,15 @@
         "zh": "悉多：传统壁画",
         "en": "Sida: traditional mural"
       },
-      "status": "planned",
+      "status": "located",
       "path": null,
       "source": {
-        "page_url": null,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Ramakien_16.jpg",
         "original_file_url": null,
-        "creator": null,
+        "creator": "Prof Ranga Sai",
         "institution": null,
         "date": null,
-        "accessed_on": null
+        "accessed_on": "2026-12-16"
       },
       "rights": {
         "license_id": null,
@@ -1139,7 +1139,7 @@
         "original_sha256": null,
         "processing": null
       },
-      "notes": null
+      "notes": "Candidate located; source description and reported licence require live verification before download. No local file or checksum yet."
     },
     {
       "id": "KHON-005",
@@ -1151,15 +1151,15 @@
         "zh": "哈奴曼 หนุมาน：白色猴将面具",
         "en": "Hanuman: white monkey mask"
       },
-      "status": "planned",
+      "status": "located",
       "path": null,
       "source": {
-        "page_url": null,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Small_hanuman_khon_mask.JPG",
         "original_file_url": null,
-        "creator": null,
+        "creator": "Saerin",
         "institution": null,
         "date": null,
-        "accessed_on": null
+        "accessed_on": "2026-12-16"
       },
       "rights": {
         "license_id": null,
@@ -1191,7 +1191,7 @@
         "original_sha256": null,
         "processing": null
       },
-      "notes": null
+      "notes": "Candidate located; source description and reported licence require live verification before download. No local file or checksum yet."
     },
     {
       "id": "KHON-006",
@@ -1255,15 +1255,15 @@
         "zh": "十首魔王 ทศกัณฐ์：面具",
         "en": "Tosakanth: mask"
       },
-      "status": "planned",
+      "status": "located",
       "path": null,
       "source": {
-        "page_url": null,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Khon_Mask_Tosakan.JPG",
         "original_file_url": null,
-        "creator": null,
+        "creator": "Saerin",
         "institution": null,
         "date": null,
-        "accessed_on": null
+        "accessed_on": "2026-12-16"
       },
       "rights": {
         "license_id": null,
@@ -1295,7 +1295,7 @@
         "original_sha256": null,
         "processing": null
       },
-      "notes": null
+      "notes": "Candidate located; source description and reported licence require live verification before download. No local file or checksum yet."
     },
     {
       "id": "KHON-008",
@@ -1307,15 +1307,15 @@
         "zh": "十首魔王：舞台造型",
         "en": "Tosakanth: stage costume"
       },
-      "status": "planned",
+      "status": "located",
       "path": null,
       "source": {
-        "page_url": null,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Actor_Tosakanth_The_Masked_Play.jpg",
         "original_file_url": null,
         "creator": null,
         "institution": null,
         "date": null,
-        "accessed_on": null
+        "accessed_on": "2026-12-16"
       },
       "rights": {
         "license_id": null,
@@ -1347,7 +1347,7 @@
         "original_sha256": null,
         "processing": null
       },
-      "notes": null
+      "notes": "Candidate located; source description and reported licence require live verification before download. No local file or checksum yet."
     },
     {
       "id": "KHON-009",
@@ -1515,15 +1515,15 @@
         "zh": "因陀罗与爱侣湾神象",
         "en": "Indra and Erawan"
       },
-      "status": "planned",
+      "status": "located",
       "path": null,
       "source": {
-        "page_url": null,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Temple_Wat_Arun_4.jpg",
         "original_file_url": null,
-        "creator": null,
+        "creator": "Welcome to Thailand",
         "institution": null,
         "date": null,
-        "accessed_on": null
+        "accessed_on": "2026-12-16"
       },
       "rights": {
         "license_id": null,
@@ -1555,7 +1555,7 @@
         "original_sha256": null,
         "processing": null
       },
-      "notes": null
+      "notes": "Candidate located; source description and reported licence require live verification before download. No local file or checksum yet."
     },
     {
       "id": "DRAMA-001",

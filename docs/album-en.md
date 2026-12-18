@@ -224,33 +224,9 @@ You arrive a stranger and turn at the sound of a familiar accent. One day you fi
 
 ## E09 · Children of this land
 
-Manorom, Chai Nat · 1976–89 and after
+A new profile is being researched.
 
-### Start at the back
 
-This time let’s read a book backwards. Start at page 265. Beside a long list of abbreviations you will find a short biography.
-
-Narin was born in 1954, became a Christian at ten and studied pharmacy at Chulalongkorn University. From 1976 to 1989 he worked at Manorom Christian Hospital. In those years he also preached and served as a lay leader in central Thailand.
-
-I nearly put the title Pastor in front of his name. Reading this page, I put my pencil down. His years at the hospital already belonged in the story of the Church.
-
-### A word we both know
-
-Turn back seven pages. Narin lists some familiar church words. Sin, salvation, eternity, prayer. Each, he warns, can be misunderstood.
-
-When I learn a Thai expression I worry that nobody will understand the words. Narin’s difficulty can arise when both people know every word. I say prayer, thinking of Jesus teaching his disciples to address their Father. You may remember something your family did when you were small. We can talk for ages without asking whom the other has in mind.
-
-Here is the comparison his writing suggests to me. At a pharmacy, asking someone to describe what they will do at home gets a very different answer from asking whether they understand.
-
-### The author becomes a learner
-
-Back to page 265. Narin served as the first general secretary of International Thai Mission from 1991 to 1993. He and his wife then went to Cambodia. That is where the biographical note leaves them.
-
-A man who had weighed the meaning of Thai words for his own people would be listening again, among new neighbours, for the words people use to speak of what is closest to them.
-
-I like the seat the last page offers its author. Having written a history of the Church in Thailand, he takes a learner’s place again. May I be willing to stay in mine.
-
-[Narin · 1996 · 265](../reading/A-1996-en.pdf#page=14) · [Narin · 1996 · 258](../reading/A-1996-en.pdf#page=11)
 
 ## E10 · The story still being written
 

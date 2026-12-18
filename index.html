@@ -2217,8 +2217,8 @@ function contrast(){
 }
 const lannaPlaces=[["TH-50","TH-57"],["TH-10","TH-63","TH-50"],["TH-50"],["TH-57"],["TH-50"],["TH-50"],["TH-50"],["TH-50","TH-10"],["TH-57"],[],[],["TH-50","TH-57"]];
 const albumTitles=[["文字、医术与福音", "Type, Medicine and the Gospel", "ตัวพิมพ์ การแพทย์ และข่าวประเสริฐ"], ["伊森大地上的守望者", "Keeping watch in Isan", "ผู้เฝ้าดูแลบนแผ่นดินอีสาน"], ["半岛深处的福音足迹", "Footsteps on the peninsula", "รอยเท้าแห่งข่าวดีบนคาบสมุทร"], ["从阿瑜陀耶开始", "Beginning in Ayutthaya", "เริ่มต้นที่อยุธยา"], ["暹罗人读到自己的圣经", "A Bible in the language of Siam", "เมื่อชาวสยามได้อ่านพระคัมภีร์ในภาษาของตน"], ["群山之间的信仰之路", "Faith among the hills", "ทางแห่งความเชื่อกลางขุนเขา"], ["南洋来客，暹罗故乡", "A home in Siam", "จากโพ้นทะเล สู่บ้านในสยาม"], ["他们是这片土地的儿女", "Children of this land", "ลูกหลานของแผ่นดินนี้"], ["仍在书写的故事", "The story still being written", "เรื่องราวที่ยังเขียนอยู่"]];
-const albumAreas=[[10], [40, 41], [90], [14], [10], [58], [10], [18], [95]];
-const albumHistory=[[], [39], [30], [2, 3], [], [], [], [22], [29]];
+const albumAreas=[[10], [40, 41], [90], [14], [10], [58], [10], [], [95]];
+const albumHistory=[[], [39], [30], [2, 3], [], [], [], [], [29]];
 function albumLink(i){
  const tag='E'+String(i+2).padStart(2,'0');
  return '<a style="display:inline-block;padding:9px 4px" href="season.html?lang='+say3('zh','en','th')+'#'+tag+'">'+tag+' · '+say3(...albumTitles[i])+' ↗</a>'

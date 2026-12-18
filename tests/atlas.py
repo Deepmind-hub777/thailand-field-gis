@@ -25,12 +25,17 @@ with sync_playwright() as pw:
           function check(ok,label){if(!ok)throw Error(label)}
           check(P.length===77&&new Set(P.map(r=>r[0])).size===77,'province keys');
           check(idsForMap.length===9&&contextualMetrics.every(x=>!x.mappable),'eligibility');
-          check(data.length===30&&book.length===15,'coverage');
-          check(data.filter(e=>e[11]).length===5,'links');
-          for(const e of data.filter(e=>e[11])){
-            const story=book.filter(b=>b.storyId===e[11]);
-            check(story.length===1&&story[0][2].includes(e[6]),e[10])
+          const eventIds=new Set(data.map(e=>e[10])),keys=new Set();
+          check(eventIds.size===data.length&&eventIds.has('H030'),'unique events');
+          for(const link of db.storyLinks){
+            const e=data.find(e=>e[10]===link.event),i=link.chapter-1;
+            const key=[link.episode,i,link.event].join('/');
+            check(['E00','E01'].includes(link.episode)&&['context','direct'].includes(link.kind)&&!keys.has(key),key);
+            keys.add(key);
+            check(e&&e[5].length&&e[5].every(id=>db.sources[id]?.url)&&e[9]?.length===2,key);
+            check((link.episode==='E00'?book[i]?.[2]:lannaPlaces[i])?.includes(e[6]),key);
           }
+          check(['E00/0/H034','E00/5/H034','E00/4/H032','E01/4/H032'].every(k=>keys.has(k)),'shared history');
           change(0);
           const ids=[0,1,2,3,4];
           for(const k of idsForMap){

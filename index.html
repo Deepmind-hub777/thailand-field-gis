@@ -2216,6 +2216,17 @@ function contrast(){
  return say3('教育部 2024 年统计新教建筑 '+a+' 处。eSTAR 的 77 府教会记录共 '+b+' 条，读取于 2026-12-12。计数对象和时间不同，不能据此计算增长。','MOE counted '+a+' Protestant buildings in 2024. eSTAR listed '+b+' church records across 77 provinces when accessed on 2026-12-12. Different units and dates preclude a growth comparison.','กระทรวงศึกษาธิการนับอาคารศาสนสถานโปรเตสแตนต์ '+a+' แห่งในปี 2024 ส่วน eSTAR มีรายการคริสตจักร '+b+' รายการรวม 77 จังหวัด เมื่อเข้าดูวันที่ 2026-12-12 หน่วยและเวลาต่างกันจึงคำนวณการเติบโตจากสองยอดนี้ไม่ได้')
 }
 const lannaPlaces=[["TH-50","TH-57"],["TH-10","TH-63","TH-50"],["TH-50"],["TH-57"],["TH-50"],["TH-50"],["TH-50"],["TH-50","TH-10"],["TH-57"],[],[],["TH-50","TH-57"]];
+const albumTitles=[["文字、医术与福音", "Type, Medicine and the Gospel", "ตัวพิมพ์ การแพทย์ และข่าวประเสริฐ"], ["伊森大地上的守望者", "Keeping watch in Isan", "ผู้เฝ้าดูแลบนแผ่นดินอีสาน"], ["半岛深处的福音足迹", "Footsteps on the peninsula", "รอยเท้าแห่งข่าวดีบนคาบสมุทร"], ["从阿瑜陀耶开始", "Beginning in Ayutthaya", "เริ่มต้นที่อยุธยา"], ["暹罗人读到自己的圣经", "A Bible in the language of Siam", "เมื่อชาวสยามได้อ่านพระคัมภีร์ในภาษาของตน"], ["群山之间的信仰之路", "Faith among the hills", "ทางแห่งความเชื่อกลางขุนเขา"], ["南洋来客，暹罗故乡", "A home in Siam", "จากโพ้นทะเล สู่บ้านในสยาม"], ["他们是这片土地的儿女", "Children of this land", "ลูกหลานของแผ่นดินนี้"], ["仍在书写的故事", "The story still being written", "เรื่องราวที่ยังเขียนอยู่"]];
+const albumAreas=[[10], [40, 41], [90], [14], [10], [58], [10], [18], [95]];
+const albumHistory=[[], [39], [30], [2, 3], [], [], [], [22], [29]];
+function albumLink(i){
+ const tag='E'+String(i+2).padStart(2,'0');
+ return '<a style="display:inline-block;padding:9px 4px" href="season.html?lang='+say3('zh','en','th')+'#'+tag+'">'+tag+' · '+say3(...albumTitles[i])+' ↗</a>'
+}
+function albumLinks(id){
+ const links=albumAreas.map((a,i)=>a.includes(Number(id.slice(3)))?albumLink(i):'').filter(Boolean);
+ return links.length?card('<b>'+say3('第一季 · 试读','Season one · Preview','ฤดูกาลแรก · ทดลองอ่าน')+'</b><div>'+links.join('<br>')+'</div>'):''
+}
 function lannaLinks(id){
  const lang=th?'th':en?'en':'zh';
  const list=lannaPlaces.map((a,i)=>a.includes(id)?i+1:0).filter(Boolean);
@@ -2762,7 +2773,7 @@ function paintContent() {
       gov;
   } else if (tab === 0) {
     html =
-      metricPanel(base,title)+lannaLinks(prov)+(metric<=5?profile:"") +
+      metricPanel(base,title)+lannaLinks(prov)+albumLinks(prov)+(metric<=5?profile:"") +
       jump +
       (reg === 3 || reg < 0
         ? card(
@@ -2858,7 +2869,7 @@ function paintContent() {
                   (th ? e[9][1] : e[en ? 8 : 4]) +
                   "</p>" +
                   small(e[5].map(sourceLink).join(" · ")) +
-                  eventChapters(e[10])+
+                  eventChapters(e[10])+albumHistory.map((a,i)=>a.includes(Number(e[10].slice(1)))?albumLink(i):'').join('')+
                   "</details>",
               )
               .join("") +
@@ -3196,6 +3207,7 @@ function storyRender(){
     <div class="sg-foot"><div class="sg-places">${t("在地图上查看","View on map")}${item[2].map(id=>`<button data-place="${id}">${name(by(id))} ↗</button>`).join("")}</div>
     <button class="sg-next">${page===14?t("回到第一章","Read again"):t("下一章 · ","Next · ")+book[page+1][th?6:+en][0]} →</button></div>
     <div class="event-links"><a href="lanna.html?lang=${th?'th':en?'en':'zh'}">E01 · ${say3('兰纳的种子 · 麦吉尔夫雷','Seeds of Lanna · Daniel McGilvary','เมล็ดพันธุ์ในล้านนา · แดเนียล แมคกิลวารี')} →</a></div>
+    <div class="event-links"><a href="season.html?lang=${say3('zh','en','th')}#E02">${say3('第一季 · E02–E10 图文试读','Season one · Illustrated previews E02–E10','ฤดูกาลแรก · ทดลองอ่าน E02–E10')} →</a></div>
     ${linkedEvents()}
     ${evidence(item)}
     <div class="event-links">${courseLink()}</div>

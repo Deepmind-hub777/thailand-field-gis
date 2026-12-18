@@ -222,11 +222,47 @@ You arrive a stranger and turn at the sound of a familiar accent. One day you fi
 
 [Baptist History · 2–4](https://bwabaptistheritage.org/wp-content/uploads/2018/08/History-of-Baptist-Ministries-in-Thailand.pdf?iframe=true#page=4) · [BDCC · William Dean](https://www.bdcconline.net/en/stories/dean-william)
 
-## E09 · Children of this land
+## E09 · Children of This Land
 
-A new profile is being researched.
+Mor Henry’s old bag · Chai Nat, Houay Xai in Laos and Bangkok
 
+### What the doctor carried
 
+You might have had to move quite a stack of paper to find the stethoscope in Henry Breidenthal’s old leather bag.
+
+His colleague Larry Dinkins remembered a thermometer, a well-used stethoscope and a few other things a doctor might need on a house call. Gospel leaflets in several languages took up most of the room.
+
+An American physician, Henry sailed for Asia in 1964. A year of Thai lessons in Bangkok prepared him for work at a hospital caring for people with leprosy in Chai Nat. In Thailand he came to be known as Mor Henry. Doctor Henry.
+
+I keep thinking about him packing that bag. How could he know, before he left the house, which language the next person he met would read?
+
+### Twenty years later
+
+In the hills near Houay Xai in Laos, Henry came across a Mien girl of about twelve. She had lain unconscious with a fever for nearly a week. People in the village were getting a coffin ready.
+
+Larry remembers Henry carrying a desperately ill young Mien woman down a trail on his back. Was she the girl in Henry’s account? I cannot be sure.
+
+In the doctor’s telling, people arranged to get the child to hospital. Many days passed before she recovered.
+
+I was about to turn the page. There was one sentence left.
+
+Some twenty years later, in the United States, Henry met her again. She was a refugee.
+
+How had she come to leave those hills? What had become of her in the intervening years? Here the doctor’s account breaks off. I wish I could hear her tell it, beginning wherever she pleased.
+
+### Class was over. Supper wasn’t.
+
+The second student to move into the old wooden house on Sathorn Road had heard wonderful things about the American doctor’s knowledge of Scripture. Now he looked at the shabby building. Only three more men were coming. Could this really be the entire first class of Bangkok Bible College?
+
+Decades later, when a reporter asked Chumsaeng Reong about those early years in the 1970s, he remembered the dinner table. Henry lived in the same house. A question left hanging at the end of class could be taken up again over supper. One question led to another.
+
+Reong became a pastor, taught at seminary and served as founding director of the Wycliffe Thai Foundation. In time, Henry entrusted the running of the college to his Thai colleagues.
+
+On the road to Emmaus, Jesus asked two travellers what they had been talking about. By evening they wanted him to stay for a meal.
+
+Suppose I have packed up my books after class and a young man follows me to the door. Would I put the books down and pull up another chair?
+
+[Henry Matthew Breidenthal · Mien Church History · 75–76](https://irp.cdn-website.com/f84d9a59/files/uploaded/MIEN%20CHURCH%20HISTORY%20-%20COMPLETE%20AND%20FINAL%20Whole%20Book.pdf#page=76) · [Larry Dinkins · OMF · 2022](https://omf.org/us/no-bible-no-breakfast-the-life-and-ministry-of-dr-henry-breidenthal/) · [Christianity Today · Chumsaeng Reong · 2023](https://www.christianitytoday.com/2023/06/thailand-missionary-bible-school-doctor-church/) · [Chiang Mai Theological Seminary](https://www.ctsthailand.org/residential-faculty/)
 
 ## E10 · The story still being written
 

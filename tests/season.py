@@ -24,13 +24,6 @@ with sync_playwright() as pw:
         for i in range(9):
             p.goto(url+'#E%02d'%(i+2))
             p.reload()
-            if i==7:
-                assert p.locator('article, audio, #map a, #refs a').count()==0
-                assert p.locator('#period').inner_text()
-                p.click('#next')
-                p.wait_for_selector('article')
-                assert p.url.endswith('#E10')
-                continue
             assert p.locator('article').count()==3
             assert p.evaluate("document.documentElement.lang").startswith(l)
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")

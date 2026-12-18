@@ -48,6 +48,8 @@
 
 ## E03 · 伊森大地上的守望者
 
+[▶ 2:06](../season01/album/e3-zh.mp3)
+
 孔敬与乌隆 · 1956–1958、2021 年记述
 
 ### 两个人的名字
@@ -77,6 +79,8 @@
 [Narin · 1996 · 255](../reading/A-1996-en.pdf#page=9) · [S. den Hartog · 2021](https://omf.org/th/mrt-gospel-doors-and-gospel-bridges/)
 
 ## E04 · 半岛深处的福音足迹
+
+[▶ 2:07](../season01/album/e4-zh.mp3)
 
 宋卡府合艾 · 2025–2026
 
@@ -108,6 +112,8 @@
 
 ## E05 · 从阿瑜陀耶开始
 
+[▶ 1:58](../season01/album/e5-zh.mp3)
+
 大城 · 1662–1669
 
 ### 一封写回去的报告
@@ -137,6 +143,8 @@
 [Assumption University · 1665/66](https://library.au.edu/bro-martins-collecton/bro-martins-collecton-biography/bro-martins-collecton-writings-22-the-first-catholic-school-in-ayutthaya/) · [IRFA · 1662–1669](https://irfa.paris/en/zonesgeographiques/thailand/)
 
 ## E06 · 暹罗人读到自己的圣经
+
+[▶ 2:03](../season01/album/e6-zh.mp3)
 
 曼谷与泰文译本 · 1835–1948
 
@@ -168,6 +176,8 @@
 
 ## E07 · 群山之间的信仰之路
 
+[▶ 1:54](../season01/album/e7-zh.mp3)
+
 夜丰颂府湄沙良与泰北 · 二十世纪
 
 ### 神学生的鱼塘
@@ -198,6 +208,8 @@
 
 ## E08 · 南洋来客，暹罗故乡
 
+[▶ 1:57](../season01/album/e8-zh.mp3)
+
 曼谷 · 1835–1877
 
 ### 上岸先学哪一种话
@@ -227,6 +239,8 @@
 [Baptist History · 2–4](https://bwabaptistheritage.org/wp-content/uploads/2018/08/History-of-Baptist-Ministries-in-Thailand.pdf?iframe=true#page=4) · [BDCC · William Dean](https://www.bdcconline.net/en/stories/dean-william)
 
 ## E09 · 他们是这片土地的儿女
+
+[▶ 2:42](../season01/album/e9-zh.mp3)
 
 亨利医生的旧皮包 · 猜纳、老挝会晒与曼谷
 
@@ -269,6 +283,8 @@
 [Henry Matthew Breidenthal · Mien Church History · 75–76](https://irp.cdn-website.com/f84d9a59/files/uploaded/MIEN%20CHURCH%20HISTORY%20-%20COMPLETE%20AND%20FINAL%20Whole%20Book.pdf#page=76) · [Larry Dinkins · OMF · 2022](https://omf.org/us/no-bible-no-breakfast-the-life-and-ministry-of-dr-henry-breidenthal/) · [Christianity Today · Chumsaeng Reong · 2023](https://www.christianitytoday.com/2023/06/thailand-missionary-bible-school-doctor-church/) · [Chiang Mai Theological Seminary](https://www.ctsthailand.org/residential-faculty/)
 
 ## E10 · 仍在书写的故事
+
+[▶ 1:55](../season01/album/e10-zh.mp3)
 
 也拉 · 2024 年营会
 

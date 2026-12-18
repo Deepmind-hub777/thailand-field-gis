@@ -46,6 +46,8 @@
 
 ## E03 · ผู้เฝ้าดูแลบนแผ่นดินอีสาน
 
+[▶ 2:00](../season01/album/e3-th.mp3)
+
 ขอนแก่นและอุดรธานี · พ.ศ. 2499–2501 และบันทึกปี 2564
 
 ### ชื่อของคนสองคน
@@ -75,6 +77,8 @@
 [Narin · 1996 · 255](../reading/A-1996-en.pdf#page=9) · [S. den Hartog · 2021](https://omf.org/th/mrt-gospel-doors-and-gospel-bridges/)
 
 ## E04 · รอยเท้าแห่งข่าวดีบนคาบสมุทร
+
+[▶ 2:00](../season01/album/e4-th.mp3)
 
 หาดใหญ่ สงขลา · พ.ศ. 2568–2569
 
@@ -106,6 +110,8 @@
 
 ## E05 · เริ่มต้นที่อยุธยา
 
+[▶ 1:51](../season01/album/e5-th.mp3)
+
 อยุธยา · พ.ศ. 2205–2212
 
 ### รายงานจากกรุงศรีอยุธยา
@@ -135,6 +141,8 @@
 [Assumption University · 1665/66](https://library.au.edu/bro-martins-collecton/bro-martins-collecton-biography/bro-martins-collecton-writings-22-the-first-catholic-school-in-ayutthaya/) · [IRFA · 1662–1669](https://irfa.paris/en/zonesgeographiques/thailand/)
 
 ## E06 · เมื่อชาวสยามได้อ่านพระคัมภีร์ในภาษาของตน
+
+[▶ 2:04](../season01/album/e6-th.mp3)
 
 กรุงเทพฯ และพระคัมภีร์ภาษาไทย · พ.ศ. 2378–2491
 
@@ -166,6 +174,8 @@
 
 ## E07 · ทางแห่งความเชื่อกลางขุนเขา
 
+[▶ 1:46](../season01/album/e7-th.mp3)
+
 แม่สะเรียงและภาคเหนือ · คริสต์ศตวรรษที่ 20
 
 ### บ่อปลากับโรงเรียนพระคัมภีร์
@@ -196,6 +206,8 @@
 
 ## E08 · จากโพ้นทะเล สู่บ้านในสยาม
 
+[▶ 2:00](../season01/album/e8-th.mp3)
+
 กรุงเทพฯ · พ.ศ. 2378–2420
 
 ### ขึ้นฝั่งแล้วเรียนภาษาอะไร
@@ -225,6 +237,8 @@
 [Baptist History · 2–4](https://bwabaptistheritage.org/wp-content/uploads/2018/08/History-of-Baptist-Ministries-in-Thailand.pdf?iframe=true#page=4) · [BDCC · William Dean](https://www.bdcconline.net/en/stories/dean-william)
 
 ## E09 · ลูกหลานของแผ่นดินนี้
+
+[▶ 2:59](../season01/album/e9-th.mp3)
 
 กระเป๋าเก่าของหมอเฮ็นรี่ · ชัยนาท ห้วยทรายในลาว และกรุงเทพฯ
 
@@ -267,6 +281,8 @@
 [Henry Matthew Breidenthal · Mien Church History · 75–76](https://irp.cdn-website.com/f84d9a59/files/uploaded/MIEN%20CHURCH%20HISTORY%20-%20COMPLETE%20AND%20FINAL%20Whole%20Book.pdf#page=76) · [Larry Dinkins · OMF · 2022](https://omf.org/us/no-bible-no-breakfast-the-life-and-ministry-of-dr-henry-breidenthal/) · [Christianity Today · Chumsaeng Reong · 2023](https://www.christianitytoday.com/2023/06/thailand-missionary-bible-school-doctor-church/) · [Chiang Mai Theological Seminary](https://www.ctsthailand.org/residential-faculty/)
 
 ## E10 · เรื่องราวที่ยังเขียนอยู่
+
+[▶ 1:46](../season01/album/e10-th.mp3)
 
 ยะลา · ค่ายปี 2567
 

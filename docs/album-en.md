@@ -44,6 +44,8 @@ I come back to the neighbour in Matthew. I may have a sermon ready. The person s
 
 ## E03 · Keeping watch in Isan
 
+[▶ 1:47](../season01/album/e3-en.mp3)
+
 Khon Kaen and Udon Thani · 1956–58 and a 2021 account
 
 ### Two missing names
@@ -73,6 +75,8 @@ Lord, give us strength for the day we build a bridge. And patience, long afterwa
 [Narin · 1996 · 255](../reading/A-1996-en.pdf#page=9) · [S. den Hartog · 2021](https://omf.org/th/mrt-gospel-doors-and-gospel-bridges/)
 
 ## E04 · Footsteps on the peninsula
+
+[▶ 1:51](../season01/album/e4-en.mp3)
 
 Hat Yai, Songkhla · 2025–26
 
@@ -104,6 +108,8 @@ If I ever ride in with a delivery, may I remember that a family is worth another
 
 ## E05 · Beginning in Ayutthaya
 
+[▶ 1:43](../season01/album/e5-en.mp3)
+
 Ayutthaya · 1662–69
 
 ### A report sent home
@@ -133,6 +139,8 @@ May the Church always keep a seat for that teacher. Long after the visitors have
 [Assumption University · 1665/66](https://library.au.edu/bro-martins-collecton/bro-martins-collecton-biography/bro-martins-collecton-writings-22-the-first-catholic-school-in-ayutthaya/) · [IRFA · 1662–1669](https://irfa.paris/en/zonesgeographiques/thailand/)
 
 ## E06 · A Bible in the language of Siam
+
+[▶ 1:47](../season01/album/e6-en.mp3)
 
 Bangkok and the Thai text · 1835–1948
 
@@ -164,6 +172,8 @@ Leave a chair out after the meeting. Ask that person to tell us, in everyday wor
 
 ## E07 · Faith among the hills
 
+[▶ 1:40](../season01/album/e7-en.mp3)
+
 Mae Sariang and northern Thailand · 20th century
 
 ### A pond at Bible school
@@ -194,6 +204,8 @@ Next time someone offers to teach me a song, I want to close my notebook. Let th
 
 ## E08 · A home in Siam
 
+[▶ 1:50](../season01/album/e8-en.mp3)
+
 Bangkok · 1835–77
 
 ### What language do you learn ashore?
@@ -223,6 +235,8 @@ You arrive a stranger and turn at the sound of a familiar accent. One day you fi
 [Baptist History · 2–4](https://bwabaptistheritage.org/wp-content/uploads/2018/08/History-of-Baptist-Ministries-in-Thailand.pdf?iframe=true#page=4) · [BDCC · William Dean](https://www.bdcconline.net/en/stories/dean-william)
 
 ## E09 · Children of This Land
+
+[▶ 2:38](../season01/album/e9-en.mp3)
 
 Mor Henry’s old bag · Chai Nat, Houay Xai in Laos and Bangkok
 
@@ -265,6 +279,8 @@ Suppose I have packed up my books after class and a young man follows me to the 
 [Henry Matthew Breidenthal · Mien Church History · 75–76](https://irp.cdn-website.com/f84d9a59/files/uploaded/MIEN%20CHURCH%20HISTORY%20-%20COMPLETE%20AND%20FINAL%20Whole%20Book.pdf#page=76) · [Larry Dinkins · OMF · 2022](https://omf.org/us/no-bible-no-breakfast-the-life-and-ministry-of-dr-henry-breidenthal/) · [Christianity Today · Chumsaeng Reong · 2023](https://www.christianitytoday.com/2023/06/thailand-missionary-bible-school-doctor-church/) · [Chiang Mai Theological Seminary](https://www.ctsthailand.org/residential-faculty/)
 
 ## E10 · The story still being written
+
+[▶ 1:43](../season01/album/e10-en.mp3)
 
 Yala · 2024 gathering
 

@@ -16,11 +16,6 @@ with sync_playwright() as pw:
         p.locator('article .solid').first.click()
         p.wait_for_timeout(950)
         assert p.evaluate("!player.paused && player.currentTime>0")
-        for a in range(3):
-            p.locator('article .solid').nth(a).click()
-            p.wait_for_timeout(410)
-            assert p.evaluate('j=>Math.abs(player.currentTime-cues[lang[k]][j][0])<1.5',a)
-        assert p.evaluate("""()=>cues[lang[k]].every((xs,j)=>xs.length===books[0].chapters[j][1][k].split('\\n\\n').length)&&cues[lang[k]].flat().every((x,i,a)=>x<player.duration&&(!i||x>a[i-1]))""")
         for i in range(9):
             p.goto(url+'#E%02d'%(i+2))
             p.reload()
@@ -28,7 +23,18 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.lang").startswith(l)
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
             assert p.locator('#refs a').count()>0
-            assert p.locator('audio').count()==int(i==0)
+            assert p.locator('audio').count()==1
+            p.wait_for_function('player.readyState>=1')
+            assert p.evaluate("player.src.endsWith('/'+(location.hash==='#E02'?'':'e'+Number(location.hash.slice(2))+'-')+lang[k]+'.mp3')")
+            for a in range(3):
+                p.locator('article .solid').nth(a).click()
+                p.wait_for_timeout(235)
+                assert p.evaluate('([i,j])=>Math.abs(player.currentTime-cues[i][lang[k]][j][0])<1.5',[i,a])
+            assert p.evaluate("""i=>cues[i][lang[k]].every((xs,j)=>xs.length===books[i].chapters[j][1][k].split('\\n\\n').length)&&cues[i][lang[k]].flat().every((x,i,a)=>x<player.duration&&(!i||x>a[i-1]))""",i)
+            assert p.evaluate('!player.paused')
+            p.locator('.copy p').last.click()
+            p.wait_for_timeout(240)
+            assert p.evaluate('i=>Math.abs(player.currentTime-cues[i][lang[k]][2].at(-1))<1.5',i)
             p.locator('article .pic').first.click()
             p.locator('dialog button').click()
             if i==0:p.screenshot(path='/tmp/season-'+l+'.png')

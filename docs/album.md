@@ -12,7 +12,7 @@
 |E05|从阿瑜陀耶开始|[▶ 01:58](../season01/album/e5-zh.mp3)|[▶ 01:43](../season01/album/e5-en.mp3)|[▶ 01:52](../season01/album/e5-th.mp3)|
 |E06|暹罗人读到自己的圣经|[▶ 02:31](../season01/album/e6-zh.mp3)|[▶ 02:11](../season01/album/e6-en.mp3)|[▶ 02:25](../season01/album/e6-th.mp3)|
 |E07|群山之间的信仰之路|[▶ 02:21](../season01/album/e7-zh.mp3)|[▶ 02:02](../season01/album/e7-en.mp3)|[▶ 02:11](../season01/album/e7-th.mp3)|
-|E08|南洋来客，暹罗故乡|[▶ 02:45](../season01/album/e8-zh.mp3)|[▶ 02:32](../season01/album/e8-en.mp3)|[▶ 02:50](../season01/album/e8-th.mp3)|
+|E08|南洋来客，暹罗故乡|[▶ 02:47](../season01/album/e8-zh.mp3)|[▶ 02:32](../season01/album/e8-en.mp3)|[▶ 02:50](../season01/album/e8-th.mp3)|
 |E09|他们是这片土地的儿女|[▶ 04:55](../season01/album/e9-zh.mp3)|[▶ 05:18](../season01/album/e9-en.mp3)|[▶ 05:48](../season01/album/e9-th.mp3)|
 |E10|仍在书写的故事|[▶ 01:33](../season01/album/e10-zh.mp3)|[▶ 01:22](../season01/album/e10-en.mp3)|[▶ 01:24](../season01/album/e10-th.mp3)|
 

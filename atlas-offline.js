@@ -2,7 +2,7 @@
 // No location hashes, queries, audio or third-party content are stored.
 const root=new URL('./',self.location.href);
 const prefix='thai-atlas:'+root.pathname+':maps:';
-const cacheName=prefix+'20261218-r1';
+const cacheName=prefix+'20261219-v05';
 const pages=['index.html','bangkok.html'].map(name=>new URL(name,root).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(cacheName);

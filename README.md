@@ -1,5 +1,9 @@
 # 泰国宣教地理信息系统 · Thailand Mission Atlas
 
+## v0.5 候选 · 2026-12-19
+
+[第一季三语目录与录音](docs/album.md) · 本地打开 season.html。下方为公开站旧版网址。
+
 **[打开地图 · Open the map](https://deepmind-hub777.github.io/thailand-field-gis/)　v0.4 测试版 / Beta**
 
 使用上方固定网址即可看到当前版本。可在右上角切换中文、英文和泰文。若已下载 HTML，离线副本不会自动更新。

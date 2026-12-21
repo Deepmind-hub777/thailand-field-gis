@@ -1,0 +1,31 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import os
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+ for w in [390,1440]:
+  p=b.new_page(viewport={'width':w,'height':844},offline=True)
+  p.set_default_timeout(2500)
+  errors=[]
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  p.on('request',lambda r: errors.append(r.url[:60]) if r.url.startswith('http') else None)
+  p.goto(Path('index.html').resolve().as_uri()+'?ep=E01&lang=th')
+  assert p.locator('html').get_attribute('lang')=='th' and p.locator('select').input_value()=='1'
+  for i,l in enumerate(['zh-CN','en','th']):
+   for j,n in enumerate([6,7]):
+    p.locator('#langs button').nth(i).click()
+    p.select_option('select',str(j))
+    assert p.locator('h2').count()==n and p.locator('html').get_attribute('lang')==l
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.links].every(a=>!a.hash||!!document.getElementById(a.hash.slice(1)))')
+    p.click('#art')
+    assert p.evaluate('document.querySelector("dialog img").naturalWidth')==1536
+    p.click('dialog button')
+    p.locator('aside a').first.click()
+    p.locator('sup a').first.click()
+    assert p.locator('details[open]').count()
+    p.click('footer button')
+    assert p.locator('select').input_value()==str(1-j)
+    p.click('#plus');p.click('#minus')
+  print(w,'PASS',p.url,errors)
+  assert not errors
+ b.close()

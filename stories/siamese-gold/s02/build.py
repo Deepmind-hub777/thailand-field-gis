@@ -3,18 +3,27 @@ import re,json,hashlib,base64
 def parts(l):
  out=[]
  for ep in P(l+'.md').read_text().split('\n## ')[1:]:
-  story=ep.split('### 史料与阅读说明')[0].strip().split('\n### ')
+  story=re.split('### (?:史料与阅读说明|Sources|ที่มา)',ep)[0].strip().split('\n### ')
   out.append([story[0].strip(),[x.strip().split('\n\n') for x in story[1:]]])
  return out
 data={l:parts(l) for l in ['zh','en','th']}
 notes=P('zh.md').read_text().split('### 史料与阅读说明')[1:]
-refs=[[re.findall(r'\((https://[^)]+)\)',r) for r in re.split(r'\n\[\d\] ',n.split('## E01')[0])[1:]] for n in notes]
-assert list(map(len,refs))==[7,5]
+refs=[[re.findall(r'\((https://[^)]+)\)',r) for r in re.split(r'\n\[\d\] ',n.split('## E0')[0])[1:]] for n in notes]
+assert list(map(len,refs))==[7,5,5,4]
 for l,eps in data.items():
- assert [len(x[1]) for x in eps]==[6,7]
+ assert [len(x[1]) for x in eps]==[6,7,5,6]
  for i,(t,c) in enumerate(eps):
   assert t.startswith('E0'+str(i))
   assert set(re.findall(r'\[(\d)\]',str(c)))==set(map(str,range(1,len(refs[i])+1)))
   if l!='zh':assert not re.search('[一-鿿]',str(c))
-art=['data:image/webp;base64,'+base64.b64encode(P(f'assets/E0{i}.webp').read_bytes()).decode() for i in range(2)]
-P('index.html').write_text(P('reader.html.in').read_text().replace('/*DATA*/',json.dumps([data,refs,art],ensure_ascii=False).replace('<',r'\u003c')))
+art=['data:image/webp;base64,'+base64.b64encode(P(f'assets/E0{i}.webp').read_bytes()).decode() for i in range(4)]
+extra=[]
+for lang,heading in [('zh','史料与阅读说明'),('en','Sources'),('th','ที่มา')]:
+ group=[]
+ for part in P(lang+'.md').read_text().split('\n## ')[3:]:
+  lines=part.split('### '+heading)[1]
+  rows=[re.sub(r'\[([^]]+)\]\(https://[^)]+\)',r'\1',x.strip()) for x in re.split(r'\n\[\d\] ',lines)[1:]]
+  assert len(rows)==len(refs[len(group)+2])
+  group.append(rows)
+ extra.append(group)
+P('index.html').write_text(P('reader.html.in').read_text().replace('/*DATA*/',json.dumps([data,refs,art,extra],ensure_ascii=False).replace('<',r'\u003c')))

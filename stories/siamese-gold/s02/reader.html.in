@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暹罗之金</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1220px;background:#f7f2e7;color:#213a35;font:16px/1.7 system-ui;padding:0 4vw 64px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:14px 0;border-bottom:1px solid #b3b8a7}button,select{font:inherit;color:inherit;padding:7px 11px;background:none;border:1px solid #afb5a7;border-radius:6px;cursor:pointer;max-width:100%}button[aria-pressed=true],footer button{background:#154543;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #b46a30}h1,h2,article{font-family:Georgia,"Songti SC",serif}h1{font-size:clamp(30px,4vw,54px);line-height:1.2;margin:.45em 0}h2{font-size:1.34em;margin:1.8em 0 .6em;color:#134741;line-height:1.45}small,figcaption,summary{color:#8a4825}main{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:4%;margin:30px auto}img{width:100%;display:block;border-radius:6px}#art{border:0;padding:0;display:block;cursor:zoom-in}figcaption{font-size:13px;margin-top:7px}figure{margin:0}article,details,footer{max-width:700px;margin:auto}article{font-size:var(--f,20px);line-height:1.95}p{margin:.85em 0}a{color:#864720;text-underline-offset:4px}aside a{display:block;padding:4px 0;text-decoration:none;border-bottom:1px solid #e1d9c8}sup{font:12px system-ui}dialog{border:0;padding:8px;background:#102e2c;max-width:98vw;color:white}dialog img{max-height:84vh;object-fit:contain}details{padding:26px 0}summary{cursor:pointer}li{margin:10px 0;scroll-margin:22px}li:target{background:#ede1c1}nav{position:sticky;top:0;background:#f7f2e7f7;z-index:2;padding:8px 0}h2,main,li{scroll-margin-top:118px}html:lang(th) article{line-height:1.85} @media(max-width:800px){main{display:block}aside{margin-top:18px}nav,header{font-size:14px}select{max-width:65%}body{padding-inline:5vw}button,select{padding:7px}article{font-size:var(--f,19px)}}
-</style>
+footer{gap:10px}footer button{max-width:100%;white-space:normal;text-align:left}aside{min-width:0}aside a, h1{overflow-wrap:anywhere}</style>
 <header><b></b><div id="langs"><button>中文</button> <button>English</button> <button>ไทย</button></div></header><nav><select></select><div><button id="minus">A−</button> <button id="plus">A＋</button></div></nav>
 <main id="toc"><figure><button id="art"><img></button><figcaption></figcaption></figure><aside><small></small><h1></h1><div id="links"></div></aside></main>
 <article></article><details><summary></summary><ol></ol></details><footer><a href="#toc"></a><button></button></footer><dialog><button>×</button><img></dialog>
 <script>
-const [books,refs,images]=/*DATA*/;
+const [books,refs,images,extra]=/*DATA*/;
 const labels=[
 ['暹罗之金 · 第二季','灯下的家书','菩提树旁的清晨','AI 情境插画 · 点击放大','史料与阅读说明','回到目录','原文','篇目','关闭','缩小字号','放大字号'],
 ['Siamese Gold · Season Two','A letter by lamplight','Dawn by the bodhi tree','AI illustration · Enlarge','Sources and notes','Contents','Source','Episode','Close','Smaller text','Larger text'],
@@ -15,6 +15,9 @@ const notes=[
 [['南方网，郑开源两封侨批的报道。第二封的收信人及时间未据此确定。','孔复礼《华人在他乡》电子版第56、99–101、224–225页，李明欢译者文章第474页。','杨建成主编《泰国的华侨》书内第7–9页，大城时代贸易。','华富村衣冠冢，南方网。','郑信父母与家世，另见孔复礼第56页。与郑开源一家没有已知亲缘证据。','黎明寺与中文别名。','广东省侨办转载张诗雨报道，2023年7月12日。林家获赠复制件。'],['寺院传说与塔的沿革。','达信生平与称谓。','编年史与研究综述。借宿与决定留在吞武里没有确切的同夜记录。','王室回忆录、1770年赈济记录和父子口述，均转引自泰方专题。象背上的话为意译。','孔复礼第56、99–100页。梁启超第五传另存一种近代记忆。']],
 [['Two letters reported by Southcn. Date and addressee of the second are uncertain.','Philip Kuhn, Chinese Among Others, Chinese edition, PDF pp. 56, 99–101, 224–225. Translator’s essay, p. 474.','Yang Jiancheng, ed., The Overseas Chinese in Thailand, pp. 7–9.','Huafu cenotaph.','Family background. See also Kuhn p. 56. No kinship with the first family is established.','Temple and names.','Zhang Shiyu, 12 July 2023. The Lin family letters were facsimiles.'],['Temple tradition and later rebuilding.','Biography and names.','Chronicles and commentary. The stay and the decision are not dated to the same night.','Royal memoir, 1770 relief record and oral tradition, via KMUTT. The warning is paraphrased.','Kuhn pp. 56, 99–100. See also Liang Qichao’s fifth biography for a later interpretation.']],
 [['ข่าวจดหมายสองฉบับ ไม่ระบุวันและผู้รับฉบับที่สอง','ฟิลิป คูห์น ฉบับแปลภาษาจีน หน้า PDF 56, 99–101, 224–225 และบทผู้แปล หน้า 474','หนังสือว่าด้วยชาวจีนในไทย บรรณาธิการหยางเจี้ยนเฉิง หน้า 7–9','สุสานที่หัวฟู่','พระราชประวัติและคูห์น หน้า 56 ไม่พบหลักฐานความเป็นญาติกับครอบครัวแรก','ชื่อและประวัติวัด','รายงานของจางซืออวี่ 12 กรกฎาคม 2023 จดหมายที่มอบเป็นสำเนา'],['ประวัติวัดและการบูรณะพระปรางค์','พระราชประวัติและพระนาม','ไม่ยืนยันว่าทรงตัดสินพระทัยในคืนที่ประทับแรม','คำบอกเล่าเรื่องช้างเป็นการถอดความ แยกจากบันทึกความทรงจำและพงศาวดารเรื่องพระราชทานข้าว','คูห์น หน้า 56, 99–100 และชีวประวัติที่เหลียงฉี่เชาเขียนในภายหลัง']]];
+extra.forEach((v,i)=>notes[i].push(...v));
+const pictures=[['槟榔屿的菜园','甘当码头'],['A garden in Penang','Kantang waterfront'],['สวนผักที่ปีนัง','ท่าเรือกันตัง']];
+const caption=()=>ep<2?labels[lang][ep+1]:pictures[lang][ep-2];
 const $=q=>document.querySelector(q),keys=['zh','en','th'],sel=$('select'),modal=$('dialog');let lang=0,ep=0,size=20;
 function render(){
 const w=labels[lang],book=books[keys[lang]], [title,chapters]=book[ep];
@@ -23,17 +26,17 @@ document.querySelectorAll('#langs button').forEach((b,j)=>{b.setAttribute('aria-
 sel.replaceChildren(...book.map(([t],i)=>new Option(t,i)));sel.selectedIndex=ep;
 ['select','dialog button','#minus','#plus'].forEach((k,i)=>$(k).setAttribute('aria-label',w[i+7]));
 $('small').textContent=title.slice(0,3);$('h1').textContent=title.slice(4);
-$('figure img').src=images[ep];$('figure img').alt=w[ep+1];$('figcaption').textContent=w[ep+1]+' · '+w[3];
+$('figure img').src=images[ep];$('figure img').alt=caption();$('figcaption').textContent=caption()+' · '+w[3];
 $('#links').innerHTML=chapters.map(([t],i)=>'<a href="#c'+i+'">'+t+'</a>').join('');
 $('article').innerHTML=chapters.map(([t,...ps],i)=>'<h2 id="c'+i+'">'+t+'</h2>'+ps.map(p=>'<p>'+p.replace(/\[(\d)\]/g,'<sup><a href="#r$1">[$1]</a></sup>')+'</p>').join('')).join('');
 $('details').open=false;$('summary').textContent=w[4];$('ol').innerHTML=notes[lang][ep].map((s,i)=>'<li id="r'+(i+1)+'">'+s+' '+refs[ep][i].map((u,j)=>'<a target="_blank" rel="noreferrer" href="'+u+'">'+w[6]+' '+(j+1)+'</a>').join(' · ')+'</li>').join('');
-$('footer a').textContent=w[5];$('footer button').textContent=book[1-ep][0]+' →';
+$('footer a').textContent=w[5];$('footer button').textContent=book[(ep+1)%book.length][0]+' →';
 }
 function change(){let u=new URL(location.href);u.hash='';u.search='?ep=E0'+ep+'&lang='+keys[lang];try{history.replaceState(null,'',u)}catch{}render();scrollTo(0,0)}
-function init(){let u=new URL(location.href);lang=Math.max(0,keys.indexOf(u.searchParams.get('lang')));ep=+(u.searchParams.get('ep')==='E01');render();if(/^#r\d$/.test(location.hash))$('details').open=true;document.getElementById(location.hash.slice(1))?.scrollIntoView()}
-onpopstate=init;sel.onchange=()=>{ep=sel.selectedIndex;change()};$('footer button').onclick=()=>{ep=1-ep;change()};
+function init(){let u=new URL(location.href);lang=Math.max(0,keys.indexOf(u.searchParams.get('lang')));ep=Math.max(0,['E00','E01','E02','E03'].indexOf(u.searchParams.get('ep')));render();if(/^#r\d$/.test(location.hash))$('details').open=true;document.getElementById(location.hash.slice(1))?.scrollIntoView()}
+onpopstate=init;sel.onchange=()=>{ep=sel.selectedIndex;change()};$('footer button').onclick=()=>{ep=(ep+1)%4;change()};
 $('article').onclick=e=>{if(e.target.closest('a'))$('details').open=true};
-$('#art').onclick=()=>{$('dialog img').src=images[ep];$('dialog img').alt=labels[lang][ep+1];modal.showModal()};modal.onclick=()=>modal.close();
+$('#art').onclick=()=>{$('dialog img').src=images[ep];$('dialog img').alt=caption();modal.showModal()};modal.onclick=()=>modal.close();
 function font(n){size=Math.max(16,Math.min(30,size+n));document.body.style.setProperty('--f',size+'px')}
 $('#minus').onclick=()=>font(-2);$('#plus').onclick=()=>font(2);init()
 </script></html>

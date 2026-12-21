@@ -161,3 +161,153 @@ Picture a much lower tower, a bodhi tree and a preaching hall in its shade. A ma
 Downriver lay the way back to sea.
 
 He made his home where he stepped ashore.
+
+## E02　Where Should a Father’s Story Begin?
+
+### A petition from Ranong
+
+In 1882 the Khaw family of Ranong wanted to put up a stone in memory of their father.
+
+Chinese custom called for the name of his birthplace. The children wanted to record his service to Siam as well. Led by the second son, the family sent a petition to Bangkok for the king’s permission.[1]
+
+They listed what they wanted engraved. The year, month and day of his birth. The place in China. How he had lived in Siam, the work he had done for the court, and finally his death.
+
+In that order, we must begin in Zhangzhou, Fujian. Then we need to take a detour to a vegetable patch on the island of Penang.
+
+### The market garden
+
+In 1822 Khaw Soo Cheang came to Penang from Zhangzhou. For several years he grew vegetables at Sungai Tiram, near Bayan Lepas.[2]
+
+The family would own ships and mansions in Penang. We can still find the name of the shipping company. About the garden, which vegetables grew there and what they fetched in a year, the record has very little to say.
+
+One thing we do know. The garden did poorly.
+
+Khaw left Penang and headed north along the west coast of the peninsula.
+
+### Ships sail both ways
+
+There was tin in the hills.
+
+The mines needed men. A man willing to leave home needed passage to the mines. Then the tin had to find its way out.
+
+Khaw’s ventures fitted together. He was in mining and shipping and recruited workers. The passage by which he had left Penang became his regular route of business.[2]
+
+A family history could cover it in two words, “tin mining”. Look aboard one of those ships. How many other people had just said goodbye to their families?
+
+In Ranong the Siamese court entrusted him with collecting tin royalties. In time he became governor.[2][3]
+
+### Six sons
+
+His eldest son died before him. His second, who led the petition, also succeeded him in Ranong.
+
+The third helped administer Ranong and was buried in Penang. The fourth went to Kraburi and the fifth to Lang Suan. The youngest would govern Trang.[2]
+
+Read through the family and you find yourself reciting the names of towns along the peninsula.
+
+One person is easy to miss on that map. In a southern Thai account of the birth of the sixth child, right after his father’s long official title, comes his mother’s name.
+
+Mae Kim.[4]
+
+### Two scripts on one stone
+
+An answer came from Bangkok. King Chulalongkorn had the official responsible for the southern west coast prepare the text. He read it and authorised the inscription.[1]
+
+At the family burial ground in Ranong, the stone carries Thai writing above and Chinese below.[5]
+
+In Penang the family name is written Khaw. In Thailand it sounds like Kho. In the Chinese text you can pick out the character for Xu.
+
+The children had the life of a market gardener from Penang cut in stone.
+
+As for that vegetable patch, it brings to mind his youngest boy. When he had a whole province to govern, he still took an interest in how many chilli plants people grew behind the house.
+
+### Sources
+
+[1] Thai Cultural Encyclopedia, memorial inscription. The family’s petition and the inscription are separate events.
+
+[2] Penang Heritage Trust, seminar booklet, pp. 9–10. Garden, shipping, public offices and six sons.
+
+[3] Philip Kuhn, Chinese Among Others, Chinese translation, PDF pp. 224–225, note 12. Accounts differ on the year of death.
+
+[4] Trang National Library, Andaman local history. Mae Kim is a transliteration.
+
+[5] Minnan News, account of a visit to the burial ground.
+
+## E03　Five Hens
+
+### A household list
+
+Five chickens. Hens, all five.
+
+Five chilli plants, five papaya trees, and five clumps of lemongrass for the cooking pot.
+
+The man behind these remarkably precise instructions was the governor of Trang, Khaw Sim Bee, widely known in Thailand as Phraya Ratsada.[1]
+
+With roads, a port and the trade of a province to look after, how did he come to care whether a household kept hens or roosters?
+
+### Travelling with his father
+
+Sim Bee was the sixth son. His father came from Fujian. His mother was Mae Kim. His name, as spoken in Hokkien, found its way into Thai as Kho Sim Bi.[1][2]
+
+His father took him along on journeys, even to China.
+
+The boy travelled his father’s route in reverse. For one of them it was a homecoming. For the other it was a journey overseas.
+
+As a grown man Sim Bee could do business in several languages. For longer pieces of writing, he would speak and have someone take down the words.
+
+His subjects included rice growing, selecting seed and raising livestock.[1]
+
+### Take the surplus to market
+
+Lemongrass, chillies, papaya. All useful in the kitchen. An egg could be on the table the day it was laid.
+
+But if the neighbours kept hens and grew chillies too, who would buy what was left over?
+
+Ratsada organised regular markets and built roads between settlements. What a family couldn’t eat could go to market.[1]
+
+On a map a road joins two names. To someone carrying a basket of eggs, the test of a road might be how many had cracked at the bottom by the time they got there.
+
+### The shops stayed open
+
+Follow the road to the Trang River and you reach Kantang.
+
+People remembering the old port spoke of shops that stayed open until morning. Traders, boatmen and porters came and went, sometimes working cargo right through the night.
+
+Along Ratsada Road, Chinese families, Muslim and Buddhist neighbours made their living side by side.[3]
+
+A ship’s manifest tells us what went aboard. To find out whose door was still open to a hungry porter at midnight, you need someone who remembers the street.
+
+### A longer wait
+
+Eggs could go to the very next market. Another crop Ratsada urged people to plant would take years to yield anything.
+
+Rubber.
+
+He promoted planting in Trang and had local officials distribute seeds. Later, when he administered the Phuket region, some of the Chinese workers who had come to the mines took up tapping rubber.[2]
+
+The Khaw ships had sailed between western Siam and Penang. Now rubber from the south went out through Penang too.
+
+His father knew that stretch of sea. In the son’s day the cargo had changed again.
+
+### A street sign in Penang
+
+Look out for a sign near Perak Road in Penang.
+
+Jalan Khaw Sim Bee.[4]
+
+Jalan means road. Say the next three syllables aloud in Hokkien and you have the name of the youngest son.
+
+His father had grown vegetables on this island, made little money and moved on. Now a road there bore his son’s name.
+
+In Trang you might remember him at suppertime.
+
+The soup is on the stove. It needs lemongrass. Open the back door and there it is, just a few steps away.
+
+### Sources
+
+[1] Trang National Library. The list is a retelling. The eggs and the soup are illustrations of daily life.
+
+[2] Penang Heritage Trust, pp. 9–10. Promotion of rubber growing, with no claim to the first tree.
+
+[3] Prince of Songkla University repository, PDF around p. 58. Memories of Kantang span several periods.
+
+[4] Penang Monthly, the Khaw family and the street in Penang.

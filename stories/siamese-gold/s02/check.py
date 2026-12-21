@@ -12,7 +12,7 @@ with sync_playwright() as pw:
   p.goto(Path('index.html').resolve().as_uri()+'?ep=E01&lang=th')
   assert p.locator('html').get_attribute('lang')=='th' and p.locator('select').input_value()=='1'
   for i,l in enumerate(['zh-CN','en','th']):
-   for j,n in enumerate([6,7,5,6]):
+   for j,n in enumerate([6,7,5,6,6]):
     p.locator('#langs button').nth(i).click()
     p.select_option('select',str(j))
     p.reload()
@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     p.locator('sup a').first.click()
     assert p.locator('details[open]').count()
     p.click('footer button')
-    assert p.locator('select').input_value()==str((j+1)%4)
+    assert p.locator('select').input_value()==str((j+1)%5)
     p.click('#plus');p.click('#minus')
   print(w,'PASS',p.url,errors)
   assert not errors

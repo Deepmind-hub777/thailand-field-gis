@@ -311,3 +311,97 @@ The soup is on the stove. It needs lemongrass. Open the back door and there it i
 [3] Prince of Songkla University repository, PDF around p. 58. Memories of Kantang span several periods.
 
 [4] Penang Monthly, the Khaw family and the street in Penang.
+
+## E04　Red Bows on the Chao Phraya
+
+### A familiar voice
+
+On 28 June 2015 Lin Lunlun and a few fellow scholars of Teochew culture went to see an old rice firm on the west bank of the Chao Phraya in Bangkok.
+
+Next door, on the grounds of a former steamship business, an elderly man overheard them speaking Teochew.
+
+He came straight over. Were the visitors Teochew too?
+
+“Yes,” Lin said.
+
+You might expect the next question to be which village they came from. Instead the old man began reciting a rhyme.[1]
+
+There were boats in it. Eighteen of them.
+
+They lay a long way from the riverbank where he stood.
+
+### Why paint the bow red?
+
+The old man came from Longdu in Chenghai, Guangdong. In the days of sail, one place people from those parts went to find passage to Siam was the port of Zhanglin.
+
+Watching an incoming vessel there, you could often tell its home province well before it tied up.
+
+During the reign of the Yongzheng emperor, the Qing government assigned different colours to the trading and fishing vessels of several coastal provinces. Each vessel also had to carry its place of registration and identifying marks. Guangdong got red.[2]
+
+The clerk had a register to consult. In everyday Teochew speech, the ships went by the colour of their bows.
+
+When the northeast wind filled the sails, the junks left for the southern seas. Even with a fair wind the voyage to Siam could take a month and a half.[2]
+
+### A market basket
+
+What did you take aboard?
+
+Three things recur in accounts of leaving Chaoshan. A woven market basket, a bathing cloth and a sweet rice cake.[3]
+
+It was the kind of bamboo basket you took to buy vegetables.
+
+On a market day the family would be waiting for that basket to come back so they could start cooking. Now the person carrying it might be out at sea for weeks.
+
+One young man from Longdu earned his living aboard a red-bowed junk. His name was Chen Huanrong. He held the helm.[4]
+
+### The helmsman’s son
+
+In time Chen owned ships himself. He often helped neighbours who had fallen on hard times. They gave him an affectionate nickname, the Buddha of the shipowners.
+
+In 1851 he opened a trading house on Bonham Strand West in Hong Kong. His eldest son, Chen Cihong, was already helping out in his teens. In another generation the business reached the Chao Phraya.[4]
+
+In 1871 the son opened Hong Li in Bangkok.
+
+Before a family could cook Siamese rice, someone had to remove the husk and polish the grain. The Chens opened mechanical rice mills. In Teochew the name for such a mill evoked the fire that powered it.
+
+The father had steered a ship. The son ran mills. The rice went into warehouses and out again over the family wharf.[1][4]
+
+### Photographs in the hall
+
+It was Hong Li that Lin and his friends had come to visit.
+
+Downstairs in the two-storey house, in the hall where business was once discussed, were portraits of Chen Cihong and his Thai wife. To the right of the entrance hung a photograph of their son Chen Limei. To the left was their grandson Chen Shouming.[1]
+
+One of the women showing the visitors around was a descendant. Her mother, a daughter of the Chen family, had married into the Kao family of the steamship business next door.
+
+Neighbours had become in-laws.
+
+Beyond the front door a lawn ran down to the river. Lin sat on the grass and counted the boats passing by.[1]
+
+To count the old man’s eighteen boats, you would have to go back to Chaozhou.
+
+### Eighteen boats make a bridge
+
+Outside the old city, Guangji Bridge crosses the Han River. Part of the crossing is a row of wooden boats joined together, with planks laid on top for people to walk across.[5]
+
+That was the bridge in the rhyme.
+
+The old man was from Qianxichen in Longdu. He had worked at Hong Li before retiring. He was ninety-one when Lin met him and had lived in Thailand for seventy years.[1]
+
+How many boats had come and gone on the Chao Phraya in seventy years?
+
+That afternoon a stranger answered him in the language of home. And with the first words of a rhyme, all the boats on the Han were there again.
+
+Eighteen.
+
+### Sources
+
+[1] Lin Lunlun’s account of his visit on 28 June 2015. The closing image evokes the rhyme. We do not know how the retired worker travelled to Thailand.
+
+[2] Guangdong cultural history archive. Provincial markings and an example of sailing time in favourable winds.
+
+[3] China Transport News. The belongings illustrate a custom and are not attributed to the Chen family.
+
+[4] Nanfang Plus. Chen Huanrong’s time at the helm and Chen Cihong’s rice trade belong to different generations.
+
+[5] Chaozhou municipal heritage publication, PDF p. 17. The pontoon boats are distinct from the seagoing junks.

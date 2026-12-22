@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     assert f"ep=E{j:02d}&" in p.url
     p.reload()
     assert p.locator('small').inner_text()==f'E{j:02d}'
-    assert p.locator('figure img').get_attribute('alt') not in ('','undefined',None)
+    assert p.locator('#art img').get_attribute('alt') not in ('','undefined',None)
     assert p.evaluate("""[...document.querySelectorAll('sup a')].every(a=>document.querySelector(a.hash).textContent.trim() && (document.querySelector(a.hash).querySelector('a') || ['0#r2','0#r3','2#r3'].includes(document.querySelector('select').value+a.hash)))""")
     assert p.locator('select').input_value()==str(j)
     assert p.locator('h2').count()==n and p.locator('html').get_attribute('lang')==l
@@ -36,6 +36,16 @@ with sync_playwright() as pw:
         return x.naturalWidth===1500 && x.naturalHeight===328 && Math.abs(box.left-r.left-k*box.width)<1 && Math.abs(box.height-r.height)<1 && x.alt;
        }) && (innerWidth>720 ? a[0].y===a[1].y : a[1].y>a[0].y)
       })
+    }""")
+    assert p.evaluate("""()=>{
+      const compact=t=>t.replace(/\\s/g,'');
+      let sections=[...document.querySelectorAll('section')];
+      if(!sections.every(s=>s.querySelectorAll('figcaption').length===3 && [...s.querySelectorAll('figcaption')].every(f=>f.textContent.trim())))return false;
+      const content=()=>[...document.querySelectorAll('section')].map(s=>[...s.querySelectorAll('p')].map(p=>p.textContent).join('')).map(compact);
+      let before=content();
+      document.querySelector('#layout').click();
+      const ok=continuous && !document.querySelector('.strip figcaption') && JSON.stringify(before)===JSON.stringify(content());
+      document.querySelector('#layout').click();return ok && !continuous;
     }""")
     p.locator('.frame').first.click()
     p.keyboard.press('ArrowLeft')

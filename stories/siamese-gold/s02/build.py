@@ -9,9 +9,9 @@ def parts(l):
 data={l:parts(l) for l in ['zh','en','th']}
 notes=P('zh.md').read_text().split('### 史料与阅读说明')[1:]
 refs=[[re.findall(r'\((https://[^)]+)\)',r) for r in re.split(r'\n\[\d\] ',n.split('## E0')[0])[1:]] for n in notes]
-assert list(map(len,refs))==[7,5,5,4,5]
+assert list(map(len,refs))==[7,5,5,4,5,4]
 for l,eps in data.items():
- assert [len(x[1]) for x in eps]==[6,7,5,6,6]
+ assert [len(x[1]) for x in eps]==[6,7,5,6,6,6]
  for i,(t,c) in enumerate(eps):
   assert t.startswith('E0'+str(i))
   assert set(re.findall(r'\[(\d)\]',str(c)))==set(map(str,range(1,len(refs[i])+1)))

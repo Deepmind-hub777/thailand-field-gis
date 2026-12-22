@@ -405,3 +405,93 @@ Eighteen.
 [4] Nanfang Plus. Chen Huanrong’s time at the helm and Chen Cihong’s rice trade belong to different generations.
 
 [5] Chaozhou municipal heritage publication, PDF p. 17. The pontoon boats are distinct from the seagoing junks.
+
+## E05　A Street Called Yaowarat
+
+### A chair facing the street
+
+If you see a woman sitting on the pavement in Bangkok’s Chinatown, her face tipped back, eyes closed, cheeks dusted white, stay a moment. Watch the hands of the woman standing beside her.
+
+A fine thread runs between them in a figure eight laid on its side. One loop opens as the other closes. The little twist in the middle travels across the cheek, plucking the fine hairs as it goes.
+
+People here still use a Teochew name for facial threading. In Bangkok they’ve found a way to spell it in Thai, mang ming. [1]
+
+It takes very little to set up shop. A chair, a spool of thread, a box of powder. Add a small pair of scissors and a mirror and you’re just about there.
+
+There’s one thing only the customer can supply.
+
+On a street as busy as this, she has to close her eyes and trust you with her face.
+
+### Je Ju’s corner
+
+At the corner of Plaeng Nam Road, the neighbours call the woman who does the threading Je Ju. She was sixty when Thai PBS came to talk to her. The stall had been on that corner for over forty years. [2]
+
+In the Yaowarat she remembered, most people in business knew one another. Grandpa and Grandma would be keeping shop, with children and grandchildren lending a hand. You saw whole families at work in restaurants, at roadside stalls, even behind a single pushcart.
+
+Listening to her, I can almost hear the directions a child might have been given when sent to find Grandma.
+
+“Try the shop.”
+
+### The houses came first
+
+Walk from Je Ju’s corner towards the Chao Phraya. Long before there was a Yaowarat Road, Chinese merchants were trading down by Ratchawong Pier. Families had settled in the lanes of Sampheng. [3]
+
+So when the time came under King Rama V to put a broad road through the neighbourhood, there was a difficulty. Draw a line on a map and down on the ground it might run through a shopfront, or the room where a family ate and slept.
+
+The builders were to take as little private land as possible. The finished road, about a kilometre and a half long, took a number of turns. People came to see a dragon in its curves. [3]
+
+From above, it’s easy to see the dragon. Down at street level you can make out the individual doors.
+
+### A gold shop with no gold on show
+
+At Tang Toh Kang, a gold shop in the old quarter, the fourth generation can still tell you how Great-Grandfather did business. [4]
+
+You walked in and there was the goldsmith’s bench. That was all.
+
+What pattern did you want? How much should it weigh? Once you’d settled on the particulars, the goldsmith went to work. One order, one piece. Today you can look through the glass at a whole glittering array, pick a chain and take it home.
+
+In time a goldsmith got to know which designs came up again and again, which weights people had been asking for. He might as well make an extra piece while he was at it and put it aside for the next customer.
+
+For years people had sat waiting for their gold.
+
+Now the gold could wait for them.
+
+### From the fourth floor up
+
+Grandfather’s generation put up a seven-storey building. The shop was downstairs. Climb the stairs to the fourth floor and you were home. [4]
+
+One by one the family moved out. The shop opened as usual. Upstairs the rooms were shut.
+
+When Chaiyakit, of the fourth generation, went up to sort things out, he discovered just how much the family had kept. Hammers, files, pliers, old wooden scales for weighing gold, and die after engraved die. Some bore tiny animals. Lay a thin sheet of gold over one and press, and there was the animal in gold.
+
+Machines had taken over much of the work. The workshop had little use for the old tools. But throw them away and how would you ever show anyone how a flower came to bloom on a sheet of gold?
+
+Chaiyakit turned the sixth floor into a museum. [4]
+
+Going upstairs used to mean coming home. Now you go up to see how the family made a living.
+
+### The path of a thread
+
+A goldsmith has one advantage. At the end of the day he can put a die away in a drawer. Take it out decades later and the flower is still there.
+
+When a threading stall packs up for the day, what’s left is a spool of thread.
+
+Unwind a length across your palm. Can you tell which part skimmed an eyebrow and which passed over a cheek?
+
+The neighbourhood archive tells of another practitioner, Aunt Cha-on. She came from Mae Klong and married into a Chinese family in Yaowarat. She kept up the craft handed down from Grandma’s generation and went on to teach younger people. [1]
+
+To see that figure eight again, you have to wait for her to wind the thread round her fingers.
+
+One hand gives a little. The other takes up the slack.
+
+The woman in the chair has her eyes closed. This time, the one who needs to keep both eyes wide open is the apprentice at her side.
+
+### Sources
+
+[1] The Navanurak Plaeng Nam community archive describes the technique and Aunt Cha-on’s background and teaching. The Thai Press describes the street stall. The opening and closing illustrate the craft. No particular lesson is documented here.
+
+[2] Thai PBS interviewed Je Ju. The forty years refer to the stall. Separate accounts describe the two women and establish no link of apprenticeship. The errand to find Grandma is imagined.
+
+[3] DASTA’s local tourism archive and Thai PBS on the area and the bends in the road. The local account identifies no particular household spared here.
+
+[4] Gold Traders Association interview with Chaiyakit, fourth generation at Tang Toh Kang in Sampheng, on orders, stock, floors and tools. The shop and stall are in the wider district. The comparison of die and thread is the author’s.

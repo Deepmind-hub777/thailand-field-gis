@@ -26,4 +26,18 @@ for lang,heading in [('zh','史料与阅读说明'),('en','Sources'),('th','ท�
   assert len(rows)==len(refs[len(group)+2])
   group.append(rows)
  extra.append(group)
-P('index.html').write_text(P('reader.html.in').read_text().replace('/*DATA*/',json.dumps([data,refs,art,extra],ensure_ascii=False).replace('<',r'\u003c')))
+captions=P('frames.tsv').read_text().strip().splitlines()
+assert len(captions)==sum(len(c) for _,c in data['zh'])==61
+panels=[]
+seen=set()
+for n,line in enumerate(captions,1):
+ key,*translations=line.split('\t')
+ labels=[t.split('/') for t in translations]
+ assert len(labels)==3 and all(len(l)==3 and all(l) for l in labels),key
+ path=P(f'scenes/{n:02d}.webp')
+ raw=path.read_bytes()
+ assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP' and raw not in seen
+ seen.add(raw)
+ panels.append([key,labels,'data:image/webp;base64,'+base64.b64encode(raw).decode()])
+assert [p[0] for p in panels]==[f'E{i:02d}.{j+1:02d}' for i,(_,chapters) in enumerate(data['zh']) for j in range(len(chapters))]
+P('index.html').write_text(P('reader.html.in').read_text().replace('/*DATA*/',json.dumps([data,refs,art,extra,panels],ensure_ascii=False).replace('<',r'\u003c')))

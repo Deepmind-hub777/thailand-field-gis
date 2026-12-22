@@ -1,12 +1,27 @@
 <!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暹罗之金</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1220px;background:#f7f2e7;color:#213a35;font:16px/1.7 system-ui;padding:0 4vw 64px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:14px 0;border-bottom:1px solid #b3b8a7}button,select{font:inherit;color:inherit;padding:7px 11px;background:none;border:1px solid #afb5a7;border-radius:6px;cursor:pointer;max-width:100%}button[aria-pressed=true],footer button{background:#154543;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #b46a30}h1,h2,article{font-family:Georgia,"Songti SC",serif}h1{font-size:clamp(30px,4vw,54px);line-height:1.2;margin:.45em 0}h2{font-size:1.34em;margin:1.8em 0 .6em;color:#134741;line-height:1.45}small,figcaption,summary{color:#8a4825}main{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:4%;margin:30px auto}img{width:100%;display:block;border-radius:6px}#art{border:0;padding:0;display:block;cursor:zoom-in}figcaption{font-size:13px;margin-top:7px}figure{margin:0}article,details,footer{max-width:700px;margin:auto}article{font-size:var(--f,20px);line-height:1.95}p{margin:.85em 0}a{color:#864720;text-underline-offset:4px}aside a{display:block;padding:4px 0;text-decoration:none;border-bottom:1px solid #e1d9c8}sup{font:12px system-ui}dialog{border:0;padding:8px;background:#102e2c;max-width:98vw;color:white}dialog img{max-height:84vh;object-fit:contain}details{padding:26px 0}summary{cursor:pointer}li{margin:10px 0;scroll-margin:22px}li:target{background:#ede1c1}nav{position:sticky;top:0;background:#f7f2e7f7;z-index:2;padding:8px 0}h2,main,li{scroll-margin-top:118px}html:lang(th) article{line-height:1.85} @media(max-width:800px){main{display:block}aside{margin-top:18px}nav,header{font-size:14px}select{max-width:65%}body{padding-inline:5vw}button,select{padding:7px}article{font-size:var(--f,19px)}}
-footer{gap:10px}footer button{max-width:100%;white-space:normal;text-align:left}aside{min-width:0}aside a, h1{overflow-wrap:anywhere}</style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;background:#f7f2e7;color:#213a35;font:16px/1.7 "Noto Sans Thai","Noto Sans CJK SC",sans-serif;padding:0 4vw 64px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:14px 0;border-bottom:1px solid #b3b8a7}button,select{font:inherit;color:inherit;padding:7px 11px;background:none;border:1px solid #afb5a7;border-radius:6px;cursor:pointer;max-width:100%}button[aria-pressed=true],footer button{background:#154543;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #b46a30}h1,h2,article{font-family:Georgia,"Songti SC",serif}h1{font-size:clamp(30px,4vw,54px);line-height:1.2;margin:.45em 0}h2{font-size:1.34em;margin:1.8em 0 .6em;color:#134741;line-height:1.45}small,figcaption,summary{color:#8a4825}main{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:4%;margin:30px auto}img{width:100%;display:block;border-radius:6px}#art{border:0;padding:0;display:block;cursor:zoom-in}figcaption{font-size:13px;margin-top:7px}figure{margin:0}article,details,footer{max-width:700px;margin:auto}article{font-size:var(--f,20px);line-height:1.95}p{margin:.85em 0}a{color:#864720;text-underline-offset:4px}aside a{display:block;padding:4px 0;text-decoration:none;border-bottom:1px solid #e1d9c8}sup{font:12px "Noto Sans Thai","Noto Sans CJK SC",sans-serif}dialog{border:0;padding:8px;background:#102e2c;max-width:98vw;color:white}dialog img{max-height:84vh;object-fit:contain}details{padding:26px 0}summary{cursor:pointer}li{margin:10px 0;scroll-margin:22px}li:target{background:#ede1c1}nav{position:sticky;top:0;background:#f7f2e7f7;z-index:2;padding:8px 0}h2,main,li{scroll-margin-top:118px}html:lang(th) article{line-height:1.85} @media(max-width:800px){main{display:block}aside{margin-top:18px}nav,header{font-size:14px}select{max-width:65%}body{padding-inline:5vw}button,select{padding:7px}article{font-size:var(--f,19px)}}
+footer{gap:10px}footer button{max-width:100%;white-space:normal;text-align:left}aside{min-width:0}aside a, h1{overflow-wrap:anywhere}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(1060px,90vw);position:relative;left:50%;transform:translateX(-50%);margin:1em 0 1.2em}
+.frame{border:none;padding:0;text-align:left;cursor:zoom-in;align-self:start;line-height:1.55;font:15px/1.55 "Noto Sans Thai","Noto Sans CJK SC",sans-serif}
+.crop{display:block;overflow:hidden;aspect-ratio:500/328;border-radius:5px;background:#e4dfd3}
+.crop img{width:300%;max-width:none;border-radius:0;transform:translateX(var(--offset));max-height:none}
+.under{display:flex;gap:.5em;color:#4a5047;padding:.55em 0 .15em}
+.under i{color:#965633;font:14px/1.6 Georgia}
+dialog{width:min(920px,96vw);padding:12px;border-radius:10px}
+dialog::backdrop{background:#081a19dc}
+dialog .crop{width:min(100%,105vh);margin:auto}
+dialog .crop.cover{aspect-ratio:auto}dialog .cover img{width:100%;max-height:74vh}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:10px}.bar span{flex:1;font-size:15px}
+.bar button{min-width:42px;min-height:42px;font-size:19px;line-height:1}
+@media(max-width:720px){.strip{grid-template-columns:1fr;gap:16px;max-width:500px}.frame{font-size:14px}.bar{gap:5px}.bar span{font-size:13px}}
+select{min-height:42px;line-height:1.5}sup a{display:inline-block;padding:0 4px;line-height:1.75;min-width:22px;text-align:center} 
+</style>
 <header><b></b><div id="langs"><button>中文</button> <button>English</button> <button>ไทย</button></div></header><nav><select></select><div><button id="minus">A−</button> <button id="plus">A＋</button></div></nav>
 <main id="toc"><figure><button id="art"><img></button><figcaption></figcaption></figure><aside><small></small><h1></h1><div id="links"></div></aside></main>
-<article></article><details><summary></summary><ol></ol></details><footer><a href="#toc"></a><button></button></footer><dialog><button>×</button><img></dialog>
+<article></article><details><summary></summary><ol></ol></details><footer><a href="#toc"></a><button></button></footer><dialog aria-labelledby="legend"><div class="bar"><button id="close">×</button><span id="legend" aria-live="polite"></span><button id="prev">‹</button><button id="next">›</button></div><div class="crop"><img></div></dialog>
 <script>
-const [books,refs,images,extra]=/*DATA*/;
+const [books,refs,images,extra,panels]=/*DATA*/;
 const labels=[
 ['暹罗之金 · 第二季','灯下的家书','菩提树旁的清晨','AI 情境插画 · 点击放大','史料与阅读说明','回到目录','原文','篇目','关闭','缩小字号','放大字号'],
 ['Siamese Gold · Season Two','A letter by lamplight','Dawn by the bodhi tree','AI illustration · Enlarge','Sources and notes','Contents','Source','Episode','Close','Smaller text','Larger text'],
@@ -19,6 +34,15 @@ extra.forEach((v,i)=>notes[i].push(...v));
 const pictures=[['槟榔屿的菜园','甘当码头','红头船靠岸','巷口的挽面师傅','清晨的善堂义工', '教室的木窗', '一掌菜籽', '灯下写作', '饭桌旁的三代人'],['A garden in Penang','Kantang waterfront','A red-bowed junk at the landing','Facial threading on a street corner','Volunteers at dawn', 'Classroom shutters', 'A palmful of seeds', 'Writing by lamplight', 'Three generations at lunch'],['สวนผักที่ปีนัง','ท่าเรือกันตัง','สำเภาหัวแดงเทียบท่า','ช่างหมั่งหมิงที่ปากซอย','อาสาสมัครยามเช้า', 'หน้าต่างห้องเรียน', 'เมล็ดพันธุ์ในอุ้งมือ', 'เขียนหนังสือใต้แสงตะเกียง', 'สามรุ่นร่วมโต๊ะอาหาร']];
 const caption=()=>ep<2?labels[lang][ep+1]:pictures[lang][ep-2];
 const $=q=>document.querySelector(q),keys=['zh','en','th'],sel=$('select'),modal=$('dialog');let lang=0,ep=0,size=20;
+let slides=[],active=0;
+const offset=k=>-(100*k/3)+'%';
+function storyboard(i){
+ const [id,names,src]=panels.find(x=>x[0]===('E'+String(ep).padStart(2,'0')+'.'+String(i+1).padStart(2,'0')));
+ return '<div class="strip">'+names[lang].map((name,k)=>{
+ const pos=slides.push([src,name,k])-1;
+ return '<button class="frame" data-pic="'+pos+'"><span class="crop"><img decoding="async" alt="'+name+'" style="--offset:'+offset(k)+'" src="'+src+'"></span><span class="under" aria-hidden="true"><i>0'+(k+1)+'</i>'+name+'</span></button>'
+ }).join('')+'</div>'
+}
 function render(){
 const w=labels[lang],book=books[keys[lang]], [title,chapters]=book[ep];
 document.documentElement.lang=['zh-CN','en','th'][lang];document.title=title+' · '+w[0];$('b').textContent=w[0];
@@ -28,15 +52,33 @@ sel.replaceChildren(...book.map(([t],i)=>new Option(t,i)));sel.selectedIndex=ep;
 $('small').textContent=title.slice(0,3);$('h1').textContent=title.slice(4);
 $('figure img').src=images[ep];$('figure img').alt=caption();$('figcaption').textContent=caption()+' · '+w[3];
 $('#links').innerHTML=chapters.map(([t],i)=>'<a href="#c'+i+'">'+t+'</a>').join('');
-$('article').innerHTML=chapters.map(([t,...ps],i)=>'<h2 id="c'+i+'">'+t+'</h2>'+ps.map(p=>'<p>'+p.replace(/\[(\d)\]/g,'<sup><a href="#r$1">[$1]</a></sup>')+'</p>').join('')).join('');
+slides=[[images[ep],caption(),0]];
+$('#prev').ariaLabel=['上一幅','Previous image','ภาพก่อนหน้า'][lang];
+$('#next').ariaLabel=['下一幅','Next image','ภาพถัดไป'][lang];
+$('article').innerHTML=chapters.map(([t,...ps],i)=>'<h2 id="c'+i+'">'+t+'</h2>'+storyboard(i)+ps.map(p=>'<p>'+p.replace(/\[(\d)\]/g,'<sup><a href="#r$1">[$1]</a></sup>')+'</p>').join('')).join('');
 $('details').open=false;$('summary').textContent=w[4];$('ol').innerHTML=notes[lang][ep].map((s,i)=>'<li id="r'+(i+1)+'">'+s+' '+refs[ep][i].map((u,j)=>'<a target="_blank" rel="noreferrer" href="'+u+'">'+w[6]+' '+(j+1)+'</a>').join(' · ')+'</li>').join('');
 $('footer a').textContent=w[5];$('footer button').textContent=book[(ep+1)%book.length][0]+' →';
 }
 function change(){let u=new URL(location.href);u.hash='';u.search='?ep=E'+String(ep).padStart(2,'0')+'&lang='+keys[lang];try{history.replaceState(null,'',u)}catch{}render();scrollTo(0,0)}
 function init(){let u=new URL(location.href);lang=Math.max(0,keys.indexOf(u.searchParams.get('lang')));ep=Math.max(0,books.zh.map(x=>x[0].slice(0,3)).indexOf(u.searchParams.get('ep')));render();if(/^#r\d$/.test(location.hash))$('details').open=true;document.getElementById(location.hash.slice(1))?.scrollIntoView()}
 onpopstate=init;sel.onchange=()=>{ep=sel.selectedIndex;change()};$('footer button').onclick=()=>{ep=(ep+1)%books.zh.length;change()};
-$('article').onclick=e=>{if(e.target.closest('a'))$('details').open=true};
-$('#art').onclick=()=>{$('dialog img').src=images[ep];$('dialog img').alt=caption();modal.showModal()};modal.onclick=()=>modal.close();
+function view(n){
+ active=(n+slides.length)%slides.length;
+ const [src,alt,k]=slides[active],img=$('dialog img');
+ img.parentElement.classList.toggle('cover',!active);
+ img.style.setProperty('--offset',offset(k));img.src=src;img.alt=alt;
+ $('#legend').textContent=(active+1)+' / '+slides.length+'　'+alt+' · '+['AI 情境画','AI illustration','ภาพจำลองด้วย AI'][lang];
+ if(!modal.open)modal.showModal()
+}
+$('article').onclick=e=>{if(e.target.closest('a'))$('details').open=true;let b=e.target.closest('.frame');if(b)view(+b.dataset.pic)};
+$('#art').onclick=()=>view(0);
+$('#close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal||e.target.tagName==='IMG')modal.close()};
+$('#prev').onclick=()=>view(active-1);$('#next').onclick=()=>view(active+1);
+modal.onkeydown=e=>{if(e.key==='ArrowRight')view(active+1);if(e.key==='ArrowLeft')view(active-1)};
+let start;
+modal.ontouchstart=e=>{start=e.touches[0].clientX};
+modal.ontouchend=e=>{let d=e.changedTouches[0].clientX-start;if(Math.abs(d)>55)view(active-Math.sign(d))};
 function font(n){size=Math.max(16,Math.min(30,size+n));document.body.style.setProperty('--f',size+'px')}
 $('#minus').onclick=()=>font(-2);$('#plus').onclick=()=>font(2);init()
 </script></html>

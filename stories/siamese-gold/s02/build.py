@@ -8,15 +8,15 @@ def parts(l):
  return out
 data={l:parts(l) for l in ['zh','en','th']}
 notes=P('zh.md').read_text().split('### 史料与阅读说明')[1:]
-refs=[[re.findall(r'\((https://[^)]+)\)',r) for r in re.split(r'\n\[\d\] ',n.split('## E0')[0])[1:]] for n in notes]
-assert list(map(len,refs))==[7,5,5,4,5,4]
+refs=[[re.findall(r'\((https://[^)]+)\)',r) for r in re.split(r'\n\[\d\] ',n.split('## E')[0])[1:]] for n in notes]
+assert list(map(len,refs))==[7,5,5,4,5,4,2,2,3,2,3]
 for l,eps in data.items():
- assert [len(x[1]) for x in eps]==[6,7,5,6,6,6]
+ assert [len(x[1]) for x in eps]==[6,7,5,6,6,6,5,5,5,5,5]
  for i,(t,c) in enumerate(eps):
-  assert t.startswith('E0'+str(i))
+  assert t.startswith(f'E{i:02d}')
   assert set(re.findall(r'\[(\d)\]',str(c)))==set(map(str,range(1,len(refs[i])+1)))
   if l!='zh':assert not re.search('[一-鿿]',str(c))
-art=['data:image/webp;base64,'+base64.b64encode(P(f'assets/E0{i}.webp').read_bytes()).decode() for i in range(len(data["zh"]))]
+art=['data:image/webp;base64,'+base64.b64encode(P(f'assets/E{i:02d}.webp').read_bytes()).decode() for i in range(len(data["zh"]))]
 extra=[]
 for lang,heading in [('zh','史料与阅读说明'),('en','Sources'),('th','ที่มา')]:
  group=[]

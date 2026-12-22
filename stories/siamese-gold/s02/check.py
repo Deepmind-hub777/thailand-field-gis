@@ -9,13 +9,17 @@ with sync_playwright() as pw:
   errors=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('request',lambda r: errors.append(r.url[:60]) if r.url.startswith('http') else None)
-  p.goto(Path('index.html').resolve().as_uri()+'?ep=E05&lang=th')
-  assert p.locator('html').get_attribute('lang')=='th' and p.locator('select').input_value()=="5"
+  p.goto(Path('index.html').resolve().as_uri()+'?ep=E10&lang=th')
+  assert p.locator('html').get_attribute('lang')=='th' and p.locator('select').input_value()=="10"
   for i,l in enumerate(['zh-CN','en','th']):
-   for j,n in enumerate([6,7,5,6,6,6]):
+   for j,n in enumerate([6,7,5,6,6,6,5,5,5,5,5]):
     p.locator('#langs button').nth(i).click()
     p.select_option('select',str(j))
+    assert f"ep=E{j:02d}&" in p.url
     p.reload()
+    assert p.locator('small').inner_text()==f'E{j:02d}'
+    assert p.locator('figure img').get_attribute('alt') not in ('','undefined',None)
+    assert p.evaluate("""[...document.querySelectorAll('sup a')].every(a=>document.querySelector(a.hash).textContent.trim() && (document.querySelector(a.hash).querySelector('a') || ['0#r2','0#r3','2#r3'].includes(document.querySelector('select').value+a.hash)))""")
     assert p.locator('select').input_value()==str(j)
     assert p.locator('h2').count()==n and p.locator('html').get_attribute('lang')==l
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.links].every(a=>a.protocol==="https:"||!a.hash||!!document.getElementById(a.hash.slice(1)))')
@@ -26,7 +30,7 @@ with sync_playwright() as pw:
     p.locator('sup a').first.click()
     assert p.locator('details[open]').count()
     p.click('footer button')
-    assert p.locator('select').input_value()==str((j+1)%6)
+    assert p.locator('select').input_value()==str((j+1)%11)
     p.click('#plus');p.click('#minus')
   print(w,'PASS',p.url,errors)
   assert not errors

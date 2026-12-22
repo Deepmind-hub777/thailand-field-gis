@@ -32,10 +32,18 @@ section{scroll-margin-top:120px}
 .advance a{text-decoration:none;color:#174d43}
 .advance a:last-child{text-align:right}
 @media(max-width:640px){nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px}select{max-width:100%;width:100%;min-width:0}nav button{padding:6px}#layout:before{display:none}#layout{font-size:13px}.strip{gap:12px}.strip p{line-height:1.88;font-size:1em}}
+#listen{display:flex;align-items:center;gap:10px;flex:1 0 100%;grid-column:1/-1;font:14px/1.4 sans-serif}
+audio{min-width:0;flex:1;height:40px}#listen label{display:flex;align-items:center;white-space:nowrap}
+.chapter{font:14px/1.45 sans-serif;color:#81512c;margin-left:12px;vertical-align:middle}
+section p{cursor:pointer;scroll-margin-top:150px;border-radius:3px}
+section p.lit,section p:focus-visible{background:#fae6b7;box-shadow:-4px 0 #ab6330}
+#notice:empty{display:none}#notice{color:#8f3114}#hear{color:white;margin-top:8px}
+h2,main,li,section{scroll-margin-top:150px}
+@media(max-width:720px){#listen{gap:4px;font-size:13px;display:grid;grid-template-columns:auto 1fr auto}audio{grid-row:1;grid-column:1/-1;width:100%;height:34px}#listen label{grid-column:3}#whole{padding:4px 9px}#notice{grid-column:1/-1}nav{padding:4px 0}}
 </style>
-<header><b></b><div id="langs"><button>中文</button> <button>English</button> <button>ไทย</button></div></header><nav><select></select><button id="layout"></button><div><button id="minus">A−</button> <button id="plus">A＋</button></div></nav>
+<header><b></b><div id="langs"><button>中文</button> <button>English</button> <button>ไทย</button></div></header><nav><select></select><button id="layout"></button><div><button id="minus">A−</button> <button id="plus">A＋</button></div><div id="listen"><button id="whole"></button><audio controls preload="none"></audio><label><input id="follow" type="checkbox" checked><span id="followLabel"></span></label><span id="notice" role="status"></span></div></nav>
 <main id="toc"><figure><button id="art"><img></button><figcaption></figcaption></figure><aside><small></small><h1></h1><div id="links"></div></aside></main>
-<article></article><details><summary></summary><ol></ol></details><footer><a href="#toc"></a><button></button></footer><dialog aria-labelledby="legend"><div class="bar"><button id="close">×</button><span id="legend" aria-live="polite"></span><button id="prev">‹</button><button id="next">›</button></div><div class="crop"><img></div></dialog>
+<article></article><details><summary></summary><ol></ol></details><footer><a href="#toc"></a><button></button></footer><dialog aria-labelledby="legend"><div class="bar"><button id="close">×</button><span id="legend" aria-live="polite"></span><button id="prev">‹</button><button id="next">›</button></div><div class="crop"><img></div><button id="hear"></button></dialog>
 <script>
 const [books,refs,images,extra,panels]=/*DATA*/;
 const labels=[
@@ -77,6 +85,58 @@ function storyboard(i,ps){
  return '<figure><button class="frame" data-pic="'+pos+'"><span class="crop"><img decoding="async" alt="'+name+'" style="--offset:'+offset(k)+'" src="'+src+'"></span><span class="under" aria-hidden="true"><i>'+String(3*i+k+1).padStart(2,'0')+'</i>'+name+'</span></button>'+(continuous?'':'<figcaption>'+prose(blocks[k])+'</figcaption>')+'</figure>'
  }).join('')+'</div>'
 }
+const timings=/*AUDIO*/,voice=$('audio'),follow=$('#follow');
+let lines=[],lit,limit=Infinity;
+const listenLabels=[
+ ['听整篇','跟读','听本章','点击段落，从这里听下去','请将 audio 文件夹与网页放在一起','从这幅听起'],
+ ['Play all','Follow','Play chapter','Select a paragraph to listen from there','Keep the audio folder beside this page','Listen from here'],
+ ['ฟังทั้งตอน','เลื่อนตาม','ฟังบทนี้','แตะย่อหน้าเพื่อเริ่มฟัง','วางโฟลเดอร์ audio ไว้ข้างไฟล์หน้าเว็บ','ฟังจากภาพนี้']
+];
+function sync(){
+ if(voice.currentTime>=limit && !voice.paused){voice.pause();limit=Infinity;return}
+ const now=lines.findLast(row=>row.t<=voice.currentTime+.015);
+ if(lit===now)return;
+ lit?.p.classList.remove('lit');lit=now;
+ if(!lit)return;
+ lit.p.classList.add('lit');
+ if(follow.checked&&!modal.open&&!voice.paused){
+ const r=lit.p.getBoundingClientRect();
+ if(r.top<$('nav').getBoundingClientRect().bottom||r.bottom>innerHeight-24)
+ lit.p.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+}
+function playFrom(t,end=Infinity){
+ limit=end;voice.currentTime=t;voice.play().catch(e=>{if(e.name!=='AbortError')$('#notice').textContent=listenLabels[lang][4]})
+}
+voice.ontimeupdate=sync;voice.onplaying=()=>{lit?.p.classList.remove('lit');lit=null;sync()};
+voice.onended=()=>{limit=Infinity;lit?.p.classList.remove('lit');lit=null};
+voice.onseeking=()=>{if(voice.currentTime>limit+.2)limit=Infinity};
+follow.onchange=()=>{if(follow.checked)lit?.p.scrollIntoView({block:'center'})};
+function sound(){
+ const a=listenLabels[lang],src='audio/E'+String(ep).padStart(2,'0')+'-'+keys[lang]+'.mp3',track=timings[keys[lang]][ep];
+ if(voice.getAttribute('src')!==src){voice.pause();limit=Infinity;voice.src=src;voice.load();$('#notice').textContent=''}
+ $('#whole').textContent='▶ '+a[0];$('#whole').onclick=()=>playFrom(0);
+ $('#followLabel').textContent=a[1];$('#hear').textContent='▶ '+a[5];
+ lines=[];lit=null;
+ document.querySelectorAll('section').forEach((section,i)=>{
+  const ps=[...section.querySelectorAll('p')],times=track.cues[i]?.slice();
+  if(!times)return;
+  const end=track.cues[i+1]?.[0]??track.duration;
+  if(ps.length===3&&times.length===2)times.push(times[1]+(end-times[1])*ps[1].textContent.length/(ps[1].textContent.length+ps[2].textContent.length));
+  const btn=document.createElement('button');btn.className='chapter';btn.textContent='▶ '+a[2];
+  btn.onclick=()=>playFrom(times[0],track.cues[i+1]?.[0]);section.querySelector('h2').append(btn);
+  ps.forEach((p,j)=>{
+   lines.push({t:times[j],p});p.title=a[3];p.tabIndex=0;
+   p.onclick=e=>{if(!e.target.closest('a')&&!getSelection().toString())playFrom(times[j])};
+   p.onkeydown=e=>{if(e.target===p&&e.key==='Enter')playFrom(times[j])};
+  });
+  const [x,y]=(localBreaks[lang][ep]||breaks[ep]).split(' ')[i].split('').map(Number);
+  section.querySelectorAll('.frame').forEach((b,j)=>{slides[+b.dataset.pic][3]=times[[0,x,y][j]]??times.at(-1)})
+ });
+ $('#hear').onclick=()=>{modal.close();playFrom(slides[active][3]||0)};
+ if(!voice.paused)sync()
+}
+
 function render(){
 const w=labels[lang],book=books[keys[lang]], [title,chapters]=book[ep];
 document.documentElement.lang=['zh-CN','en','th'][lang];document.title=title+' · '+w[0];$('b').textContent=w[0];
@@ -95,7 +155,7 @@ $('article').innerHTML=chapters.map(([t,...ps],i)=>{
  return '<section><h2 id="c'+i+'">'+t+'</h2>'+storyboard(i,ps)+(continuous?prose(ps):'')+
  '<div class="advance"><a href="#toc">↑ '+w[5]+'</a>'+(next?'<a href="#c'+(i+1)+'">'+next[0]+' →</a>':'')+'</div></section>'
 }).join('');
-$('details').open=false;$('summary').textContent=w[4];$('ol').innerHTML=notes[lang][ep].map((s,i)=>'<li id="r'+(i+1)+'">'+s+' '+refs[ep][i].map((u,j)=>'<a target="_blank" rel="noreferrer" href="'+u+'">'+w[6]+' '+(j+1)+'</a>').join(' · ')+'</li>').join('');
+sound();$('details').open=false;$('summary').textContent=w[4];$('ol').innerHTML=notes[lang][ep].map((s,i)=>'<li id="r'+(i+1)+'">'+s+' '+refs[ep][i].map((u,j)=>'<a target="_blank" rel="noreferrer" href="'+u+'">'+w[6]+' '+(j+1)+'</a>').join(' · ')+'</li>').join('');
 $('footer a').textContent=w[5];$('footer button').textContent=book[(ep+1)%book.length][0]+' →';
 }
 $('#layout').onclick=()=>{

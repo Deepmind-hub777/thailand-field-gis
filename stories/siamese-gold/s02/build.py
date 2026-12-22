@@ -40,4 +40,13 @@ for n,line in enumerate(captions,1):
  seen.add(raw)
  panels.append([key,labels,'data:image/webp;base64,'+base64.b64encode(raw).decode()])
 assert [p[0] for p in panels]==[f'E{i:02d}.{j+1:02d}' for i,(_,chapters) in enumerate(data['zh']) for j in range(len(chapters))]
-P('index.html').write_text(P('reader.html.in').read_text().replace('/*DATA*/',json.dumps([data,refs,art,extra,panels],ensure_ascii=False).replace('<',r'\u003c')))
+tracks=json.loads(P("audio/cues.json").read_text())
+for l,eps in data.items():
+ assert len(tracks[l])==len(eps)
+ for i,(_,chapters) in enumerate(eps):
+  t=tracks[l][i]
+  assert [len(x)-1 for x in chapters]==list(map(len,t['cues']))
+  points=sum(t['cues'],[])+[t['duration']]
+  assert points[0]==0 and all(a<b for a,b in zip(points,points[1:]))
+  assert abs(P(f"audio/E{i:02d}-{l}.mp3").stat().st_size/7000-t['duration'])<.2
+P('index.html').write_text(P('reader.html.in').read_text().replace('/*AUDIO*/',P('audio/cues.json').read_text().strip()).replace('/*DATA*/',json.dumps([data,refs,art,extra,panels],ensure_ascii=False).replace('<',r'\u003c')))

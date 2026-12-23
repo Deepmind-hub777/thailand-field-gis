@@ -41,15 +41,15 @@ section p.lit,section p:focus-visible{background:#fae6b7;box-shadow:-4px 0 #ab63
 h2,main,li,section{scroll-margin-top:150px}
 @media(max-width:720px){#listen{gap:4px;font-size:13px;display:grid;grid-template-columns:auto 1fr auto}audio{grid-row:1;grid-column:1/-1;width:100%;height:34px}#listen label{grid-column:3}#whole{padding:4px 9px}#notice{grid-column:1/-1}nav{padding:4px 0}}
 </style>
-<header><b></b><div id="langs"><button>中文</button> <button>English</button> <button>ไทย</button></div></header><nav><select></select><button id="layout"></button><div><button id="minus">A−</button> <button id="plus">A＋</button></div><div id="listen"><button id="whole"></button><audio controls preload="none"></audio><label><input id="follow" type="checkbox" checked><span id="followLabel"></span></label><span id="notice" role="status"></span></div></nav>
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;max-width:1040px;margin:auto;padding:6px 3%;font:14px/1.5 system-ui;color:#155044;border-bottom:1px solid #cfc3a9" id="shelf"></div><header><b></b><div id="langs"><button>中文</button> <button>English</button> <button>ไทย</button></div></header><nav><select></select><button id="layout"></button><div><button id="minus">A−</button> <button id="plus">A＋</button></div><div id="listen"><button id="whole"></button><audio controls preload="none"></audio><label><input id="follow" type="checkbox" checked><span id="followLabel"></span></label><span id="notice" role="status"></span></div></nav>
 <main id="toc"><figure><button id="art"><img></button><figcaption></figcaption></figure><aside><small></small><h1></h1><div id="links"></div></aside></main>
-<article></article><details><summary></summary><ol></ol></details><footer><a href="#toc"></a><button></button></footer><dialog aria-labelledby="legend"><div class="bar"><button id="close">×</button><span id="legend" aria-live="polite"></span><button id="prev">‹</button><button id="next">›</button></div><div class="crop"><img></div><button id="hear"></button></dialog>
+<article></article><details><summary></summary><ol></ol></details><footer><a href="#toc"></a><button></button></footer><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;max-width:1040px;margin:auto;padding:6px 3%;font:14px/1.5 system-ui;color:#155044;border-bottom:1px solid #cfc3a9" id="onward"></div><dialog aria-labelledby="legend"><div class="bar"><button id="close">×</button><span id="legend" aria-live="polite"></span><button id="prev">‹</button><button id="next">›</button></div><div class="crop"><img></div><button id="hear"></button></dialog>
 <script>
 const [books,refs,images,extra,panels]=/*DATA*/;
 const labels=[
-['暹罗之金 · 第二季','灯下的家书','菩提树旁的清晨','AI 情境插画 · 点击放大','史料与阅读说明','回到目录','原文','篇目','关闭','缩小字号','放大字号'],
-['Siamese Gold · Season Two','A letter by lamplight','Dawn by the bodhi tree','AI illustration · Enlarge','Sources and notes','Contents','Source','Episode','Close','Smaller text','Larger text'],
-['ทองแห่งสยาม · ฤดูกาลที่ ๒','จดหมายใต้แสงตะเกียง','รุ่งเช้าใต้ร่มโพธิ์','ภาพจำลองด้วย AI · ขยายภาพ','ที่มาและหมายเหตุ','สารบัญ','ต้นฉบับ','ตอน','ปิด','ลดขนาดตัวอักษร','เพิ่มขนาดตัวอักษร']];
+['暹罗之金 · 第二季','灯下的家书','菩提树旁的清晨','高清概念插画 · AI 生成，非档案影像','参考史料','返回目录','原文','篇目','关闭','缩小字号','放大字号'],
+['Siamese Gold · Season Two','A letter by lamplight','Dawn by the bodhi tree','AI editorial illustration · not an archival image','Sources','Contents','Source','Episode','Close','Smaller text','Larger text'],
+['ทองแห่งสยาม · ฤดูกาลที่ ๒','จดหมายใต้แสงตะเกียง','รุ่งเช้าใต้ร่มโพธิ์','ภาพจำลองด้วย AI ไม่ใช่ภาพจดหมายเหตุ','แหล่งข้อมูล','สารบัญ','ต้นฉบับ','ตอน','ปิด','ลดขนาดตัวอักษร','เพิ่มขนาดตัวอักษร']];
 const notes=[
 [['南方网，郑开源两封侨批的报道。第二封的收信人及时间未据此确定。','孔复礼《华人在他乡》电子版第56、99–101、224–225页，李明欢译者文章第474页。','杨建成主编《泰国的华侨》书内第7–9页，大城时代贸易。','华富村衣冠冢，南方网。','郑信父母与家世，另见孔复礼第56页。与郑开源一家没有已知亲缘证据。','黎明寺与中文别名。','广东省侨办转载张诗雨报道，2023年7月12日。林家获赠复制件。'],['寺院传说与塔的沿革。','达信生平与称谓。','编年史与研究综述。借宿与决定留在吞武里没有确切的同夜记录。','王室回忆录、1770年赈济记录和父子口述，均转引自泰方专题。象背上的话为意译。','孔复礼第56、99–100页。梁启超第五传另存一种近代记忆。']],
 [['Two letters reported by Southcn. Date and addressee of the second are uncertain.','Philip Kuhn, Chinese Among Others, Chinese edition, PDF pp. 56, 99–101, 224–225. Translator’s essay, p. 474.','Yang Jiancheng, ed., The Overseas Chinese in Thailand, pp. 7–9.','Huafu cenotaph.','Family background. See also Kuhn p. 56. No kinship with the first family is established.','Temple and names.','Zhang Shiyu, 12 July 2023. The Lin family letters were facsimiles.'],['Temple tradition and later rebuilding.','Biography and names.','Chronicles and commentary. The stay and the decision are not dated to the same night.','Royal memoir, 1770 relief record and oral tradition, via KMUTT. The warning is paraphrased.','Kuhn pp. 56, 99–100. See also Liang Qichao’s fifth biography for a later interpretation.']],
@@ -88,9 +88,9 @@ function storyboard(i,ps){
 const timings=/*AUDIO*/,voice=$('audio'),follow=$('#follow');
 let lines=[],lit,limit=Infinity;
 const listenLabels=[
- ['听整篇','跟读','听本章','点击段落，从这里听下去','请将 audio 文件夹与网页放在一起','从这幅听起'],
- ['Play all','Follow','Play chapter','Select a paragraph to listen from there','Keep the audio folder beside this page','Listen from here'],
- ['ฟังทั้งตอน','เลื่อนตาม','ฟังบทนี้','แตะย่อหน้าเพื่อเริ่มฟัง','วางโฟลเดอร์ audio ไว้ข้างไฟล์หน้าเว็บ','ฟังจากภาพนี้']
+ ['听故事','跟读','听本章','点击段落，从这里听下去','请将 audio 文件夹与网页放在一起','从这幅听起'],
+ ['Listen','Follow','Play chapter','Select a paragraph to listen from there','Keep the audio folder beside this page','Listen from here'],
+ ['ฟังเรื่อง','เลื่อนตาม','ฟังบทนี้','แตะย่อหน้าเพื่อเริ่มฟัง','วางโฟลเดอร์ audio ไว้ข้างไฟล์หน้าเว็บ','ฟังจากภาพนี้']
 ];
 function sync(){
  if(voice.currentTime>=limit && !voice.paused){voice.pause();limit=Infinity;return}
@@ -115,7 +115,7 @@ follow.onchange=()=>{if(follow.checked)lit?.p.scrollIntoView({block:'center'})};
 function sound(){
  const a=listenLabels[lang],src='audio/E'+String(ep).padStart(2,'0')+'-'+keys[lang]+'.mp3',track=timings[keys[lang]][ep];
  if(voice.getAttribute('src')!==src){voice.pause();limit=Infinity;voice.src=src;voice.load();$('#notice').textContent=''}
- $('#whole').textContent='▶ '+a[0];$('#whole').onclick=()=>playFrom(0);
+ voice.title=a[3];$('#whole').textContent='▶ '+a[0];$('#whole').onclick=()=>playFrom(0);
  $('#followLabel').textContent=a[1];$('#hear').textContent='▶ '+a[5];
  lines=[];lit=null;
  document.querySelectorAll('section').forEach((section,i)=>{
@@ -137,15 +137,26 @@ function sound(){
  if(!voice.paused)sync()
 }
 
+function shelf(group,code,language){
+ const i=['zh','en','th'].indexOf(language),names=[['两季目录','第一季','第二季','下一篇'],['Collection','Season 1','Season 2','Next story'],['สารบัญ','ฤดูกาล ๑','ฤดูกาล ๒','ตอนถัดไป']][i];
+ const link=(n,ep,title)=>'<a style="color:inherit;text-decoration:none;padding:8px 0" href="../'+(n?'s0'+n+'/':'')+'index.html?lang='+language+(n?'&ep='+ep:'#s0'+group+code)+'">'+title+'</a>';
+ const last=code==='E10',next=last?'E00':'E'+String(Number(code.slice(1))+1).padStart(2,'0');
+ const left=link(0,code,'‹ '+names[0]),other=link(3-group,'E00',names[3-group]+' →');
+ document.getElementById('shelf').innerHTML=left+'<span>'+names[group]+' · '+code+'</span>'+other;
+ document.getElementById('onward').innerHTML=left+(last?(group===1?other:''):link(group,next,names[3]+' · '+next+' →'));
+ try{localStorage.setItem('sg-last','s0'+group+code)}catch{}
+}
 function render(){
+ shelf(2,'E'+String(ep).padStart(2,'0'),keys[lang]);
+
 const w=labels[lang],book=books[keys[lang]], [title,chapters]=book[ep];
 document.documentElement.lang=['zh-CN','en','th'][lang];document.title=title+' · '+w[0];$('b').textContent=w[0];
 document.querySelectorAll('#langs button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===lang);b.onclick=()=>{lang=j;change()}});
-sel.replaceChildren(...book.map(([t],i)=>new Option(t,i)));sel.selectedIndex=ep;
+sel.replaceChildren(...book.map(([t],i)=>new Option(t.slice(0,3)+(lang?' | ':'｜')+t.slice(4),i)));sel.selectedIndex=ep;
 ['select','dialog button','#minus','#plus'].forEach((k,i)=>$(k).setAttribute('aria-label',w[i+7]));
 $('small').textContent=title.slice(0,3);$('h1').textContent=title.slice(4);
 $('#art img').src=images[ep];$('#art img').alt=caption();$('main figcaption').textContent=caption()+' · '+w[3];
-$('#links').innerHTML=chapters.map(([t],i)=>'<a href="#c'+i+'">'+t+'</a>').join('');
+$('#links').innerHTML='<strong>'+['目录','Chapters','สารบัญ'][lang]+'</strong>'+chapters.map(([t],i)=>'<a href="#c'+i+'">'+t+'</a>').join('');
 slides=[[images[ep],caption(),0]];
 $('#prev').ariaLabel=['上一幅','Previous image','ภาพก่อนหน้า'][lang];
 $('#next').ariaLabel=['下一幅','Next image','ภาพถัดไป'][lang];
@@ -172,7 +183,7 @@ function view(n){
  const [src,alt,k]=slides[active],img=$('dialog img');
  img.parentElement.classList.toggle('cover',!active);
  img.style.setProperty('--offset',offset(k));img.src=src;img.alt=alt;
- $('#legend').textContent=(active+1)+' / '+slides.length+'　'+alt+' · '+['AI 情境画','AI illustration','ภาพจำลองด้วย AI'][lang];
+ $('#legend').textContent=(active+1)+' / '+slides.length+'　'+alt+' · '+labels[lang][3];
  if(!modal.open)modal.showModal()
 }
 $('article').onclick=e=>{if(e.target.closest('a'))$('details').open=true;let b=e.target.closest('.frame');if(b)view(+b.dataset.pic)};

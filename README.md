@@ -1,5 +1,7 @@
 # 泰国宣教地理信息系统 · Thailand Mission Atlas
 
+**[暹罗之金 · 两季有声故事集](https://deepmind-hub777.github.io/thailand-field-gis/stories/siamese-gold/)　[English](https://deepmind-hub777.github.io/thailand-field-gis/stories/siamese-gold/?lang=en)　[ไทย](https://deepmind-hub777.github.io/thailand-field-gis/stories/siamese-gold/?lang=th)** · 22 篇 · 120 节 · 66 条音轨
+
 **[打开地图 · Open the map](https://deepmind-hub777.github.io/thailand-field-gis/)　v0.4 测试版 / Beta**
 
 使用上方固定网址即可看到当前版本。可在右上角切换中文、英文和泰文。若已下载 HTML，离线副本不会自动更新。

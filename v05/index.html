@@ -3075,7 +3075,7 @@ function moreStory(root){
  const custom=chapters.map(([h,ps])=>{const line=[clean(h),stage+' · '+volume.slice(2),...ps.map(clean)];return [line,line,null,null,null,null,line]});
  const times=chapters.map(c=>c[2][0]);times[0]=0;times.push(duration);
  const tt=[];tt[page]=ticks;
- storyAudio(carryVoice,custom,{[l]:times},{[l]:tt},volume==='S2E04'&&l==='zh'?'E04-zh-teochew.mp3':assets+path,title);carryVoice=null;
+ storyAudio(carryVoice,custom,{[l]:times},{[l]:tt},volume==='S2E04'&&l==='zh'?'E04-zh-teochew-r4.mp3':assets+path,title);carryVoice=null;
  $('sg-ch').onchange=e=>storyPage(+e.target.value);$('sg-prev').onclick=()=>storyPage(page-1);$('sg-forward').onclick=()=>storyPage(page+1);
  root.querySelector('.sg-next').onclick=()=>page<n-1?storyPage(page+1):openVolume(next||volume);
  root.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>storyMap(b.dataset.place));

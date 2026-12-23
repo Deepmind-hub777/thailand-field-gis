@@ -76,3 +76,15 @@ audio/cues.json 按语言、篇、章、段记录时间，单位为秒。使用�
 ### E04 中文读音校订
 
 「黉」读 hóng（ㄏㄨㄥˊ），意为学校。「陈慈黉」读 Chén Cíhóng，「黉利行」读 Hónglì Háng。中文正文与图注保留原字。配音稿使用同音字引导朗读，音轨及段落起点已更新。
+
+### E04 普通话旁白中的潮州话
+
+潮州话合成采用 <a href="https://huggingface.co/GingerH/CSY-Teochew-TTS-Edge" target="_blank" rel="noopener">潮声译 · GingerH</a> 澄海口音，<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>。模型未修改，音频已剪辑混合。 使用 pypengim 的读音映射。以下位置是中文录音的后期剪辑点，重制时需保留方言段落。澄海口音为合成示范，未经过隆都母语者审听。
+
+- 22.78–25.64 秒　人客阿兄俺岂是潮州人？
+- 27.70–28.12 秒　是
+- 92.45–93.47 秒　红头船
+- 114.26–117.12 秒　一只市篮，一条浴布，甜粿
+- 156.61–157.62 秒　船主佛
+- 195.14–195.87 秒　火砻
+- 199.07–199.80 秒　火砻

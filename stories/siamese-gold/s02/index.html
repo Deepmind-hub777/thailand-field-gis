@@ -167,7 +167,7 @@ $('article').innerHTML=chapters.map(([t,...ps],i)=>{
  '<div class="advance"><a href="#toc">↑ '+w[5]+'</a>'+(next?'<a href="#c'+(i+1)+'">'+next[0]+' →</a>':'')+'</div></section>'
 }).join('');
 sound();$('details').open=false;$('summary').textContent=w[4];$('ol').innerHTML=notes[lang][ep].map((s,i)=>'<li id="r'+(i+1)+'">'+s+' '+refs[ep][i].map((u,j)=>'<a target="_blank" rel="noreferrer" href="'+u+'">'+w[6]+' '+(j+1)+'</a>').join(' · ')+'</li>').join('');
-$('footer a').textContent=w[5];$('footer button').textContent=book[(ep+1)%book.length][0]+' →';
+document.getElementById('teoCredit')?.remove();if(lang===0&&ep===4)$('ol').insertAdjacentHTML('afterend',"<div id=\"teoCredit\">潮州话合成采用 <a href=\"https://huggingface.co/GingerH/CSY-Teochew-TTS-Edge\" target=\"_blank\" rel=\"noopener\">潮声译 · GingerH</a> 澄海口音，<a href=\"https://creativecommons.org/licenses/by-nc/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>。模型未修改，音频已剪辑混合。</div>");$('footer a').textContent=w[5];$('footer button').textContent=book[(ep+1)%book.length][0]+' →';
 }
 $('#layout').onclick=()=>{
  const current=[...document.querySelectorAll('h2')].filter(h=>h.getBoundingClientRect().top<innerHeight*.43).pop();

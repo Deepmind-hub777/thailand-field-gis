@@ -968,6 +968,13 @@ body:has(#course[open]){overflow:hidden}
 #sg .proof{overflow-wrap:anywhere}
 #sg-dialog .cut{max-width:100%;margin:auto}
 #sg-dialog #large>img{max-height:80vh!important}
+.institutionSite,.diocSite{color:#14574e;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.institutionSite{display:inline-block;max-width:100%;padding:5px 0;line-height:1.55}
+.institutionSite span{white-space:nowrap;font-size:.85em}
+.institutionSite:focus-visible,.diocSite:focus-visible{outline:2px solid #b46b24;outline-offset:2px}
+.diocRow{display:flex;align-items:center;border-top:1px solid #e3ebe6}
+.diocRow .entry{flex:1;min-width:0;flex-wrap:wrap;border:0;overflow-wrap:anywhere}
+.diocSite{display:inline-block;font-size:13px;padding:10px 4px;max-width:35%}
 </style>
   <main>
     <header>
@@ -1136,13 +1143,88 @@ function sourceLink(id) {
   return L(s.url, (th && thaiData.src[id]) || s[en ? "en" : "zh"]);
 }
 const links = (ids) => ids.map((id) => db.sources[id].url);
+const institutionSites = {
+  "I001": "https://www.bch.in.th/",
+  "I002": "https://bangkokchristianhospitalnakhonpathom.com/",
+  "I003": "https://www.phraechristian.com/",
+  "I004": "https://www.mccormickhospital.com/",
+  "I005": "https://mckean.or.th/",
+  "I006": "https://krchospital.wordpress.com/",
+  "I007": "https://www.vansantvoord-hospital.com/",
+  "I008": "https://www.overbrook-hospital.com/",
+  "I009": "https://www.saintlouis.or.th/",
+  "I010": "https://camillianhospital.org/",
+  "I011": "https://www.smhkorat.com/",
+  "I012": "https://www.sancamillohospital.org/",
+  "I013": "https://www.bcc.ac.th/",
+  "I014": "https://www.acp.ac.th/",
+  "I015": "https://cmis.ac.th/",
+  "I016": "https://www.prc.ac.th/",
+  "I017": "https://st-mary.ac.th/",
+  "I018": "https://www.ucs.ac.th/new/",
+  "I019": "https://uss.ac.th/",
+  "I021": "https://www.cmc.ac.th/",
+  "I022": "https://www.cvk.ac.th/",
+  "I023": "http://www.crschool.ac.th/",
+  "I024": "https://ncs.ac.th/",
+  "I025": "https://www.pr.ac.th/",
+  "I026": "https://sww225.blogspot.com/p/blog-page.html",
+  "I027": "https://aroonpradit.ac.th/",
+  "I028": "https://tcs.ac.th/",
+  "I029": "https://www.sss.ac.th/",
+  "I030": "https://www.sss.ac.th/โรงเรียนศรีธรรมราชศึก-19/",
+  "I031": "http://www.saengthong.ac.th/",
+  "I032": "https://thida.ac.th/tnsite/",
+  "I033": "https://www.au.edu/",
+  "I034": "https://www.payap.ac.th/",
+  "I035": "https://mcd.payap.ac.th/",
+  "I036": "https://www.hbsthailand.org/",
+  "I038": "https://www.catholic.or.th/eng/office.html#:~:text=Seng%20Tham%20College",
+  "I039": "https://bbsthai.org/",
+  "I040": "https://www.firstchurchcm.org/",
+  "I041": "https://www.chandiocese.org/main/church25.html",
+  "I042": "https://catholicsurat.or.th/churches/อาสนวิหารอัครเทวดาราฟา/"
+};
+const diocesanSites = {
+  "TH-10": "https://www.catholic.or.th/",
+  "TH-47": "https://www.cbct.or.th/อัครสังฆมณฑลท่าแร่-หนอง/",
+  "TH-70": "https://www.ratchaburidio.or.th/",
+  "TH-22": "https://www.chandiocese.org/",
+  "TH-50": "https://www.cbct.or.th/สังฆมณฑลเชียงใหม่/",
+  "TH-57": "https://www.cbct.or.th/สังฆมณฑลเชียงราย/",
+  "TH-60": "https://www.nsdiocese.or.th/",
+  "TH-84": "https://catholicsurat.or.th/",
+  "TH-34": "https://www.cbct.or.th/สังฆมณฑลอุบลราชธานี/",
+  "TH-30": "https://www.cbct.or.th/สังฆมณฑลนครราชสีมา/",
+  "TH-41": "https://www.cbct.or.th/สังฆมณฑลอุดรธานี/"
+};
+const siteNotes={
+ I006:['院方旧站','Hospital archive','เว็บไซต์เดิมของโรงพยาบาล'],
+ I026:['校史','School history','ประวัติโรงเรียน'],
+ I030:['校方报道','School news','ข่าวโรงเรียน'],
+ I038:['总教区名录','Archdiocesan directory','ทำเนียบอัครสังฆมณฑล'],
+ I041:['教区名录','Diocesan directory','ทำเนียบสังฆมณฑล'],
+ I042:['教区介绍','Diocesan profile','ข้อมูลจากสังฆมณฑล']
+};
+function institutionName(e){
+ const id=e[7],url=institutionSites[id],label=th?e[6]:e[en?4:3];
+ if(!url)return label;
+ const note=siteNotes[id],dest=note?say3(...note):say3('官方网站','Official website','เว็บไซต์ทางการ');
+ return '<a class="institutionSite" data-inst="'+id+'" href="'+url+'" target="_blank" rel="noopener noreferrer" title="'+dest+'">'+label+(note?' <small>· '+dest+'</small>':'')+'<span aria-hidden="true"> ↗</span></a>'
+}
+function diocSite(v){
+ const url=diocesanSites[v[0]];
+ if(!url)return '';
+ const label=url.includes('www.cbct.or.th/')?say3('主教团名录','Bishops’ directory','ทำเนียบสภาพระสังฆราช'):say3('教区官网','Diocese','เว็บไซต์สังฆมณฑล');
+ return '<a class="diocSite" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+diocName(v)+' · '+label+'">'+label+' ↗</a>'
+}
 const I = db.institutions.map((e) => [
   e.province,
   Number(e.tradition === "protestant"),
   e.category,
   e.zh,
   e.en,
-  links(e.sources), thaiData.inst[e.id],
+  links(e.sources), thaiData.inst[e.id], e.id,
 ]);
 const loc = Object.fromEntries(
   db.towns.map((t) => [t.id, [t.lon, t.lat, t.dx, t.dy, t.en]]),
@@ -2084,7 +2166,7 @@ function listDioc(ds) {
     ds
       .map(
         (v) =>
-          '<button class="entry ' +
+          '<div class="diocRow"><button class="entry ' +
           (prov === v[0] ? "selected" : "") +
           '" data-id="' +
           v[0] +
@@ -2092,7 +2174,7 @@ function listDioc(ds) {
           diocName(v) +
           "</span>" +
           small(name(v)) +
-          "</button>",
+          "</button>"+diocSite(v)+"</div>",
       )
       .join("") +
     "</div>"
@@ -2739,7 +2821,7 @@ function paintContent() {
           "</h2><p>" +
           (r
             ? dioc.includes(r[0])
-              ? diocName(r)
+              ? diocName(r)+" "+diocSite(r)
               : tr("noDiocesanSeatIsMarkedHere")
             : ds.length + tr("diocesanSeats")) +
           "</p>" +
@@ -2814,7 +2896,7 @@ function paintContent() {
                     '<div style="border-top:1px solid #e0e8e4;padding:10px 0"><b>' +
                     dot(e[1]) +
                     " " +
-                    (th ? e[6] : e[en ? 4 : 3]) +
+                    institutionName(e) +
                     "</b>" + (th ? "<details><summary>ชื่อภาษาอังกฤษ</summary>"+e[4]+"</details>" : "<br>") +
                     small(
                       name(by(e[0])) + " · " + C(e[1]) + " · " + kind(e[2]),
@@ -3228,7 +3310,7 @@ function exitStory(){
   if(fullText&&/^https?:$/.test(location.protocol)){const u=new URL(location.href);u.searchParams.delete("read");history.replaceState(null,"",u)}
   fullText=false;
   reading=false;returnToBook=false;
-  if(["#orientation","#indicators"].includes(location.hash)||location.hash.startsWith("#siamese-gold"))history.replaceState(null,"",location.href.split("#")[0]);
+  if(["#orientation","#indicators","#institutions"].includes(location.hash)||location.hash.startsWith("#siamese-gold"))history.replaceState(null,"",location.href.split("#")[0]);
 }
 function storyMap(id){
   exitStory();
@@ -3289,12 +3371,13 @@ function storyHash(){
 }
 storyHash();
 if(!location.hash)reading=true;
+if(location.hash==="#institutions"){reading=false;tab=1;reg=-1;prov="";den=2;cat="A";q=""}
 if(location.hash==="#indicators"){reading=false;tab=0;reg=-1;
  const place=new URLSearchParams(location.search).get('place');
  if(by(place)){prov=place;reg=officialIndex(place)}
 }
 if(location.hash==="#orientation"){reading=false;tab=0;reg=-1;course(new URLSearchParams(location.search).get('lesson')==='2'?1:0)}
-window.addEventListener("hashchange",()=>{fullText=false;storyHash();render();if(location.hash==='#orientation')course()});
+window.addEventListener("hashchange",()=>{fullText=false;storyHash();if(location.hash==="#institutions"){reg=-1;prov="";change(1);return}render();if(location.hash==='#orientation')course()});
 
 render();
 

@@ -1,4 +1,4 @@
-const cacheName='thai-atlas-v05-'+self.registration.scope+'-1';
+const cacheName='thai-atlas-v05-'+self.registration.scope+'-districts-2';
 const files=['index.html','episodes.js','bangkok.html'].map(p=>new URL(p,self.registration.scope).href);
 self.oninstall=e=>e.waitUntil((async()=>{const c=await caches.open(cacheName);await c.addAll(files.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})());
 self.onactivate=e=>e.waitUntil(self.clients.claim());

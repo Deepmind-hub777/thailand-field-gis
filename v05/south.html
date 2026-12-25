@@ -40,7 +40,10 @@ function render(){
  let unit=local?t('乡','subdistricts','ตำบล'):t('县','districts','อำเภอ');
  let title=all?t('泰南十四府','Southern Thailand','ภาคใต้ 14 จังหวัด'):core?t('深南 · 三府四县','Deep South · 3 provinces + 4 districts','สามจังหวัดชายแดนใต้และ 4 อำเภอของสงขลา'):label(p)+(local?' / '+label(d):'');
  document.documentElement.lang=L==='zh'?'zh-CN':L;document.title=$('title').textContent=title;
- $('home').textContent=t('← 全国地图','← Thailand','← แผนที่ไทย');$('home').href='index.html?lang='+L+(P[p]?'&place=TH-'+p:'')+'#indicators';
+ const from=new URLSearchParams(location.search),regional=from.get('from')==='region',origin=from.get('origin')||'';
+ const back=new URLSearchParams({lang:L,return:'south',scope:regional?'region':'national',view:from.get('view')||'0',metric:from.get('metric')||'5'});
+ if(/^TH-[0-9]{2}$/.test(origin)&&P[origin.slice(3)])back.set('place',origin);
+ $('home').textContent=regional?t('← 南部区域图','← Southern region','← แผนที่ภาคใต้'):t('← 全国地图','← Thailand','← แผนที่ไทย');$('home').href='index.html?'+back+'#indicators';
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  $('intro').textContent=t('深南专题涵盖北大年、也拉、那拉提瓦三府全境和宋卡的查纳、那他威、贴帕、沙巴裕四县。合艾是本图的区域枢纽，沙敦另列。','The Deep South layer covers Pattani, Yala, Narathiwat and four Songkhla districts — Chana, Na Thawi, Thepha and Saba Yoi. Hat Yai is a regional hub. Satun is shown separately.','แผนที่นี้ครอบคลุมปัตตานี ยะลา นราธิวาส และ 4 อำเภอของสงขลา ได้แก่ จะนะ นาทวี เทพา และสะบ้าย้อย หาดใหญ่เป็นจุดเชื่อมต่อของภูมิภาค ส่วนสตูลแสดงแยกต่างหาก');
  $('nav').innerHTML=btn('deep',t('深南','Deep South','ชายแดนใต้'))+['94','95','96','90','9011','91'].map(c=>btn(c,c==='9011'?t('合艾','Hat Yai','หาดใหญ่'):label(c))).join('')+btn('south',t('泰南全图','All South','ภาคใต้'))+'<select id="province" aria-label="'+t('选府','Province','จังหวัด')+'"><option value="">'+t('选择府','Province','เลือกจังหวัด')+'</option>'+keys(P).map(c=>'<option value="'+c+'" '+(c===p?'selected':'')+'>'+label(c)+'</option>').join('')+'</select>';
@@ -62,7 +65,7 @@ function render(){
  $('refs').innerHTML='<p>'+t('区划边界经简化。编号按当前名单排列。邻县按泰南底图共边计算，不表示公路可达。外部链接需要联网。','Simplified boundaries. Numbers follow the current list. Shared edges within the South do not imply road access. External links require internet.','แผนที่ลดรายละเอียดเส้นเขต หมายเลขตามรายชื่อ พื้นที่ติดกันในภาคใต้ไม่จำเป็นต้องมีถนนเชื่อม ลิงก์ภายนอกต้องใช้อินเทอร์เน็ต')+'</p>'+U.map((u,i)=>ext(u,['NSO 1.5','NSO 10.14','eSTAR','MOE','MOPH'][i])).join(' · ')+' · '+ext('https://documents1.worldbank.org/curated/en/099320012242134914/pdf/Implementation00Thailand000P170730.pdf#page=8','World Bank')+' · '+ext('https://osos.boi.go.th/download/BOI_PDF/BOI_A_Guide2568_TH.pdf#page=171','BOI');
  paint(ids,local?S:D);zoom(1)
 }
-document.onclick=e=>{let el=e.target.closest('[data-id],[data-l]');if(!el)return;if(el.dataset.l){L=el.dataset.l;render()}else go(el.dataset.id)};
+document.onclick=e=>{let el=e.target.closest('[data-id],[data-l]');if(!el)return;if(el.dataset.l){L=el.dataset.l;if(location.protocol!=='file:'){let url=new URL(location.href);url.searchParams.set('lang',L);history.replaceState(null,'',url)}render()}else go(el.dataset.id)};
 $('svg').onkeydown=e=>{if(['Enter',' '].includes(e.key)&&e.target.dataset.id){e.preventDefault();go(e.target.dataset.id)}};
 $('jump').onclick=()=>$('panel').scrollIntoView();$('plus').onclick=()=>zoom(scale+.75);$('minus').onclick=()=>zoom(scale-.75);$('reset').onclick=()=>zoom(1);
 onhashchange=()=>{code=location.hash.slice(1);render()};

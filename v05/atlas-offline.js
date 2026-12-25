@@ -1,5 +1,5 @@
-const cacheName='thai-atlas-v05-'+self.registration.scope+'-districts-3';
-const files=['index.html','episodes.js','bangkok.html'].map(p=>new URL(p,self.registration.scope).href);
+const cacheName='thai-atlas-v05-'+self.registration.scope+'-south-1';
+const files=['index.html','episodes.js','bangkok.html','south.html'].map(p=>new URL(p,self.registration.scope).href);
 self.oninstall=e=>e.waitUntil((async()=>{const c=await caches.open(cacheName);await c.addAll(files.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})());
 self.onactivate=e=>e.waitUntil(self.clients.claim());
 self.onmessage=e=>{if(e.data==='maps-ready')e.waitUntil((async()=>{const c=await caches.open(cacheName);e.ports[0].postMessage((await Promise.all(files.map(f=>c.match(f)))).every(Boolean))})())};

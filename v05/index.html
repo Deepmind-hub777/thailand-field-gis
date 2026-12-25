@@ -984,9 +984,17 @@ body:has(#course[open]){overflow:hidden}
       </div>
       <div id="languages-ui" role="group" aria-label="语言 / Language / ภาษา"><button id="zh-btn" lang="zh-CN" data-l="zh">中文</button><button id="lang" data-l="en" lang="en">English</button><button id="th-btn" data-l="th" lang="th">ไทย</button></div>
     </header>
-    <nav id="tabs"></nav><div id="thai-note" hidden>ฉบับภาษาไทยอยู่ระหว่างการตรวจทาน ชื่อสถาบันบางแห่งเป็นคำแปลหรือคำถอดเสียง โปรดตรวจสอบกับแหล่งต้นฉบับ</div>
+    <style>
+#tabs{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media(max-width:980px){#tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#southRoutes:not([hidden]){display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:9px 0}
+#southRoutes .city,.southCard .city{border:1px solid #a7c7be;padding:6px 12px;min-height:42px;border-radius:9px;background:#f1f8f5;font-size:14px;text-decoration:none}
+#southRoutes .direct,.southCard .direct{background:#12564c;color:white}
+#southRoutes a:focus-visible,.southCard a:focus-visible{outline:3px solid #bc6b20}
+main.sg-open #southRoutes{display:none!important}
+</style><nav id="tabs"></nav><div id="thai-note" hidden>ฉบับภาษาไทยอยู่ระหว่างการตรวจทาน ชื่อสถาบันบางแห่งเป็นคำแปลหรือคำถอดเสียง โปรดตรวจสอบกับแหล่งต้นฉบับ</div>
     <article id="sg" tabindex="-1" hidden></article><button hidden id="sg-return"></button>
-    <div id="scope-note"></div><div id="regions"></div>
+    <div id="scope-note"></div><div id="regions"></div><div id="southRoutes" hidden></div>
     <div id="filters" class="bar"></div>
     <div class="grid">
       <section id="map-panel" tabindex="-1">
@@ -1849,7 +1857,7 @@ function render() {
     .map((n, i) => btn(i===0?say3("教会与指标","Churches & data","คริสตจักรและข้อมูล"):n, "change(" + i + ")", !reading && i === tab))
     .join("");
   const inStory=storyRender();
-  $('tabs').insertAdjacentHTML('beforeend',cityLink()+btn(say3('四课实习','First days','ฝึก 4 คาบ'),'course()'));
+  $('tabs').insertAdjacentHTML('beforeend',cityLink()+southLink('south',say3('泰南地图','South map','แผนที่ภาคใต้'),true)+btn(say3('四课实习','First days','ฝึก 4 คาบ'),'course()'));
   $('backClass').textContent=say3('← 回到实习','← Resume lesson','← กลับไปฝึก');
   if(inStory)return;
 
@@ -1957,7 +1965,7 @@ function draw(events) {
                       ? "#bed6ba"
                       : "#f9f6e8";
         return (
-          '<path '+(r[0]==='TH-10'&&tab!==3?'role="link" tabindex="0" aria-label="'+say3('进入曼谷 50 区','Open 50 Bangkok districts','เปิดแผนที่กรุงเทพฯ 50 เขต')+'" ':'')+'data-id="' +
+          '<path '+(isSouth(r[0])&&tab!==3?'role="button" tabindex="0" aria-label="'+name(r)+'" aria-pressed="'+(prov===r[0])+'" ':r[0]==='TH-10'&&tab!==3?'role="link" tabindex="0" aria-label="'+say3('进入曼谷 50 区','Open 50 Bangkok districts','เปิดแผนที่กรุงเทพฯ 50 เขต')+'" ':'')+'data-id="' +
           r[0] +
           '" d="' +
           paths[r[0]] +
@@ -2342,6 +2350,21 @@ function linkedEvents(){
 }
 const lessons={"zh": ["初到泰国 · 四课实习", "给初到泰国的宣教士和家人。先练习求助、倾听和守约。每课 45 分钟。可以两人轮换角色，也可以独自说出答案再对照示范。", "安顿下来", "今晚谁能接我的电话？", "抵达曼谷第三天，孩子累得一直哭。明天有人邀你全天探访，你连回住处的路都不熟。若独自来泰，把情境换成自己连续两晚没睡好。", "今晚先处理哪件事？", "先答应全天行程，明早再看家里能不能撑住。|这样到明早才知道谁能出门，接待者也很难调整。今晚就说清楚你能承担的部分。", "跟家人或同伴商量，约好求助对象、返程和休息时间，再回复邀请。|你照顾了同行的人，也让接待者有时间调整。再想一步，第一位联系人没接电话怎么办？", "把行程都取消，等适应以后再跟团队联系。|可以休息。也可以先跟一位当地同工约定下次联络的时间，免得独自扛着。", "纸上画三格。第一格写住处的泰文地标和离线返程办法，第二格留两个经本人同意的联络方式，第三格圈出明天的休息时段。纸卡自己保管，不交给老师。", "一人扮演邀请你的同工，一人用半分钟说出近况、一个限度和可以做到的事。对方追问“只来半天呢？”换角色再试。", "谢谢你想到我们。孩子这两晚没睡好，明天我们需要休息。周五可不可以请你陪我们走一次从车站回家的路？", "慢一点也可以。读马可福音 6:31，和同伴说一件这周需要放下的安排。", "我的离线返程卡|能在断网时指出回家办法|能说出求助备选和下一次联络时间", "找一位熟悉本区的人陪走一次。晚上用十分钟问家人或自己，今天最费力的是什么，明天需要什么帮助？", "走进教会", "第一次见牧者，先听什么？", "主日后，你第一次和本地教会的负责人见面。你会教中文，对方提了一句“这附近孩子不少”。差派教会正在等你汇报计划。", "你怎么接这句话？", "马上决定周六开班，请教会帮忙找场地。|你已经替对方定了事。先确认教会有没有这个需要，谁负责判断。", "问需要多少教材，回去就替他们募款。|这会把一次闲谈变成资源承诺。先听教会已经在做什么。", "请对方介绍孩子和家长已有的活动，再问自己能否先旁听一次。|下一步还要问清谁能批准旁听，以及哪些事情暂时不要做。", "读哥林多前书 12:21。用一句话介绍自己、差派关系和学习目的。接着问两个开放问题，给对方完整回答的时间。", "搭档扮演牧者，回答“周六大家都很忙”。你先复述，再请他纠正。最后约一个对方可以拒绝的小行动。交换角色。", "我听到的是，老师们周六已经很忙了。我理解得对吗？如果方便，我能否先来帮忙收椅子，看一次现有的安排？", "向差派教会汇报时，把“对方说了什么”和“我想尝试什么”分开。对话不等于授权。", "一张合作便签|能复述对方的一项优先事项，并邀请纠正|写清谁确认、做什么、何时再联系", "这周约一位本地同工听他讲教会的故事。离开前问，有什么是新人最容易误会的？", "认识邻舍", "说完你好，怎样听下去？", "你在住所附近的小店第二次遇见同一位邻居。你听懂了问候，后面一句没听清。对方手上还拎着东西。", "怎样让谈话继续得自然？", "先问方便聊吗。听不懂就请对方放慢，对方赶时间便道别。|给对方选择，也让自己有机会真正听懂一句。试着把听到的地名再说一遍。", "笑着点头，再问他信什么宗教。|没听懂就换话题，容易错过对方刚说的事。先弄明白上一句。", "请他当场纠正你整段泰语自我介绍。|对方可能正在赶路。先问是否方便，愿意帮忙也只练一句。", "两人轮流练下面四句泰语。斜线两边按自己的说话习惯选一种。每次只说一句，停下来等回应。", "邻居第一轮说“现在不方便”，第二轮答应，却说得很快。各练一次礼貌收尾和请求重复。独练时把两种结尾都说出来。", "先问现在方便吗。对方若愿意，再问附近哪里能买到早餐。听到答案后复述店名，感谢对方就可以结束。", "读雅各书 1:19。写下你确实听见的一件事，再写一个还需要请教的问题。不要根据服饰、语言或住区猜测个人信仰。", "一次一分钟的对话|能问候、请求放慢并感谢|对方不方便时，能不追问就自然道别", "在方便的时候向邻舍请教一个日常问题。回来只记一句新学会的泰语，不记录对方身份或照片。", "一起服事", "第一份代祷信，可以写什么？", "第一次帮忙结束，有人把孩子们的合照发到同工群。差派教会希望明天收到带照片的近况。当地伙伴还没有确认哪些内容可以公开。", "今晚发什么？", "把照片里的脸遮住，再配上校名和事工地点。|校名、地点与背景放在一起，仍可能认出孩子和家庭。先不发照片。", "用第一人称讲自己的学习和代祷需要，不发他人的照片、姓名和行程。|可以把同一段话先读给本地伙伴听。若以后涉及别人，须另行确认用途、受众和同意。", "转到人数很少的祷告群，请大家别外传。|原群收到照片不代表允许转发。收件人减少也没有改变用途。", "读腓立比书 2:3–4。搭档扮演差派教会联系人，追问“能不能给个具体见证？”练习在表达感谢的同时说明边界。", "写三句话，分别说我学到了什么、下一步先向谁确认、请为我哪件事祷告。把原稿再读一次，删去能拼出别人身份的细节。", "这周我学到，先听完对方的安排很重要。下周我会再向本地负责人确认可以帮忙的时段。请为我有耐心学语言、守住约定祷告。", "跟伙伴约好第 30 天复盘。各说一件继续做、一件暂停做的事，也给家人和当地伙伴留出表达不同意见的机会。", "一份三句代祷信和一个复盘日期|不靠他人的隐私也能真实分享|下一步有本地确认人、范围和复盘时间", "先请当地伙伴看草稿。没有明确许可就不转发他人的内容。请同伴在约定日期问你，这个月哪次倾听改变了你的想法？"], "en": ["First days in Thailand", "For missionaries and families arriving in Thailand. Practise asking for help, listening and keeping a promise. Allow 45 minutes per lesson. Work in pairs or say your answer aloud before reading the example.", "Settle in", "Who could I call tonight?", "It is your third day in Bangkok. Your exhausted child keeps crying. You have been invited on a full day of visits tomorrow and you still struggle to find your way home. Coming alone? Imagine you have barely slept for two nights.", "What needs attention tonight?", "Accept the invitation and decide in the morning if everyone can manage.|That gives your hosts very little notice. Tell them tonight what you can manage.", "Agree on a contact, a way home and a time to rest with your household or teammate. Then reply.|That gives everyone time to adjust. Now think about what you would do if the first person did not answer.", "Cancel everything and wait until you feel settled to contact the team.|Take the rest you need. Arrange a check-in now so you do not have to handle everything alone.", "Divide a piece of paper in three. Add a landmark near home in Thai and a route that works offline, two contacts who have agreed to help, and a block of rest tomorrow. Keep the card private.", "One partner invites the other on a visit. Take 30 seconds to explain one need, one limit and one thing you can do. Your partner asks about half a day. Switch roles.", "Thanks for including us. Our little one has had two bad nights. We need tomorrow to rest. Could you walk us home from the station on Friday so we can learn the route?", "Read Mark 6:31. Tell your partner one thing you can take off the calendar this week.", "My offline return plan|I can explain how to get home without a signal.|I have a backup contact and a time to check in.", "Walk the route with someone who knows the area. Tonight, spend ten minutes asking what was hardest today and what help would make tomorrow easier.", "Local church", "What do I ask a pastor first?", "After worship a church leader mentions the many children nearby. You teach Chinese and your sending church is waiting for a plan.", "How would you respond?", "Set a Saturday start date and ask the church for a room.|You have made a decision for your hosts. Find out whether they want classes and who decides.", "Ask how many books to buy and offer to raise funds.|A passing remark has become a commitment. Find out what the church already does.", "Ask what families already take part in and whether you could observe once.|Find out who can approve a visit and what you should leave to the local team.", "Read 1 Corinthians 12:21. In one sentence introduce yourself, who sent you and what you hope to learn. Ask two open questions and allow a full answer.", "The pastor says Saturdays are already busy. Reflect back what you heard. Invite correction and suggest a small step the pastor can decline. Swap roles.", "It sounds as if the teachers already have full Saturdays. Have I got that right? If it helps, could I stack chairs one day and see how things work?", "In a report home, separate what the other person said from what you would like to try. A conversation does not give you permission to begin.", "A partnership note|I can name one local priority and invite correction.|I can say who will confirm what and when we will speak again.", "Ask a local colleague to tell you the church’s story. Before you leave, ask what newcomers often misunderstand.", "Neighbours", "What comes after hello?", "You meet a neighbour again at a little shop. You catch the greeting and lose the next sentence. Your neighbour has both hands full.", "What leaves room for a real conversation?", "Check whether it is a good time. Ask them to slow down or say goodbye if they are busy.|Give them a choice. If they have time, try repeating one place name you heard.", "Nod and ask about their religion.|Changing the subject can cost you what the other person just offered. Ask about the last sentence.", "Ask for corrections to your whole introduction in Thai.|They may be rushing. Ask first and practise just one line if they have time.", "Practise the four Thai phrases below in turns. Choose the polite ending you use. Say one line and wait for an answer.", "In round one your neighbour is busy. In round two they are happy to chat but speak quickly. Practise ending kindly and asking for a repeat. Try both endings if you are alone.", "Ask whether they have a moment. If they do, ask where to buy breakfast nearby. Repeat the shop name and thank them.", "Read James 1:19. Write one thing you actually heard and one question still open. Clothing, language and location cannot tell you a person’s faith.", "A one-minute exchange|I can greet, ask for slower speech and thank someone.|I can end politely without pressing for time.", "Ask one everyday question when a neighbour is free. Take home one new Thai phrase. Leave names and photos out of your notes.", "Serve together", "What can I put in a prayer letter?", "After your first day helping, someone posts a group photo of children in the team chat. Your sending church would love a picture tomorrow. Your local partner has not cleared anything for sharing.", "What would you send tonight?", "Blur the faces but include the school and location.|Details in the background and the school name may still identify families. Leave the image out.", "Write about your own learning and prayer needs. Leave out other people’s images, names and schedules.|Read it back to your local partner. Sharing anyone else’s story later requires a separate conversation about purpose, audience and consent.", "Forward the photo to a small prayer group asking them to keep it private.|The original post did not grant permission to forward it. The audience has changed.", "Read Philippians 2:3–4. Your partner represents the sending church and asks for a specific testimony. Practise expressing thanks while explaining a limit.", "Write three sentences. What did I learn? Who will I check with next? What prayer would help me? Remove details that could identify someone when put together.", "This week I learnt to hear the whole plan before offering help. I will ask our local lead which shifts would help next week. Please pray for patience as I learn Thai and keep my commitments.", "Set a day-30 review. Name one thing to continue and one to pause. Let family members and local colleagues disagree freely.", "Three sentences and a review date|I can share honestly without disclosing private details.|My next step names a local decision maker, a limit and a review date.", "Ask your local partner to read the draft. Keep others’ material private unless cleared. At your review, ask which conversation changed your mind."], "th": ["ก้าวแรกในไทย · ฝึกปฏิบัติ 4 คาบ", "สำหรับมิชชันนารีและครอบครัวที่เพิ่งมาถึงไทย ฝึกขอความช่วยเหลือ ฟัง และรักษาคำพูด คาบละ 45 นาที สลับบทบาทกับเพื่อน หรือพูดคำตอบออกมาก่อนอ่านตัวอย่าง", "ตั้งหลัก", "คืนนี้จะโทรหาใครได้บ้าง", "เพิ่งถึงกรุงเทพฯ ได้สามวัน ลูกงอแงเพราะเหนื่อย พรุ่งนี้มีคนชวนออกเยี่ยมเยียนทั้งวัน แต่คุณยังจำทางกลับบ้านไม่ได้ ถ้ามาคนเดียว ลองนึกว่าคุณนอนไม่พอมาสองคืน", "คืนนี้ควรทำอะไรก่อน", "รับปากไว้ก่อน พรุ่งนี้ค่อยดูว่าทุกคนไหวไหม|เจ้าภาพอาจปรับแผนไม่ทัน ลองบอกตั้งแต่คืนนี้ว่าคุณทำอะไรได้บ้าง", "คุยกับคนในบ้านหรือเพื่อนร่วมทีมเรื่องคนที่ติดต่อได้ ทางกลับบ้าน และเวลาพัก แล้วค่อยตอบ|ทุกคนมีเวลาปรับตัว ลองคิดต่อว่าถ้าคนแรกไม่รับสายจะทำอย่างไร", "ยกเลิกทุกอย่าง รอให้ปรับตัวได้ก่อนค่อยติดต่อทีม|พักได้ตามที่จำเป็น แต่อย่าลืมนัดเวลาคุยกับเพื่อนร่วมทีม จะได้ไม่ต้องรับมือคนเดียว", "แบ่งกระดาษเป็นสามช่อง จดจุดสังเกตใกล้บ้านเป็นภาษาไทยและเส้นทางที่ไม่ต้องใช้อินเทอร์เน็ต ช่องถัดไปใส่วิธีติดต่อคนสองคนที่ตกลงช่วย ช่องสุดท้ายวงเวลาพักพรุ่งนี้ เก็บไว้เองไม่ต้องส่งครู", "คนหนึ่งชวนออกเยี่ยม อีกคนใช้ครึ่งนาทีเล่าความจำเป็น ข้อจำกัด และสิ่งที่ทำได้ ลองถามต่อว่าครึ่งวันไหวไหม แล้วสลับบทบาท", "ขอบคุณที่ชวนนะคะ ลูกนอนไม่ค่อยหลับมาสองคืนแล้ว พรุ่งนี้ขอพักก่อน วันศุกร์ช่วยพาเราเดินจากสถานีกลับบ้านสักครั้งได้ไหมคะ", "อ่านมาระโก 6:31 แล้วบอกเพื่อนว่าสัปดาห์นี้จะลดภาระอะไรลงสักอย่าง", "บัตรกลับบ้านเมื่อไม่มีเน็ต|บอกทางกลับบ้านได้โดยไม่ใช้เน็ต|มีคนสำรองและเวลานัดคุยครั้งต่อไป", "ลองเดินเส้นทางจริงกับคนที่รู้จักย่านนี้ เย็นนี้ใช้เวลาสิบนาทีถามกันว่าวันนี้อะไรยากที่สุด และพรุ่งนี้อยากให้ช่วยอะไร", "คริสตจักร", "พบศิษยาภิบาลครั้งแรก ฟังเรื่องอะไรก่อนดี", "หลังนมัสการ ผู้นำคริสตจักรพูดขึ้นว่าแถวนี้มีเด็กเยอะ คุณสอนภาษาจีนได้ และคริสตจักรผู้ส่งกำลังรอแผนงานอยู่", "จะตอบอย่างไรดี", "กำหนดเปิดสอนวันเสาร์แล้วขอใช้ห้อง|เราตัดสินใจแทนเจ้าบ้านไปแล้ว ลองถามก่อนว่าต้องการชั้นเรียนไหมและใครเป็นผู้ตัดสินใจ", "ถามจำนวนหนังสือแล้วเสนอระดมทุน|คำพูดระหว่างสนทนากลายเป็นข้อผูกมัด ลองฟังสิ่งที่คริสตจักรทำอยู่ก่อน", "ถามว่าครอบครัวในย่านนี้ร่วมกิจกรรมอะไรอยู่แล้ว และขอไปสังเกตสักครั้ง|ถามต่อว่าใครอนุญาตได้ และมีอะไรที่ควรให้ทีมท้องถิ่นทำเอง", "อ่าน 1 โครินธ์ 12:21 แนะนำตัวสั้น ๆ ว่าใครส่งมาและอยากเรียนรู้อะไร ถามคำถามปลายเปิดสองข้อแล้วฟังให้จบ", "ให้เพื่อนเล่นเป็นศิษยาภิบาลที่บอกว่าวันเสาร์ทุกคนยุ่ง ลองทวนสิ่งที่ได้ยิน เปิดโอกาสให้แก้ แล้วเสนองานเล็ก ๆ ที่เขาปฏิเสธได้ จากนั้นสลับกัน", "ฟังดูเหมือนวันเสาร์คุณครูมีงานเต็มมืออยู่แล้ว เข้าใจถูกไหมคะ ถ้าสะดวก ขอไปช่วยเก็บเก้าอี้แล้วดูว่าเขาทำงานกันอย่างไรสักครั้งได้ไหมคะ", "เมื่อรายงานกลับ แยกสิ่งที่เขาพูดออกจากสิ่งที่เราอยากลอง การพูดคุยยังไม่ใช่การอนุญาตให้เริ่มงาน", "บันทึกการร่วมงาน|ทวนสิ่งสำคัญของเจ้าบ้านและให้เขาแก้ได้|บอกได้ว่าใครจะยืนยันเรื่องอะไรและคุยกันอีกเมื่อไร", "ลองฟังเพื่อนร่วมงานในพื้นที่เล่าประวัติคริสตจักร ก่อนลาถามว่าคนมาใหม่มักเข้าใจอะไรผิด", "เพื่อนบ้าน", "ทักแล้วจะฟังต่ออย่างไร", "เจอเพื่อนบ้านเป็นครั้งที่สองที่ร้านใกล้บ้าน ฟังคำทักทายออกแต่ประโยคต่อไปฟังไม่ทัน เขากำลังหิ้วของเต็มมือ", "จะคุยกันอย่างเป็นธรรมชาติได้อย่างไร", "ถามว่าสะดวกไหม ถ้าฟังไม่ทันขอให้พูดช้าลง ถ้าเขารีบก็บอกลา|ให้เขาเลือก ถ้ามีเวลา ลองทวนชื่อสถานที่ที่ได้ยินสักชื่อ", "ยิ้มพยักหน้าแล้วถามว่าเขานับถือศาสนาอะไร|อาจพลาดสิ่งที่เขาเพิ่งเล่า ลองถามประโยคเมื่อกี้ก่อน", "ขอให้ช่วยแก้บทแนะนำตัวทั้งหมด|เขาอาจกำลังรีบ ลองถามก่อน ถ้าเขาว่างให้ฝึกแค่ประโยคเดียว", "ผลัดกันฝึกสี่ประโยคด้านล่าง เลือกคำลงท้ายที่ใช้ตามปกติ พูดทีละประโยคแล้วรออีกฝ่ายตอบ", "รอบแรกเพื่อนบ้านไม่ว่าง รอบที่สองเขาคุยได้แต่พูดเร็ว ลองทั้งการขอตัวกลับและการขอให้พูดซ้ำ ถ้าฝึกคนเดียวให้พูดทั้งสองแบบ", "ลองถามว่าสะดวกคุยไหม ถ้าเขาว่าง ถามว่าแถวนี้ซื้ออาหารเช้าที่ไหนได้บ้าง ทวนชื่อร้านแล้วขอบคุณ", "อ่านยากอบ 1:19 จดสิ่งที่ได้ยินจริงหนึ่งอย่างกับสิ่งที่ยังอยากถามอีกหนึ่งข้อ อย่าเดาความเชื่อจากเสื้อผ้า ภาษาหรือย่านที่อยู่", "บทสนทนาหนึ่งนาที|ทักทาย ขอให้พูดช้าลง และขอบคุณได้|บอกลาได้อย่างสุภาพเมื่ออีกฝ่ายไม่สะดวก", "เมื่อเพื่อนบ้านสะดวก ลองถามเรื่องใกล้ตัวหนึ่งข้อ เก็บกลับมาแค่ประโยคภาษาไทยที่ได้เรียนรู้ ไม่จดชื่อหรือถ่ายรูปคน", "รับใช้ร่วมกัน", "จดหมายขอคำอธิษฐานฉบับแรก เขียนอะไรได้บ้าง", "หลังไปช่วยงานครั้งแรก มีคนส่งรูปหมู่เด็ก ๆ ในกลุ่มทีมงาน คริสตจักรผู้ส่งอยากได้ข่าวพร้อมรูปพรุ่งนี้ แต่เจ้าบ้านยังไม่ได้บอกว่าเผยแพร่อะไรได้บ้าง", "คืนนี้จะส่งอะไร", "ปิดหน้าเด็กแต่ใส่ชื่อโรงเรียนและสถานที่|ชื่อโรงเรียนกับฉากหลังอาจทำให้รู้ว่าเป็นครอบครัวไหน เก็บรูปไว้ก่อน", "เล่าสิ่งที่ตัวเองได้เรียนรู้และขอคำอธิษฐาน งดรูป ชื่อ และตารางเดินทางของผู้อื่น|ลองอ่านให้เพื่อนร่วมงานในพื้นที่ฟัง หากจะเล่าเรื่องคนอื่นให้ตกลงเรื่องวัตถุประสงค์ ผู้รับ และการยินยอมก่อน", "ส่งเฉพาะกลุ่มอธิษฐานเล็ก ๆ แล้วกำชับว่าอย่าส่งต่อ|การได้รับรูปในกลุ่มเดิมไม่ได้แปลว่าได้รับอนุญาตให้ส่งต่อ", "อ่านฟีลิปปี 2:3–4 ให้เพื่อนรับบทคริสตจักรผู้ส่งที่ขอคำพยานเจาะจง ฝึกขอบคุณพร้อมอธิบายขอบเขต", "เขียนสามประโยคว่าได้เรียนรู้อะไร จะถามยืนยันกับใคร และอยากให้ช่วยอธิษฐานเรื่องอะไร อ่านซ้ำแล้วตัดรายละเอียดที่เมื่อนำมารวมกันอาจระบุตัวคนได้", "สัปดาห์นี้ได้เรียนรู้ว่าควรฟังแผนให้จบก่อนเสนอตัวช่วย สัปดาห์หน้าจะถามผู้นำในพื้นที่ว่าช่วงไหนต้องการคนช่วย ขออธิษฐานให้มีความอดทนในการเรียนภาษาและรักษาคำพูด", "นัดทบทวนในวันที่สามสิบ บอกสิ่งที่จะทำต่อและสิ่งที่จะพักอย่างละหนึ่งข้อ ให้ครอบครัวและทีมในพื้นที่แสดงความเห็นต่างได้", "จดหมายสามประโยคและวันนัดทบทวน|เล่าได้อย่างจริงใจโดยไม่เปิดเผยเรื่องส่วนตัวผู้อื่น|มีผู้ยืนยันในพื้นที่ มีขอบเขตและเวลาทบทวน", "ให้เจ้าบ้านอ่านร่างก่อน ถ้ายังไม่ได้รับอนุญาตชัดเจนอย่าส่งเรื่องของคนอื่น นัดถามกันว่าเดือนนี้บทสนทนาไหนทำให้เราเปลี่ยนใจ"]};
 const field={i:0,picks:[-1,-1,-1,-1],done:[0,0,0,0],returning:false};
+function isSouth(id){return !!by(id)&&regCode(id)==='5'}
+function southLink(target,label,top=false){
+ const back=top?'national':reg===3?'region':'national';
+ const sel=!top&&isSouth(prov)?'&amp;origin='+prov:'';
+ const href='south.html?lang='+say3('zh','en','th')+'&amp;from='+back+sel+'&amp;view='+(top?0:tab)+'&amp;metric='+metric+'#'+target;
+ return '<a class="city'+(/^\d{2}$/.test(target)?' direct':'')+'" href="'+href+'">'+label+' ↗</a>'
+}
+function southEntry(){
+ return isSouth(prov)?southLink(prov.slice(3),say3('进入'+name(by(prov))+'府县图',name(by(prov))+' districts','แผนที่อำเภอใน'+name(by(prov)))):''
+}
+function southRoutes(){
+ const bar=$('southRoutes');
+ bar.hidden=!(reg===3||reg===-1||isSouth(prov));
+ bar.innerHTML=bar.hidden?'':southEntry()+southLink('south',say3('泰南 14 府','South · 14 provinces','ภาคใต้ 14 จังหวัด'))+southLink('deep',say3('深南 · 三府四县','Deep South · 3 + 4','ชายแดนใต้ 3 จังหวัด 4 อำเภอ'))+southLink('9011',say3('合艾','Hat Yai','หาดใหญ่'))
+}
 function openBangkok(){location.assign('bangkok.html?lang='+say3('zh','en','th'))}
 function cityLink(){return '<a class="city" href="bangkok.html?lang='+say3('zh','en','th')+'">'+say3('曼谷 50 区','Bangkok · 50','กรุงเทพฯ 50 เขต')+' ↗</a>'}
 function courseLink(){return btn(say3('初到泰国 · 四课实习','First days · 4 lessons','ก้าวแรก · 4 คาบ'),'course()')}
@@ -2717,9 +2740,11 @@ if(!location.hash||location.hash==="#languages"){tab=3;reg=0;}
 window.addEventListener("hashchange",()=>{if(location.hash==="#languages"){change(3);window.scrollTo(0,0);}});
 
 function paintContent() {
+  southRoutes();
+  const entry=isSouth(prov)?'<div class="southCard">'+southEntry()+'</div>':"";
   if (tab === 4) {
     draw([]);
-    $("aside").innerHTML = compareContent();
+    $("aside").innerHTML = entry+compareContent();
     return;
   }
   let a = group(),
@@ -2981,7 +3006,7 @@ function paintContent() {
         );
       }
   }
-  $("aside").innerHTML = (tab===1?card(small(say3("在地图上查看","View on map","ดูบนแผนที่"))+'<div class="bar">'+[8,9,10,11].map(k=>btn(mt(k),'switchMetric('+k+')')).join('')+'</div>')+publicServicesReview():tab===2?historicalReadingReview():tab===3?regionalPilot():"") + html;
+  $("aside").innerHTML = entry+(tab===1?card(small(say3("在地图上查看","View on map","ดูบนแผนที่"))+'<div class="bar">'+[8,9,10,11].map(k=>btn(mt(k),'switchMetric('+k+')')).join('')+'</div>')+publicServicesReview():tab===2?historicalReadingReview():tab===3?regionalPilot():"") + html;
 }
 function footer() {
   $("foot").innerHTML =
@@ -3014,14 +3039,20 @@ $("languages-ui").onclick = e => {
   }
   render();
 };
-$("map").onkeydown=e=>{if(e.target.matches('path[data-id="TH-10"][role="link"]')&&['Enter',' '].includes(e.key)){e.preventDefault();openBangkok()}};
+function repeatSouth(id){
+ if(!isSouth(id)||id!==prov||tab===3)return false;
+ const a=$('southRoutes').querySelector('a.direct');
+ if(!a)return false;
+ location.assign(a.href);return true
+}
+$("map").onkeydown=e=>{const id=e.target.dataset.id;if(isSouth(id)&&tab!==3&&['Enter',' '].includes(e.key)){e.preventDefault();if(!repeatSouth(id)){choose(id,false);$("map").querySelector('path[data-id="'+id+'"]')?.focus({preventScroll:true})}return}if(e.target.matches('path[data-id="TH-10"][role="link"]')&&['Enter',' '].includes(e.key)){e.preventDefault();openBangkok()}};
 $("map").onclick = (e) => {
   if (moved) return;
   let z = e.target.closest("[data-zone]"),
     g = e.target.closest("[data-id]");
   if (z) scope(+z.dataset.zone);
   else if(g?.dataset.id==='TH-10'&&tab!==3&&(g.matches('path')||tab===0||tab===4))openBangkok();
-  else if (g) choose(g.dataset.id,tab!==3);
+  else if (g&&!repeatSouth(g.dataset.id)) choose(g.dataset.id,tab!==3);
 };
 $("plus").onclick = () => {
   zoom = Math.min(5, zoom * 1.45);
@@ -3375,6 +3406,12 @@ if(location.hash==="#institutions"){reading=false;tab=1;reg=-1;prov="";den=2;cat
 if(location.hash==="#indicators"){reading=false;tab=0;reg=-1;
  const place=new URLSearchParams(location.search).get('place');
  if(by(place)){prov=place;reg=officialIndex(place)}
+ const back=new URLSearchParams(location.search);
+ if(back.get('return')==='south'){
+   reg=back.get('scope')==='region'?3:-1;
+   const v=Number(back.get('view'));if([0,1,2,4].includes(v))tab=v;
+   const m=Number(back.get('metric'));if(back.has('metric')&&publicMetrics[m])metric=m;
+ }
 }
 if(location.hash==="#orientation"){reading=false;tab=0;reg=-1;course(new URLSearchParams(location.search).get('lesson')==='2'?1:0)}
 window.addEventListener("hashchange",()=>{fullText=false;storyHash();if(location.hash==="#institutions"){reg=-1;prov="";change(1);return}render();if(location.hash==='#orientation')course()});
@@ -3387,7 +3424,7 @@ render();
    el.dataset.state=state;
    const words={
     wait:['正在保存离线地图…','Saving maps offline…','กำลังบันทึกแผนที่ออฟไลน์…'],
-    ready:['✓ 曼谷地图已可离线打开','✓ Bangkok map ready offline','✓ เปิดแผนที่กรุงเทพฯ แบบออฟไลน์ได้แล้ว'],
+    ready:['✓ 全国、曼谷与泰南地图已可离线打开','✓ National, Bangkok and southern maps ready offline','✓ เปิดแผนที่ประเทศ กรุงเทพฯ และภาคใต้แบบออฟไลน์ได้แล้ว'],
     file:['本地离线地图','Offline file','ไฟล์แผนที่ออฟไลน์'],
     fail:['尚未离线保存，请联网重试或保存本页。','Not saved offline. Reconnect or save this page.','ยังไม่ได้บันทึกออฟไลน์ โปรดเชื่อมต่อแล้วลองใหม่หรือบันทึกหน้านี้']
    };

@@ -1,0 +1,78 @@
+id,zh,en,th,nsoReg2020,districts,subdistricts,shapes,status
+TH-10,曼谷,Bangkok,กรุงเทพมหานคร,1,50,180,169,reference
+TH-11,北榄,Samut Prakan,สมุทรปราการ,2,6,50,50,unassessed
+TH-12,暖武里,Nonthaburi,นนทบุรี,2,6,52,52,unassessed
+TH-13,巴吞他尼,Pathum Thani,ปทุมธานี,2,7,60,60,unassessed
+TH-14,大城,Phra Nakhon Si Ayutthaya,พระนครศรีอยุธยา,2,16,209,209,unassessed
+TH-15,红统,Ang Thong,อ่างทอง,2,7,73,73,unassessed
+TH-16,华富里,Lopburi,ลพบุรี,2,11,124,124,unassessed
+TH-17,信武里,Sing Buri,สิงห์บุรี,2,6,43,43,unassessed
+TH-18,猜纳,Chai Nat,ชัยนาท,2,8,53,53,unassessed
+TH-19,北标,Sara Buri,สระบุรี,2,13,111,111,unassessed
+TH-20,春武里,Chon Buri,ชลบุรี,2,11,92,92,unassessed
+TH-21,罗勇,Rayong,ระยอง,2,8,58,58,unassessed
+TH-22,尖竹汶,Chanthaburi,จันทบุรี,2,10,76,76,unassessed
+TH-23,达叻,Trat,ตราด,2,7,38,38,unassessed
+TH-24,北柳,Chachoengsao,ฉะเชิงเทรา,2,11,93,93,unassessed
+TH-25,巴真武里,Prachin Buri,ปราจีนบุรี,2,7,65,65,unassessed
+TH-26,那空那育,Nakhon Nayok,นครนายก,2,4,41,41,unassessed
+TH-27,沙缴,Sa Kaeo,สระแก้ว,2,9,59,59,unassessed
+TH-30,呵叻,Nakhon Ratchasima,นครราชสีมา,4,32,289,289,unassessed
+TH-31,武里南,Buri Ram,บุรีรัมย์,4,23,189,189,unassessed
+TH-32,素林,Surin,สุรินทร์,4,17,159,159,unassessed
+TH-33,四色菊,Si Sa Ket,ศรีสะเกษ,4,22,206,206,unassessed
+TH-34,乌汶,Ubon Ratchathani,อุบลราชธานี,4,25,219,219,unassessed
+TH-35,益梭通,Yasothon,ยโสธร,4,9,79,79,unassessed
+TH-36,猜也蓬,Chaiyaphum,ชัยภูมิ,4,16,124,124,unassessed
+TH-37,安纳乍能,Amnat Charoen,อำนาจเจริญ,4,7,56,56,unassessed
+TH-38,汶干,Bueng Kan,บึงกาฬ,4,8,53,53,unassessed
+TH-39,廊磨喃蒲,Nong Bua Lamphu,หนองบัวลำภู,4,6,59,59,unassessed
+TH-40,孔敬,Khon Kaen,ขอนแก่น,4,26,199,199,unassessed
+TH-41,乌隆,Udon Thani,อุดรธานี,4,20,156,156,unassessed
+TH-42,黎府,Loei,เลย,4,14,90,90,unassessed
+TH-43,廊开,Nong Khai,หนองคาย,4,9,62,62,unassessed
+TH-44,玛哈沙拉堪,Maha Sarakham,มหาสารคาม,4,13,133,133,unassessed
+TH-45,黎逸,Roi Et,ร้อยเอ็ด,4,20,193,193,unassessed
+TH-46,加拉信,Kalasin,กาฬสินธุ์,4,18,135,135,unassessed
+TH-47,色军,Sakon Nakhon,สกลนคร,4,18,125,125,unassessed
+TH-48,那空拍侬,Nakhon Phanom,นครพนม,4,12,99,99,unassessed
+TH-49,莫拉限,Mukdahan,มุกดาหาร,4,7,53,53,unassessed
+TH-50,清迈,Chiang Mai,เชียงใหม่,3,25,204,204,unassessed
+TH-51,南奔,Lamphun,ลำพูน,3,8,51,51,unassessed
+TH-52,南邦,Lampang,ลำปาง,3,13,100,100,unassessed
+TH-53,程逸,Uttaradit,อุตรดิตถ์,3,9,67,67,unassessed
+TH-54,帕府,Phrae,แพร่,3,8,78,78,unassessed
+TH-55,难府,Nan,น่าน,3,15,99,99,unassessed
+TH-56,帕尧,Phayao,พะเยา,3,9,68,68,unassessed
+TH-57,清莱,Chiang Rai,เชียงราย,3,18,124,124,unassessed
+TH-58,夜丰颂,Mae Hong Son,แม่ฮ่องสอน,3,7,45,45,unassessed
+TH-60,那空沙旺,Nakhon Sawan,นครสวรรค์,3,15,130,130,unassessed
+TH-61,乌泰他尼,Uthai Thani,อุทัยธานี,3,8,70,70,unassessed
+TH-62,甘烹碧,Kamphaeng Phet,กำแพงเพชร,3,11,78,78,unassessed
+TH-63,达府,Tak,ตาก,3,9,63,63,unassessed
+TH-64,素可泰,Sukhothai,สุโขทัย,3,9,86,86,unassessed
+TH-65,彭世洛,Phitsanulok,พิษณุโลก,3,9,93,93,unassessed
+TH-66,披集,Phichit,พิจิตร,3,12,89,89,unassessed
+TH-67,碧差汶,Phetchabun,เพชรบูรณ์,3,11,117,117,unassessed
+TH-70,叻丕,Ratchaburi,ราชบุรี,2,10,104,104,unassessed
+TH-71,北碧,Kanchanaburi,กาญจนบุรี,2,13,98,98,unassessed
+TH-72,素攀武里,Suphanburi,สุพรรณบุรี,2,10,110,110,unassessed
+TH-73,佛统,Nakhon Pathom,นครปฐม,2,7,106,106,unassessed
+TH-74,龙仔厝,Samut Sakhon,สมุทรสาคร,2,3,40,40,unassessed
+TH-75,夜功,Samut Songkhram,สมุทรสงคราม,2,3,36,36,unassessed
+TH-76,碧武里,Phetchaburi,เพชรบุรี,2,8,93,93,unassessed
+TH-77,巴蜀,Prachuap Khiri Khan,ประจวบคีรีขันธ์,2,8,48,48,unassessed
+TH-80,洛坤,Nakhon Si Thammarat,นครศรีธรรมราช,5,23,170,170,unassessed
+TH-81,甲米,Krabi,กระบี่,5,8,53,53,unassessed
+TH-82,攀牙,Phang Nga,พังงา,5,8,48,48,unassessed
+TH-83,普吉,Phuket,ภูเก็ต,5,3,17,17,unassessed
+TH-84,素叻他尼,Surat Thani,สุราษฎร์ธานี,5,19,131,131,unassessed
+TH-85,拉廊,Ranong,ระนอง,5,5,30,30,unassessed
+TH-86,春蓬,Chumphon,ชุมพร,5,8,70,70,unassessed
+TH-90,宋卡,Songkhla,สงขลา,5,16,127,127,unassessed
+TH-91,沙敦,Satun,สตูล,5,7,36,36,unassessed
+TH-92,董里,Trang,ตรัง,5,10,87,87,unassessed
+TH-93,博他仑,Phatthalung,พัทลุง,5,11,65,65,unassessed
+TH-94,北大年,Pattani,ปัตตานี,5,12,115,115,unassessed
+TH-95,也拉,Yala,ยะลา,5,8,58,58,unassessed
+TH-96,那拉提瓦,Narathiwat,นราธิวาส,5,13,77,77,unassessed

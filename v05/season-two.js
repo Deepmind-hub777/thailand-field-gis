@@ -73,7 +73,7 @@ voice.onended=()=>{limit=Infinity;lit?.p.classList.remove('lit');lit=null};
 voice.onseeking=()=>{if(voice.currentTime>limit+.2)limit=Infinity};
 follow.onchange=()=>{if(follow.checked)lit?.p.scrollIntoView({block:'center'})};
 function sound(){
- const a=listenLabels[lang],src=ep===4&&lang===0&&cfg.special?cfg.special:cfg.base+'audio/E'+String(ep).padStart(2,'0')+'-'+keys[lang]+'.mp3',track=timings[keys[lang]][ep];
+ const a=listenLabels[lang],src=ep===4&&lang===0&&cfg.special?cfg.special:cfg.base+'audio/E'+String(ep).padStart(2,'0')+'-'+keys[lang]+'.mp3'+(cfg.special?'?v=sg2r2':''),track=timings[keys[lang]][ep];
  if(voice.getAttribute('src')!==src){voice.pause();limit=Infinity;voice.src=src;voice.load();$('#notice').textContent=''}
  voice.title=a[3];$('#whole').textContent='▶ '+a[0];$('#whole').onclick=()=>playFrom(0);
  $('#followLabel').textContent=a[1];$('#hear').textContent='▶ '+a[5];

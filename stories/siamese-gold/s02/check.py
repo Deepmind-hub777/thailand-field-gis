@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     assert p.evaluate("""[...document.querySelectorAll('sup a')].every(a=>document.querySelector(a.hash).textContent.trim() && (document.querySelector(a.hash).querySelector('a') || ['0#r2','0#r3','2#r3'].includes(document.querySelector('select').value+a.hash)))""")
     assert p.locator('select').input_value()==str(j)
     assert p.locator('h2').count()==n and p.locator('html').get_attribute('lang')==l
-    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.links].every(a=>a.protocol==="https:"||!a.hash||!!document.getElementById(a.hash.slice(1)))')
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.links].every(a=>a.protocol==="https:"||a.pathname!==location.pathname||!a.hash||!!document.getElementById(a.hash.slice(1)))')
     p.click('#art')
     assert p.evaluate('document.querySelector("dialog img").naturalWidth')==1536
     p.click('#close')

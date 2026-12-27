@@ -113,7 +113,7 @@ voice.onended=()=>{limit=Infinity;lit?.p.classList.remove('lit');lit=null};
 voice.onseeking=()=>{if(voice.currentTime>limit+.2)limit=Infinity};
 follow.onchange=()=>{if(follow.checked)lit?.p.scrollIntoView({block:'center'})};
 function sound(){
- const a=listenLabels[lang],src='audio/E'+String(ep).padStart(2,'0')+'-'+keys[lang]+'.mp3',track=timings[keys[lang]][ep];
+ const a=listenLabels[lang],src='audio/E'+String(ep).padStart(2,'0')+'-'+keys[lang]+'.mp3'+(location.protocol.startsWith('http')?'?v=sg2final':'') ,track=timings[keys[lang]][ep];
  if(voice.getAttribute('src')!==src){voice.pause();limit=Infinity;voice.src=src;voice.load();$('#notice').textContent=''}
  voice.title=a[3];$('#whole').textContent='▶ '+a[0];$('#whole').onclick=()=>playFrom(0);
  $('#followLabel').textContent=a[1];$('#hear').textContent='▶ '+a[5];
@@ -166,7 +166,10 @@ $('article').innerHTML=chapters.map(([t,...ps],i)=>{
  return '<section><h2 id="c'+i+'">'+t+'</h2>'+storyboard(i,ps)+(continuous?prose(ps):'')+
  '<div class="advance"><a href="#toc">↑ '+w[5]+'</a>'+(next?'<a href="#c'+(i+1)+'">'+next[0]+' →</a>':'')+'</div></section>'
 }).join('');
-sound();$('details').open=false;$('summary').textContent=w[4];$('ol').innerHTML=notes[lang][ep].map((s,i)=>'<li id="r'+(i+1)+'">'+s+' '+refs[ep][i].map((u,j)=>'<a target="_blank" rel="noreferrer" href="'+u+'">'+w[6]+' '+(j+1)+'</a>').join(' · ')+'</li>').join('');
+sound();$('details').open=false;
+$('details').querySelector('.credit')?.remove();
+if(ep===4&&lang===0){const el=document.createElement('p');el.className='credit';el.innerHTML='潮州话（澄海口音） · <a href="https://huggingface.co/GingerH/CSY-Teochew-TTS-Edge" target="_blank" rel="noopener">潮声译 · GingerH</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> · 合成后剪辑混音';$('details').append(el)}
+$('summary').textContent=w[4];$('ol').innerHTML=notes[lang][ep].map((s,i)=>'<li id="r'+(i+1)+'">'+s+' '+refs[ep][i].map((u,j)=>'<a target="_blank" rel="noreferrer" href="'+u+'">'+w[6]+' '+(j+1)+'</a>').join(' · ')+'</li>').join('');
 $('footer a').textContent=w[5];$('footer button').textContent=book[(ep+1)%book.length][0]+' →';
 }
 $('#layout').onclick=()=>{

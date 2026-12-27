@@ -76,3 +76,13 @@ audio/cues.json 按语言、篇、章、段记录时间，单位为秒。使用�
 ### E04 中文读音校订
 
 「黉」读 hóng（ㄏㄨㄥˊ），意为学校。「陈慈黉」读 Chén Cíhóng，「黉利行」读 Hónglì Háng。中文正文与图注保留原字。配音稿使用同音字引导朗读，音轨及段落起点已更新。
+
+## 2026-12-27 · 第二季 R2 发布记录
+
+[第二季阅读页](https://deepmind-hub777.github.io/thailand-field-gis/stories/siamese-gold/s02/?lang=zh&ep=E00&v=sg2final) · [GIS v0.5](https://deepmind-hub777.github.io/thailand-field-gis/v05/?v=sg2final#siamese-gold-S2)
+
+E00–E10 共 61 章，每种语言 183 格正文插画，另有 11 幅封面。三语共享画面，各有正文、图注和旁白。855 个段落起点供跟读定位。
+
+本次沿用 R2 校音成果，包括中文「率军北上」、英语 1911、泰语佛历 2325 等。独立版 E04 中文现与 v0.5 的 E04-zh-teochew-r4.mp3 相同。两句澄海口音使用 [潮声译 · GingerH](https://huggingface.co/GingerH/CSY-Teochew-TTS-Edge) 合成后剪辑混音，[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。保留「船主佛」「火砻」的普通话读法。
+
+在本目录运行 `sha256sum -c SHA256SUMS` 可核对发布文件。运行 `python build.py` 后，分别运行 `python check.py` 和 `python check_audio.py` 检查阅读、放大和播放。修改录音时需同时检查时间码及 GIS 播放路径。

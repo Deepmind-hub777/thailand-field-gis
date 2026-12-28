@@ -28,6 +28,12 @@ for(const r of run('data')){
   run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
   assert.equal(document.documentElement.lang,i?l:'zh-CN')
   const html=node('info').innerHTML
+  const [num,old]=run('portraits[r[0]][5]')
+  assert.ok(html.includes('href="https://webportal.bangkok.go.th/healthcenter'+num+'"'))
+  assert.ok(html.includes(run('centreDirectory')) && html.includes(old.replaceAll('&','&amp;')))
+  assert.equal(html.includes('class="sourceNote"'),r[0]==='1045')
+  if(r[0]==='1041') assert.ok(html.includes('RDG61M0018_full.pdf#page=27')&&!html.includes('404，'))
+
   if(r[0]==='1029') assert.ok(!html.includes(['阿披瓦中央车站','Krung Thep Aphiwat','สถานีกลางกรุงเทพอภิวัฒน์'][i]))
   if(['1030','1036'].includes(r[0])) assert.ok(html.includes(['阿披瓦中央车站','Krung Thep Aphiwat','สถานีกลางกรุงเทพอภิวัฒน์'][i]))
   const entry=histories[r[0]]
@@ -52,7 +58,9 @@ for(const r of run('data')){
    for(const id of b.refs){
     const [url,label]=run('readingSources')[id]
     assert.equal(new URL(url).protocol,'https:')
-    assert.ok(html.includes('href="'+url.replaceAll('&','&amp;')+'"')&&html.includes(label[i]))
+    if(id==='ne41'){
+     assert.ok(!html.includes(url)&&html.includes('community-innovation_case_compressed.pdf')&&html.includes('404'))
+    }else assert.ok(html.includes('href="'+url.replaceAll('&','&amp;')+'"')&&html.includes(label[i]))
     assert.equal(label.length,3)
     assert.ok(label[i].trim())
     links.add(url)
@@ -64,14 +72,14 @@ for(const r of run('data')){
  }
 }
 assert.equal(links.size,205)
-console.log('PASS 50 districts × 3 languages, local maps, 47 local histories plus 103 readings and 205 unique reading links')
+console.log('PASS 50 districts × 3 languages, local maps, 47 local histories plus 103 readings and 205 recorded reading URLs including one offline citation')
 // Compare the map and community readings independently of edited district history.
 if(process.argv[3]){
  const prior=vm.createContext({document,window:{},location:ctx.location,URL,URLSearchParams})
  vm.runInContext(readFileSync(process.argv[3],'utf8').split('<script>')[1].split(';(()=>{')[0],prior)
- const snapshot='JSON.stringify([data,outlines,readings,communityReadings,readingSources])'
+ const snapshot='JSON.stringify([data,outlines,portraits,osmDetail,readings,communityReadings,Object.entries(readingSources).filter(([key])=>key!=="families49")])' 
  assert.equal(run(snapshot),vm.runInContext(snapshot,prior))
- console.log('PASS unchanged base boundaries, district metrics, community texts and reading references')
+ console.log('PASS unchanged base boundaries, district metrics, community texts and other reading references')
 }
 const districts=Array.from(run('data'))
 const missing=[]

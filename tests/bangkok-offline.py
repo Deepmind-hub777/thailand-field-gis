@@ -16,6 +16,10 @@ with sync_playwright() as w:
      const id=r[0];$('names').value=id;$('names').dispatchEvent(new Event('change'));
      if(sel?.[0]!=id||!document.querySelector('.portrait')||document.documentElement.lang!=(l==='zh'?'zh-CN':l))failures.push(id+'render')
      if(document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'overflow')
+     const care=document.querySelector('details.care')
+     care.open=true
+     if(!care.querySelector('.centreNav a')||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'care')
+     care.open=false
      $('center').click()
      if(!localView||document.querySelectorAll('#places button').length!==r[12].length)failures.push(id+'local')
      for(let i=0;i<r[12].length;i++){

@@ -13,6 +13,8 @@ const run=s=>vm.runInContext(s,ctx)
 run(page.split('<script>')[1].split(';(()=>{')[0])
 assert.equal(run('data.length'),50)
 assert.deepEqual(Object.keys(run('readings')),['1001','1028','1039'])
+const extra=run('communityReadings')
+assert.deepEqual(Object.keys(extra),['1004','1013','1015'])
 const links=new Set()
 const histories=run("localHistories")
 assert.equal(Object.keys(histories).length,24)
@@ -32,8 +34,9 @@ for(const r of run('data')){
    assert.ok(html.includes(url.replaceAll("&","&amp;")))
    copy.forEach((s,j)=>assert.equal(html.includes(s),i===j))
   }
-  const blocks=run('readings[r[0]]')
-  assert.equal((html.match(/class="reading"/g)||[]).length,blocks?3:entry?1:0)
+  const blocks=run('readings[r[0]]')||extra[r[0]]
+  if(extra[r[0]]) assert.equal(blocks.length,2)
+  assert.equal((html.match(/class="reading"/g)||[]).length,(blocks?.length||0)+(entry?1:0))
   for(const b of blocks||[]){
    for(const field of [b.title,b.copy]){
     assert.equal(field.length,3)
@@ -51,20 +54,20 @@ for(const r of run('data')){
   assert.ok(node('route').href.includes('google'))
  }
 }
-assert.equal(links.size,18)
-console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 9 pilot readings and 18 pilot links')
+assert.equal(links.size,29)
+console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 15 readings and 29 reading links')
 // Optional comparison against an earlier Bangkok page from the same release.
 if(process.argv[3]){
  const baseline=readFileSync(process.argv[3],'utf8')
  const prior=vm.createContext({document,window:{},location:ctx.location,URL,URLSearchParams})
- prior.histories=histories
- ctx.histories=histories
+ prior.changed=extra
+ ctx.changed=extra
  vm.runInContext(baseline.split('<script>')[1].split(';(()=>{')[0],prior)
  const snapshot="JSON.stringify([data,outlines])"
  assert.equal(run(snapshot),vm.runInContext(snapshot,prior))
  for(const l of ['zh','en','th']){
-  const expr="lang='"+l+"';data.filter(r=>!Object.keys(histories).includes(r[0])).map(portrait).join('')"
+  const expr="lang='"+l+"';data.filter(r=>!changed[r[0]]).map(portrait).join('')"
   assert.equal(run(expr),vm.runInContext(expr,prior))
  }
- console.log('PASS unchanged district data, outlines and 26 unchanged portraits × 3 languages')
+ console.log('PASS unchanged district data, outlines and 47 unchanged portraits × 3 languages')
 }

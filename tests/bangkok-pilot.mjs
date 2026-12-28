@@ -28,6 +28,16 @@ for(const r of run('data')){
   run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
   assert.equal(document.documentElement.lang,i?l:'zh-CN')
   const html=node('info').innerHTML
+  const entries=run('visitLinks')[r[0]]||[]
+  const panel=run('visits(r[0])')
+  assert.equal((panel.match(/<a href=/g)||[]).length,entries.length)
+  assert.equal(html.includes('class="visits"'),entries.length>0)
+  for(const [key,group,kind,names,url] of entries){
+   assert.equal(new URL(url).protocol,'https:')
+   assert.ok(panel.includes(names[i]) && panel.includes(url.replaceAll('&','&amp;')))
+   assert.equal(names.length,3)
+   assert.ok(run('(readings[r[0]]||communityReadings[r[0]]).flatMap(b=>b.refs)').includes(key))
+  }
   const [num,old]=run('portraits[r[0]][5]')
   assert.ok(html.includes('href="https://webportal.bangkok.go.th/healthcenter'+num+'"'))
   assert.ok(html.includes(run('centreDirectory')) && html.includes(old.replaceAll('&','&amp;')))
@@ -77,7 +87,7 @@ console.log('PASS 50 districts × 3 languages, local maps, 47 local histories pl
 if(process.argv[3]){
  const prior=vm.createContext({document,window:{},location:ctx.location,URL,URLSearchParams})
  vm.runInContext(readFileSync(process.argv[3],'utf8').split('<script>')[1].split(';(()=>{')[0],prior)
- const snapshot='JSON.stringify([data,outlines,portraits,osmDetail,readings,communityReadings,Object.entries(readingSources).filter(([key])=>key!=="families49")])' 
+ const snapshot='JSON.stringify([data,outlines,portraits,osmDetail,readings,communityReadings,readingSources])' 
  assert.equal(run(snapshot),vm.runInContext(snapshot,prior))
  console.log('PASS unchanged base boundaries, district metrics, community texts and other reading references')
 }
@@ -111,3 +121,9 @@ assert.deepEqual(Object.keys(run('osmDetail')),['1009','1014','1026','1034','104
 assert.deepEqual([total,mapped,neighbors],[180,180,246])
 console.log('PASS 180 names, 180 indexed subdistricts, 7 OSM detail maps, 123 reciprocal neighbor pairs')
 assert.equal(run('JSON.stringify(osmDetail)'),readFileSync(new URL('../docs/data/bangkok-osm.json',import.meta.url),'utf8').trim())
+
+const visits=Object.values(run('visitLinks')).flat()
+assert.equal(Object.keys(run('visitLinks')).length,26)
+assert.equal(new Set(visits.map(x=>x[4])).size,29)
+assert.deepEqual([0,1,2,3].map(g=>visits.filter(x=>x[1]===g).length),[6,6,6,11])
+console.log('PASS 29 institution links in 26 districts')

@@ -14,14 +14,26 @@ run(page.split('<script>')[1].split(';(()=>{')[0])
 assert.equal(run('data.length'),50)
 assert.deepEqual(Object.keys(run('readings')),['1001','1028','1039'])
 const links=new Set()
+const histories=run("localHistories")
+assert.equal(Object.keys(histories).length,24)
+assert.equal(run("data.filter(r=>readings[r[0]]||localHistories[r[0]]||portraits[r[0]][1].length===3).length"),50)
 for(const r of run('data')){
  ctx.r=r
  for(const [i,l] of ['zh','en','th'].entries()){
   run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
   assert.equal(document.documentElement.lang,i?l:'zh-CN')
   const html=node('info').innerHTML
+  const entry=histories[r[0]]
+  if(entry){
+   const [copy,url]=entry
+   assert.equal(copy.length,3)
+   assert.ok(!run("portraits[r[0]][1].length || readings[r[0]]"))
+   assert.equal(new URL(url).protocol,"https:")
+   assert.ok(html.includes(url.replaceAll("&","&amp;")))
+   copy.forEach((s,j)=>assert.equal(html.includes(s),i===j))
+  }
   const blocks=run('readings[r[0]]')
-  assert.equal((html.match(/class="reading"/g)||[]).length,blocks?3:0)
+  assert.equal((html.match(/class="reading"/g)||[]).length,blocks?3:entry?1:0)
   for(const b of blocks||[]){
    for(const field of [b.title,b.copy]){
     assert.equal(field.length,3)
@@ -40,17 +52,19 @@ for(const r of run('data')){
  }
 }
 assert.equal(links.size,18)
-console.log('PASS 50 districts × 3 languages, local maps, 9 readings, 18 source links')
+console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 9 pilot readings and 18 pilot links')
 // Optional comparison against an earlier Bangkok page from the same release.
 if(process.argv[3]){
  const baseline=readFileSync(process.argv[3],'utf8')
  const prior=vm.createContext({document,window:{},location:ctx.location,URL,URLSearchParams})
+ prior.histories=histories
+ ctx.histories=histories
  vm.runInContext(baseline.split('<script>')[1].split(';(()=>{')[0],prior)
  const snapshot="JSON.stringify([data,outlines])"
  assert.equal(run(snapshot),vm.runInContext(snapshot,prior))
  for(const l of ['zh','en','th']){
-  const expr="lang='"+l+"';data.filter(r=>!['1001','1028','1039'].includes(r[0])).map(portrait).join('')"
+  const expr="lang='"+l+"';data.filter(r=>!Object.keys(histories).includes(r[0])).map(portrait).join('')"
   assert.equal(run(expr),vm.runInContext(expr,prior))
  }
- console.log('PASS unchanged district data, outlines and 47 other portraits × 3 languages')
+ console.log('PASS unchanged district data, outlines and 26 unchanged portraits × 3 languages')
 }

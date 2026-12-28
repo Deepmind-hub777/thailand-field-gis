@@ -71,14 +71,19 @@ if(process.argv[3]){
  vm.runInContext(readFileSync(process.argv[3],'utf8').split('<script>')[1].split(';(()=>{')[0],prior)
  const snapshot='JSON.stringify([data,outlines,readings,communityReadings,readingSources])'
  assert.equal(run(snapshot),vm.runInContext(snapshot,prior))
- console.log('PASS unchanged boundaries, district metrics, community texts and reading references')
+ console.log('PASS unchanged base boundaries, district metrics, community texts and reading references')
 }
 const districts=Array.from(run('data'))
 const missing=[]
 let total=0, mapped=0, neighbors=0
 for(const row of districts){
  const id=row[0], names=row[12], near=Array.from(row[13])
- const shapes=Array.from(run('outlines')[id],a=>a[0])
+ const layer=run('osmDetail')[id]
+ if(layer){
+  assert.equal(layer.relations[0][2],'เขต'+row[1])
+  assert.deepEqual(Array.from(layer.relations.slice(1),r=>r[2]),Array.from(names,n=>'แขวง'+n[0]))
+ }
+ const shapes=Array.from(layer?.shapes||run('outlines')[id],a=>a[0])
  total+=names.length
  if(shapes.includes(-1)){
   assert.deepEqual(shapes,[-1])
@@ -93,6 +98,8 @@ for(const row of districts){
   neighbors++
  }
 }
-assert.deepEqual(missing,['1009','1014','1026','1034','1044','1047','1050'])
-assert.deepEqual([total,mapped,neighbors],[180,162,246])
-console.log('PASS 180 names, 162 indexed subdistricts, 7 outline-only districts, 123 reciprocal neighbor pairs')
+assert.deepEqual(missing,[])
+assert.deepEqual(Object.keys(run('osmDetail')),['1009','1014','1026','1034','1044','1047','1050'])
+assert.deepEqual([total,mapped,neighbors],[180,180,246])
+console.log('PASS 180 names, 180 indexed subdistricts, 7 OSM detail maps, 123 reciprocal neighbor pairs')
+assert.equal(run('JSON.stringify(osmDetail)'),readFileSync(new URL('../docs/data/bangkok-osm.json',import.meta.url),'utf8').trim())

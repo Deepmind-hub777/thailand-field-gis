@@ -114,12 +114,20 @@
 
 外站资料需联网。开放安排、机构服务及本地译名待人工复核，未作现场访问。
 
+## 东南三区 · 上学、学艺与上班
+
+[五十区盘点及待写清单](bangkok-coverage.md)按主线、河港到海岸、东南三区分别统计。社区阅读累计 30 区 60 篇。
+
+- 帕卡农 1009 从职业课所需时间读到助学金。企业公告只用于说明活动及企业自述的届数。
+- 挽那 1047 并读家庭语言课堂与校舍维修提案。一次课堂不代表全区，工程完成情况待核。
+- 拉甲挽 1011 从华达凯的社区旧名读到工业园。机场快线提供跨界联系，素万那普机场地址归北榄府。站序参考第三方交通资料，不引用实时票价、班次。
+
 ## 后续各区怎么接入
 
 1. 核定区码、分区、地标及发生年代，分清地名来历、社群起源、机构登记与设区日期。
 2. 在 readingSources 登记原始网址及中英泰短标题。资料按段就近列出，PDF 尽量定位到页。18 个链接中有同一报告的不同页。
-3. 在 readings 按区码录入三段，每段含 title、copy 和 refs。前两项依次为中英泰文本，最后一项对应来源编号。第一段优先于 portraits 的旧史段展示。统计独立区史时还须检查 localHistories。既有行政沿革和邻区入口保留。
+3. 普通扩展区在 communityReadings 按区码录入两段。仅样板区在 readings 按区码录入三段，每段含 title、copy 和 refs。前两项依次为中英泰文本，最后一项对应来源编号。第一段优先于 portraits 的旧史段展示。统计独立区史时还须检查 localHistories。既有行政沿革和邻区入口保留。
 4. 逐语核对年号、人名、地点和限定语。医疗、教育、长者服务分别查证。没有资料的类别保留待查。故事关联须另核地点、年代和篇号。
-5. 运行 `node tests/bangkok-pilot.mjs`。若要与本轮基线比较，先用 `git show 523daeb:v05/bangkok.html > /tmp/bangkok-old.html`，再运行 `node tests/bangkok-pilot.mjs v05/bangkok.html /tmp/bangkok-old.html`。扩大试点时同步调整区码与链接数。
+5. 运行 `node tests/bangkok-pilot.mjs`。若要与本轮基线比较，先用 `git show 50fbc24:v05/bangkok.html > /tmp/bangkok-old.html`，再运行 `node tests/bangkok-pilot.mjs v05/bangkok.html /tmp/bangkok-old.html`。扩大试点时同步调整区码与链接数。
 
 脚本使用模拟 DOM 验证渲染、语言、分区和链接生成。合并前可用手机检查小屏换行、返回邻区、外链落点及离线重开。部署后另查旧缓存更新。独立试读页的三个快捷键仅供审阅。

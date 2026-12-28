@@ -140,3 +140,24 @@ if(process.argv[3]){
   assert.equal(JSON.stringify(list),JSON.stringify(now[code].slice(0,list.length)))
  }
 }
+const faith=run('faithRows'), sources=run('faithRefs')
+assert.equal(faith.length,19)
+assert.equal(Object.keys(sources).length,32)
+for(const [g,k,ids,n,b] of faith){
+ assert.ok(['city','country','nearby','lens'].includes(k)||districts.some(r=>r[0]===k))
+ assert.equal(n.length,3);assert.equal(b.length,3)
+ for(const id of ids)assert.equal(new URL(sources[id][0]).protocol,'https:')
+}
+for(const [i,language] of ['zh','en','th'].entries()){
+ run("lang='"+language+"'")
+ for(const k of ['all',...districts.map(x=>x[0])]){
+  const html=run("faithPanel('"+k+"')")
+  assert.equal((html.match(/<article>/g)||[]).length,19)
+  assert.equal((html.match(/<a href/g)||[]).length,32)
+  for(const [g,key,ids,n,b] of faith){
+   assert.ok(html.includes(n[i])&&html.includes(b[i]))
+   assert.ok(!b.some((s,j)=>i!==j&&html.includes(s)))
+  }
+ }
+}
+console.log('PASS 19 faith notes and 32 sources across three languages')

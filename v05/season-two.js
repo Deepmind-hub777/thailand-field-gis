@@ -65,7 +65,7 @@ function sync(){
  lit.p.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }
 }
-function playFrom(t,end=Infinity){
+let readySound,closedSound=false;async function playFrom(t,end=Infinity){await readySound;if(closedSound)return;
  limit=end;voice.currentTime=t;voice.play().catch(e=>{if(e.name!=='AbortError')$('#notice').textContent=listenLabels[lang][4]})
 }
 voice.ontimeupdate=sync;voice.onplaying=()=>{lit?.p.classList.remove('lit');lit=null;sync()};
@@ -74,7 +74,7 @@ voice.onseeking=()=>{if(voice.currentTime>limit+.2)limit=Infinity};
 follow.onchange=()=>{if(follow.checked)lit?.p.scrollIntoView({block:'center'})};
 function sound(){
  const a=listenLabels[lang],src=ep===4&&lang===0&&cfg.special?cfg.special:cfg.base+'audio/E'+String(ep).padStart(2,'0')+'-'+keys[lang]+'.mp3'+(cfg.special?'?v=sg2r2':''),track=timings[keys[lang]][ep];
- if(voice.getAttribute('src')!==src){voice.pause();limit=Infinity;voice.src=src;voice.load();$('#notice').textContent=''}
+ if(voice.dataset.track!==src){voice.pause();limit=Infinity;voice.dataset.track=src;readySound=(typeof localVoice==='function'?localVoice(src):Promise.resolve(src)).then(u=>{if(closedSound){if(u.startsWith('blob:'))URL.revokeObjectURL(u);return}voice.src=u;voice.load()});$('#notice').textContent=''}
  voice.title=a[3];$('#whole').textContent='▶ '+a[0];$('#whole').onclick=()=>playFrom(0);
  $('#followLabel').textContent=a[1];$('#hear').textContent='▶ '+a[5];
  lines=[];lit=null;
@@ -170,7 +170,7 @@ cfg.remember(cfg.page);
 let seen=cfg.page;
 const remember=()=>{const h=[...scope.querySelectorAll('h2')].filter(h=>h.getBoundingClientRect().top<innerHeight*.44).pop();const i=h?Number(h.id.slice(1)):0;if(i!==seen){seen=i;cfg.remember(i)}};
 const setup=requestAnimationFrame(()=>{if(cfg.page)scope.getElementById('c'+cfg.page)?.scrollIntoView();window.addEventListener('scroll',remember,{passive:true})});
-return {play:()=>playFrom(0),destroy(){cancelAnimationFrame(setup);window.removeEventListener('scroll',remember);voice.pause();voice.removeAttribute('src');voice.load();if(modal.open)modal.close();host.remove()}};
+return {play:()=>playFrom(0),destroy(){closedSound=true;if(voice.src.startsWith("blob:"))URL.revokeObjectURL(voice.src);cancelAnimationFrame(setup);window.removeEventListener('scroll',remember);voice.pause();voice.removeAttribute('src');voice.load();if(modal.open)modal.close();host.remove()}};
 
 
 }

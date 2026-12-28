@@ -1,10 +1,40 @@
-const cacheName='thai-atlas-v05-'+self.registration.scope+'-comic-3';
-const files=['index.html','episodes.js','story-art.js','story-covers.js','season-two.js','bangkok.html','south.html','province.html'].map(p=>new URL(p,self.registration.scope).href);
-self.oninstall=e=>e.waitUntil((async()=>{const c=await caches.open(cacheName);await c.addAll(files.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})());
+const root=self.registration.scope, core='thai-atlas-v05-'+root+'-lite1', media=core+'-books';
+const shell=['index.html','lessons.js','season-two.js','bangkok.html','south.html','province.html'].map(p=>root+p);
+const pages=shell.slice(0,3);
+self.oninstall=e=>e.waitUntil((async()=>{
+ const c=await caches.open(core);
+ await c.addAll(pages.map(url=>new Request(url,{cache:'reload'})));
+ await self.skipWaiting()
+})());
 self.onactivate=e=>e.waitUntil(self.clients.claim());
-self.onmessage=e=>{if(e.data==='maps-ready')e.waitUntil((async()=>{const c=await caches.open(cacheName);e.ports[0].postMessage((await Promise.all(files.map(f=>c.match(f)))).every(Boolean))})())};
+async function maps(){
+ const c=await caches.open(core);
+ for(const url of shell.slice(3))if(!await c.match(url))await c.add(new Request(url,{cache:'reload'}));
+ return true
+}
+self.onmessage=e=>{
+ if(e.data==='maps-ready')e.waitUntil(maps().then(()=>e.ports[0].postMessage(true),()=>e.ports[0].postMessage(false)))
+};
+async function serve(req,key){
+ const hit=await caches.match(key,{cacheName:media});
+ if(!hit)return fetch(req);
+ const m=/^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range')||'');
+ if(!m)return hit;
+ const blob=await hit.arrayBuffer(),n=blob.byteLength;
+ const start=m[1]?+m[1]:Math.max(n-(+m[2]),0),end=m[1]&&m[2]?Math.min(+m[2],n-1):n-1;
+ if(start>end||start>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
+ return new Response(blob.slice(start,end+1),{status:206,headers:{'Cache-Control':'no-store','Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+n}})
+}
 self.onfetch=e=>{
- const u=new URL(e.request.url);u.search='';u.hash='';
- const key=u.href===self.registration.scope?files[0]:u.href;
- if(files.includes(key))e.respondWith((async()=>{const c=await caches.open(cacheName);try{const response=await fetch(e.request);if(response.ok){await c.put(key,response.clone());return response}return await c.match(key)||response}catch{return await c.match(key)||Response.error()}})())
+ const req=e.request;if(req.method!=='GET')return;
+ const u=new URL(req.url);u.search='';u.hash='';
+ const key=u.href===root?shell[0]:u.href;
+ if(shell.includes(key)){
+  const refresh=async()=>{const res=await fetch(req);if(res.ok&&res.status===200)await(await caches.open(core)).put(key,res.clone());return res};
+  const hit=caches.match(key,{cacheName:core});
+  const fresh=hit.then(r=>r?refresh().catch(()=>null):null);
+  e.waitUntil(fresh);
+  e.respondWith(hit.then(r=>r||refresh()));return
+ }
+ if(key.startsWith(root+'plates/')||key===root+'E04-zh-teochew-r4.mp3'||key.startsWith(new URL('../stories/siamese-gold/',root).href)&&/\.(webp|png|mp3)$/.test(key))e.respondWith(serve(req,key))
 }

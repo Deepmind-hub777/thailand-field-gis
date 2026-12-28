@@ -28,15 +28,19 @@ for(const r of run('data')){
   run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
   assert.equal(document.documentElement.lang,i?l:'zh-CN')
   const html=node('info').innerHTML
-  const entries=run('visitLinks')[r[0]]||[]
+  const entries=run('visitLinks')[r[0]]
+  assert.ok(entries.length)
   const panel=run('visits(r[0])')
-  assert.equal((panel.match(/<a href=/g)||[]).length,entries.length)
+  assert.equal((panel.match(/<a href=/g)||[]).length,2*entries.length)
   assert.equal(html.includes('class="visits"'),entries.length>0)
   for(const [key,group,kind,names,url] of entries){
    assert.equal(new URL(url).protocol,'https:')
    assert.ok(panel.includes(names[i]) && panel.includes(url.replaceAll('&','&amp;')))
    assert.equal(names.length,3)
-   assert.ok(run('(readings[r[0]]||communityReadings[r[0]]).flatMap(b=>b.refs)').includes(key))
+   const expected=names[2]+' เขต'+r[1]+' กรุงเทพมหานคร ประเทศไทย'
+   assert.ok(panel.includes('query='+encodeURIComponent(expected)+'"'))
+   if(key.startsWith('visit'))assert.equal(key,'visit'+r[0])
+   else assert.ok(run('(readings[r[0]]||communityReadings[r[0]]).flatMap(b=>b.refs)').includes(key))
   }
   const [num,old]=run('portraits[r[0]][5]')
   assert.ok(html.includes('href="https://webportal.bangkok.go.th/healthcenter'+num+'"'))
@@ -123,7 +127,16 @@ console.log('PASS 180 names, 180 indexed subdistricts, 7 OSM detail maps, 123 re
 assert.equal(run('JSON.stringify(osmDetail)'),readFileSync(new URL('../docs/data/bangkok-osm.json',import.meta.url),'utf8').trim())
 
 const visits=Object.values(run('visitLinks')).flat()
-assert.equal(Object.keys(run('visitLinks')).length,26)
-assert.equal(new Set(visits.map(x=>x[4])).size,29)
-assert.deepEqual([0,1,2,3].map(g=>visits.filter(x=>x[1]===g).length),[6,6,6,11])
-console.log('PASS 29 institution links in 26 districts')
+assert.equal(Object.keys(run('visitLinks')).length,50)
+assert.equal(new Set(visits.map(x=>x[4])).size,55)
+assert.deepEqual([0,1,2,3].map(g=>visits.filter(x=>x[1]===g).length),[18,14,6,17])
+console.log('PASS 55 institutions and 55 Thai map searches in 50 districts')
+
+if(process.argv[3]){
+ const before=readFileSync(process.argv[3],'utf8')
+ const previous=JSON.parse(before.split('const visitLinks=')[1].split(';')[0])
+ const now=run('visitLinks')
+ for(const [code,list] of Object.entries(previous)){
+  assert.equal(JSON.stringify(list),JSON.stringify(now[code].slice(0,list.length)))
+ }
+}

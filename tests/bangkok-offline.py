@@ -19,7 +19,11 @@ with sync_playwright() as w:
      const box=document.querySelector('.visits')
      if(visitLinks[id]){
        box.open=true
-       if(box.querySelectorAll('a').length!==visitLinks[id].length||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'visits')
+       if(box.querySelectorAll('a').length!==2*visitLinks[id].length||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'visits')
+       for(const [j,v] of visitLinks[id].entries()){
+        const target=new URL(box.querySelectorAll('a')[2*j+1].href)
+        if(target.searchParams.get('query')!==v[3][2]+' เขต'+r[1]+' กรุงเทพมหานคร ประเทศไทย')failures.push(id+'map')
+       }
        box.open=false
      }else if(box)failures.push(id+'unexpected')
      const care=document.querySelector('details.care')

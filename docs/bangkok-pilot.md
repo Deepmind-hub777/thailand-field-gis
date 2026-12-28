@@ -172,17 +172,19 @@
 
 ## 工厂、家庭与城市南缘
 
-加上 #19 的三地，50 区各有两篇社区阅读，详见[台账与区史待核清单](bangkok-coverage.md)。
+加上 #19 的三地，50 区各有两篇社区阅读，详见[全域复审台账](bangkok-coverage.md)。
 
 - 吞库 1049 大学的社区资料和储蓄银行的企业个案各有时间范围，未将旧日经营困难外推到今天，未把企业和社区视为同一地块。
 - 挽汶 1050 厂址分别引自工业厅与企业自述。捐地事实与项目进度分列，不预设建设结果。由读者设计的校园空间不属于实地记录。
 
-## 后续各区怎么接入
+## 全域复审后怎样维护
+
+先看[复审说明](bangkok-audit.md)。目前 47 区使用 localHistories，结构为三语正文数组后接一个或多个网址。另 3 区使用 readings 首段。上文各批计数和待办均为当时的快照。
 
 1. 核定区码、分区、地标及发生年代，分清地名来历、社群起源、机构登记与设区日期。
 2. 在 readingSources 登记原始网址及中英泰短标题。资料按段就近列出，PDF 尽量定位到页。18 个链接中有同一报告的不同页。
 3. 普通扩展区在 communityReadings 按区码录入两段。仅样板区在 readings 按区码录入三段，每段含 title、copy 和 refs。前两项依次为中英泰文本，最后一项对应来源编号。第一段优先于 portraits 的旧史段展示。统计独立区史时还须检查 localHistories。既有行政沿革和邻区入口保留。
 4. 逐语核对年号、人名、地点和限定语。医疗、教育、长者服务分别查证。没有资料的类别保留待查。故事关联须另核地点、年代和篇号。
-5. 运行 `node tests/bangkok-pilot.mjs`。若要与本轮基线比较，先用 `git show 5b056e1:v05/bangkok.html > /tmp/bangkok-old.html`，再运行 `node tests/bangkok-pilot.mjs v05/bangkok.html /tmp/bangkok-old.html`。扩大试点时同步调整区码与链接数。
+5. 运行 `node tests/bangkok-pilot.mjs`。若要与本轮基线比较，先用 `git show aa56f43:v05/bangkok.html > /tmp/bangkok-old.html`，再运行 `node tests/bangkok-pilot.mjs v05/bangkok.html /tmp/bangkok-old.html`。扩大试点时同步调整区码与链接数。
 
-脚本使用模拟 DOM 验证渲染、语言、分区和链接生成。合并前可用手机检查小屏换行、返回邻区、外链落点及离线重开。部署后另查旧缓存更新。独立试读页的五个快捷键仅供审阅。
+脚本使用模拟 DOM 验证渲染、语言、分区和链接生成。合并前可用手机检查小屏换行、返回邻区、外链落点及离线重开。部署后另查旧缓存更新。

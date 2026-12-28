@@ -6,6 +6,10 @@ self.oninstall=e=>e.waitUntil((async()=>{
  await c.addAll(pages.map(url=>new Request(url,{cache:'reload'})));
  const books=await caches.open(media);
  if(await books.match(root+'plates/intro-01.webp')&&!await books.match(root+'plates/cover-00.webp'))await books.add(root+'plates/cover-00.webp');
+ const voices=['en','th','zh'].map(l=>new URL('../stories/siamese-gold/s02/audio/E10-'+l+'.mp3',root).href);
+ if((await Promise.all(voices.map(url=>books.match(url)))).some(Boolean)){
+   await books.addAll(voices.map(url=>new Request(url,{cache:'reload'})))
+ }
  await self.skipWaiting()
 })());
 self.onactivate=e=>e.waitUntil(self.clients.claim());

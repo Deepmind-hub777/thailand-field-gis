@@ -14,7 +14,7 @@ run(page.split('<script>')[1].split(';(()=>{')[0])
 assert.equal(run('data.length'),50)
 assert.deepEqual(Object.keys(run('readings')),['1001','1028','1039'])
 const extra=run('communityReadings')
-assert.deepEqual(Object.keys(extra),['1004','1013','1015','1026','1033','1037'])
+assert.deepEqual(Object.keys(extra),['1003','1004','1010','1013','1015','1026','1033','1037','1046'])
 const links=new Set()
 const histories=run("localHistories")
 assert.equal(Object.keys(histories).length,24)
@@ -25,6 +25,7 @@ for(const r of run('data')){
   run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
   assert.equal(document.documentElement.lang,i?l:'zh-CN')
   const html=node('info').innerHTML
+  if(['1003','1010'].includes(r[0])) assert.ok(html.includes(run('portraits[r[0]][1]')[i]))
   const entry=histories[r[0]]
   if(entry){
    const [copy,url]=entry
@@ -56,13 +57,13 @@ for(const r of run('data')){
   assert.ok(node('route').href.includes('google'))
  }
 }
-assert.equal(links.size,40)
-console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 21 readings and 40 reading links')
+assert.equal(links.size,52)
+console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 27 readings and 52 reading links')
 // Optional comparison against an earlier Bangkok page from the same release.
 if(process.argv[3]){
  const baseline=readFileSync(process.argv[3],'utf8')
  const prior=vm.createContext({document,window:{},location:ctx.location,URL,URLSearchParams})
- prior.changed={"1026":true,"1033":true,"1037":true}
+ prior.changed={"1003":true,"1010":true,"1046":true}
  ctx.changed=prior.changed
  vm.runInContext(baseline.split('<script>')[1].split(';(()=>{')[0],prior)
  const snapshot="JSON.stringify([data,outlines,portraits,localHistories,readings])"

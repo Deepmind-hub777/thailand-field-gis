@@ -1,5 +1,7 @@
 # 曼谷五十区全域质量复审
 
+> 两条 404 及五十区卫生中心入口的后续处置见[专项复核](bangkok-sources.md)。
+
 > 本文保留 #21 时点的复审结果。后续已用[七区补图](bangkok-osm.md)补齐 18 个分区的研习图形。官方内界仍待核实。
 
 基线为 #19 与 #20 合入后的 `aa56f43`。本轮覆盖 v05 曼谷区页。参阅[五十区逐区表](bangkok-coverage.md)、[外链明细](bangkok-link-audit.csv)及[编辑记录](bangkok-pilot.md)。

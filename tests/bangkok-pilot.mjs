@@ -141,8 +141,8 @@ if(process.argv[3]){
  }
 }
 const faith=run('faithRows'), sources=run('faithRefs')
-assert.equal(faith.length,19)
-assert.equal(Object.keys(sources).length,32)
+assert.equal(faith.length,29)
+assert.equal(Object.keys(sources).length,53)
 for(const [g,k,ids,n,b] of faith){
  assert.ok(['city','country','nearby','lens'].includes(k)||districts.some(r=>r[0]===k))
  assert.equal(n.length,3);assert.equal(b.length,3)
@@ -152,12 +152,12 @@ for(const [i,language] of ['zh','en','th'].entries()){
  run("lang='"+language+"'")
  for(const k of ['all',...districts.map(x=>x[0])]){
   const html=run("faithPanel('"+k+"')")
-  assert.equal((html.match(/<article>/g)||[]).length,19)
-  assert.equal((html.match(/<a href/g)||[]).length,32)
+  assert.equal((html.match(/<article>/g)||[]).length,29)
+  assert.equal((html.match(/<a href/g)||[]).length,53)
   for(const [g,key,ids,n,b] of faith){
    assert.ok(html.includes(n[i])&&html.includes(b[i]))
    assert.ok(!b.some((s,j)=>i!==j&&html.includes(s)))
   }
  }
 }
-console.log('PASS 19 faith notes and 32 sources across three languages')
+console.log('PASS 29 faith notes and 53 sources across three languages')

@@ -19,6 +19,14 @@ with sync_playwright() as w:
      $('center').click()
      if(!localView||document.querySelectorAll('#places button').length!==r[12].length)failures.push(id+'local')
      for(let i=0;i<r[12].length;i++){
+       const shape=document.querySelector('#sub'+i)
+       if(!shape)failures.push(id+' absent shape '+i)
+       if(osmDetail[id]){
+        const [index,path,x,y]=osmDetail[id].shapes[i]
+        if(!shape.isPointInFill(Object.assign(shape.ownerSVGElement.createSVGPoint(),{x,y})))failures.push(id+' label '+i)
+        shape.dispatchEvent(new MouseEvent('click',{bubbles:true}))
+        if(part!==i||!$('key').innerHTML.includes('/relation/'+osmDetail[id].relations[i+1][0]))failures.push(id+' shape '+i)
+       }
        document.querySelector('#places button[data-sub="'+i+'"]').click()
        if(part!==i||!decodeURIComponent($('route').href).includes(r[12][i][0]))failures.push(id+'route')
        sub++

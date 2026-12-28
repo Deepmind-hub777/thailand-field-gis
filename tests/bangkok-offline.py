@@ -19,7 +19,7 @@ with sync_playwright() as w:
      const panel=document.querySelector('.faith')
      panel.open=true
      if(["1004","1032","1047","1033","1003","1001"].includes(id))for(const section of panel.querySelectorAll('details'))section.open=true
-     if(panel.querySelectorAll('article').length!==36||panel.querySelectorAll('a').length!==65||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'faith')
+     if(panel.querySelectorAll('article').length!==35||panel.querySelectorAll('a').length!==65||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'faith')
      panel.open=false
      const box=document.querySelector('.visits')
      if(visitLinks[id]){
@@ -66,6 +66,7 @@ with sync_playwright() as w:
     page.fill('#lookup',term)
     assert page.locator('[data-match]').count()==2
     page.locator('[data-match="'+district+'"]').click()
+    assert page.locator('.faith article:has(a[href*="churchofjesuschrist.org"])').count()==1
     assert page.locator('.faith[open] [data-lds]').count()==1 and not errors
   print('PASS LDS lookup',width,flush=True)
   ctx.close()

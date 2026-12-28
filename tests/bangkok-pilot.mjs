@@ -141,7 +141,7 @@ if(process.argv[3]){
  }
 }
 const faith=run('faithRows'), sources=run('faithRefs')
-assert.equal(faith.length,36)
+assert.equal(faith.length,35)
 assert.equal(Object.keys(sources).length,65)
 for(const [g,k,ids,n,b] of faith){
  assert.ok(['city','country','nearby','lens'].includes(k)||districts.some(r=>r[0]===k))
@@ -152,7 +152,7 @@ for(const [i,language] of ['zh','en','th'].entries()){
  run("lang='"+language+"'")
  for(const k of ['all',...districts.map(x=>x[0])]){
   const html=run("faithPanel('"+k+"')")
-  assert.equal((html.match(/<article>/g)||[]).length,36)
+  assert.equal((html.match(/<article>/g)||[]).length,35)
   assert.equal((html.match(/<a href/g)||[]).length,65)
   for(const [g,key,ids,n,b] of faith){
    assert.ok(html.includes(n[i])&&html.includes(b[i]))
@@ -160,23 +160,25 @@ for(const [i,language] of ['zh','en','th'].entries()){
   }
  }
 }
-console.log('PASS 36 faith notes and 65 sources across three languages')
+console.log('PASS 35 faith notes and 65 sources across three languages')
 const scoped=faith.filter(x=>/^10\d{2}$/.test(x[1]))
-assert.equal(scoped.length,23)
-assert.equal(new Set(scoped.map(x=>x[1])).size,18)
+assert.equal(scoped.length,22)
+assert.equal(new Set(scoped.flatMap(x=>[x[1],...(x[5]||[])])).size,18)
 assert.equal(new Set(faith.flatMap(x=>x[2])).size,65)
 for(const [i,l] of ['zh','en','th'].entries()){
  run("lang='"+l+"'")
  for(const [k] of districts){
   const notice=['本区地方资料待补','Local records pending','อยู่ระหว่างรวบรวมข้อมูลเขตนี้'][i]
-  assert.equal(run("faithPanel('"+k+"')").includes(notice),!scoped.some(x=>x[1]===k))
+  assert.equal(run("faithPanel('"+k+"')").includes(notice),!scoped.some(x=>x[1]===k||x[5]?.includes(k)))
  }
 }
 if(process.argv[3]){
  const original=readFileSync(process.argv[3],'utf8')
  if(original.includes('const faithRows=')){
   const oldRows=JSON.parse(original.split('const faithRows=')[1].split(';\n')[0])
-  assert.equal(JSON.stringify(faith.slice(0,oldRows.length)),JSON.stringify(oldRows).replaceAll('泰国基督教会','泰国基督教总会').replaceAll('泰国福音团契','泰国基督教联会'))
+  const unchanged=rows=>rows.filter(x=>!x[2].includes('lds')&&!x[2].includes('ldm'))
+  const previous=unchanged(oldRows)
+  assert.equal(JSON.stringify(unchanged(faith).slice(0,previous.length)),JSON.stringify(previous).replaceAll('泰国基督教会','泰国基督教总会').replaceAll('泰国福音团契','泰国基督教联会'))
  }
 }
 console.log('PASS 18 districts with records, 32 pending, notices in three languages')
@@ -187,3 +189,8 @@ for(const [id,expected] of Object.entries({cct:'泰国基督教总会（CCT）',
  assert.equal(matches[0][3][0],expected)
 }
 assert.ok(!/泰国基督教会|泰国福音团契/.test(page))
+
+const lds=faith.filter(x=>x[2].includes('lds')||x[2].includes('ldm'))
+assert.equal(lds.length,1)
+assert.equal(lds[0][0],2)
+assert.equal(lds[0][2].length,5)

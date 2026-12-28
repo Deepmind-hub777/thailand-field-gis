@@ -385,7 +385,203 @@ function reading(block){
  }).join(' ');
  return '<div class="reading"><h4>'+t(...block.title)+'</h4><p>'+t(...block.copy)+'</p><div>'+links+'</div></div>'
 }
+// Local history and its primary reading link, independent of the boundary timeline.
+const localHistories={
+  "1025": [
+    [
+      "1985年2月1日，挽拍的居民多了一处办事的地方。隶属曼谷小区的挽拍分区把办事处设在学校教学楼里。后来这里先设区署分处，才有了独立的区署。",
+      "On 1 February 1985, Bang Phlat opened a local office in a school building while still part of Bangkok Noi. A district branch followed, then a district office of its own.",
+      "เมื่อวันที่ 1 กุมภาพันธ์ 2528 ชาวบางพลัดเริ่มติดต่อราชการที่ทำการแขวงในอาคารเรียนของโรงเรียน ขณะนั้นบางพลัดยังขึ้นกับเขตบางกอกน้อย ต่อมาจึงมีสำนักงานเขตสาขาและสำนักงานเขตของตนเองตามลำดับ"
+    ],
+    "https://webportal.bangkok.go.th/bangphlat/page/sub/2087/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%A1%E0%B8%B2"
+  ],
+  "1026": [
+    [
+      "1989年，汇权区署在邻登设了分处。汇权、披耶泰和叻猜贴人口渐多，一些居民办事得走很远。缩短这段路程，是后来划设邻登区的理由之一。",
+      "In 1989 Huai Khwang opened a branch office in Din Daeng. As Huai Khwang, Phaya Thai and Ratchathewi grew, some residents faced long journeys for paperwork. Bringing services closer was one reason for creating the district.",
+      "ปี 2532 เขตห้วยขวางเปิดสำนักงานสาขาดินแดง เมื่อประชากรในห้วยขวาง พญาไท และราชเทวีเพิ่มขึ้น ชาวบ้านบางส่วนต้องเดินทางไกลเพื่อติดต่อราชการ การลดระยะทางนี้เป็นเหตุผลหนึ่งในการตั้งเขตดินแดง"
+    ],
+    "https://webportal.bangkok.go.th/public/user_files_editor/56/69/OIT/O4/Din_Daeng_District_Yearly_Plan_2569.pdf#page=9"
+  ],
+  "1027": [
+    [
+      "从盛桑运河分出的一条水道，流过一片古老的大泽。区署记述，水边曾长满当地叫作「昆」的树。水道叫空昆，湖泽叫汶昆，同一种树把两个地名连在了一起。",
+      "A branch of the Saen Saep canal ran through a large old marsh. District records trace two names to the kum trees that flourished there. Khlong Kum was the waterway and Bueng Kum the wetland.",
+      "คลองสายหนึ่งแยกจากคลองแสนแสบไหลผ่านบึงใหญ่เก่าแก่ ตามประวัติของเขต บริเวณนั้นมีต้นกุ่มขึ้นมาก ชื่อต้นไม้จึงอยู่ทั้งในชื่อสายน้ำว่า คลองกุ่ม และในชื่อแหล่งน้ำว่า บึงกุ่ม"
+    ],
+    "https://gov.bangkok.go.th/OrganizationInfo/b3b98106-4b88-4d5f-b06d-c10adb5b5c16?categoryId=10f516d9-614a-45f1-a083-86ed00d040a8"
+  ],
+  "1029": [
+    [
+      "1902年7月30日，挽赐新县署启用。区署引述国家档案，旧署拆下来的木料，一部分做了围栏，一部分架成跨越帕蓝巴差功运河、通往新署的桥。",
+      "The new Bang Sue office opened on 30 July 1902. Citing the National Archives, the district records what became of the old building. Its timbers went into a fence and a bridge across Khlong Prem Prachakorn to the new office.",
+      "ที่ว่าการอำเภอบางซื่อแห่งใหม่เปิดเมื่อวันที่ 30 กรกฎาคม ร.ศ. 121 เอกสารหอจดหมายเหตุแห่งชาติที่เขตนำมาอ้างเล่าว่า ไม้จากที่ว่าการหลังเก่าถูกนำมาทำรั้วและสร้างสะพานข้ามคลองเปรมประชากรไปยังที่ว่าการหลังใหม่"
+    ],
+    "https://webportal.bangkok.go.th/public/user_files_editor/74/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%8B%E0%B8%B7%E0%B9%88%E0%B8%AD%20%2813-1-65%29.pdf#page=8"
+  ],
+  "1030": [
+    [
+      "乍都乍的名字先给了公园。「四轮」指四个十二年生肖周期，纪念拉玛九世四十八岁。1976年1月8日，国王赐名乍都乍公园。后来新区沿用了园名。",
+      "The park bore the name first. Chatuchak recalls four twelve-year cycles, marking King Bhumibol’s 48th birthday. He named the park on 8 January 1976. The new district later took its name from the park.",
+      "ชื่อจตุจักรมาจากสวนที่สร้างขึ้นในโอกาสรัชกาลที่ 9 ทรงเจริญพระชนมพรรษาครบสี่รอบหรือ 48 พรรษา พระองค์พระราชทานชื่อสวนจตุจักรเมื่อวันที่ 8 มกราคม 2519 ต่อมาจึงใช้ชื่อสวนเป็นชื่อเขต"
+    ],
+    "https://webportal.bangkok.go.th/chatuchak/page/sub/413/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99_Bangkok-PORTAL.pdf"
+  ],
+  "1031": [
+    [
+      "挽科廉一带旧属延纳瓦。区署记下村庄的两个名字。土瓦人聚居，村子叫「土瓦村」。村民常把水牛牵来买卖交换，街坊也叫它「水牛栏村」。",
+      "District history preserves two names from the days when this area belonged to Yan Nawa. Ban Thawai recalled families from Dawei. Ban Khok Khwai, the buffalo-pen village, recalled the regular trade in buffaloes.",
+      "เมื่อย่านนี้ยังขึ้นกับยานนาวา ผู้คนเรียกหมู่บ้านที่มีชาวทวายอาศัยอยู่มากว่าบ้านทวาย อีกชื่อหนึ่งคือบ้านคอกควาย เพราะชาวบ้านมักนำกระบือมาซื้อขายแลกเปลี่ยนกันที่นี่"
+    ],
+    "https://webportal.bangkok.go.th/bangkholaem/page/sub/18833/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%A1%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%82%E0%B8%95"
+  ],
+  "1032": [
+    [
+      "沿巴威运河向东看，水路远远越过今天的区界。拉玛五世时开凿的巴威武里隆运河，从帕卡农运河末端接到丹运河，通往北柳府的邦巴功河。",
+      "The waterway through Prawet reaches far beyond today’s district. Under Rama V, Khlong Prawet Buri Rom extended Khlong Phra Khanong to Khlong Dan, opening a route to the Bang Pakong River in Chachoengsao.",
+      "เส้นทางน้ำของประเวศไปไกลกว่าแนวเขตปัจจุบัน ในสมัยรัชกาลที่ 5 มีการขุดคลองประเวศบุรีรมย์ต่อจากปลายคลองพระโขนงไปเชื่อมคลองด่าน ออกสู่แม่น้ำบางปะกงที่ฉะเชิงเทรา"
+    ],
+    "https://dds.bangkok.go.th/ebook/%E0%B8%9B%E0%B8%B9%E0%B8%A1%E0%B8%95%E0%B8%B3%E0%B8%99%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%B2%E0%B8%A2%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%A1%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5.pdf#page=140"
+  ],
+  "1033": [
+    [
+      "空堤从前多稻田和菜园，居民乘船沿河做买卖。区名沿用水道的名字。至于水道为何叫「堤」，区署提出一种推测，岸边曾长着许多香兰草，泰语称作 toey。",
+      "Rice paddies and vegetable gardens once lined the waterways where residents traded by boat. Khlong Toei took its name from a canal. The district office suggests that pandan plants, or toei, growing along its banks may explain the canal’s name.",
+      "แต่ก่อนคลองเตยมีทั้งทุ่งนาและสวนผัก ชาวบ้านพายเรือค้าขายตามลำคลอง ชื่อท้องถิ่นมาจากชื่อคลอง ส่วนชื่อคลองนั้นทางเขตสันนิษฐานว่าอาจมาจากต้นเตยที่เคยขึ้นมากตามริมฝั่ง"
+    ],
+    "https://webportal.bangkok.go.th/public/khlongtoei/page/sub/40"
+  ],
+  "1034": [
+    [
+      "传说中的娜夫人常和帕卡农连在一起，供奉她的玛哈布寺却在今天萱銮区的安努路。萱銮旧属帕卡农县。把旧区界和今日地图叠起来，就能读懂传说里的地名。",
+      "Mae Nak’s legend carries the name Phra Khanong, yet Wat Mahabut, associated with her story, stands on On Nut Road in Suan Luang. Suan Luang once belonged to Phra Khanong district. The old map helps explain the name that survives in the tale.",
+      "ตำนานแม่นาคผูกกับชื่อพระโขนง แต่วัดมหาบุศย์ที่ผู้คนรู้จักจากเรื่องนี้อยู่บนถนนอ่อนนุชในสวนหลวง เมื่อย้อนดูเขตการปกครองเดิมจะพบว่าตำบลสวนหลวงเคยขึ้นกับอำเภอพระโขนง"
+    ],
+    "https://webportal.bangkok.go.th/public/user_files_editor/354/%E0%B8%B7study/69/1.%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%84%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%9D%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%95%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B8%AF%20%28%E0%B8%84%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B8%B1%E0%B8%99%20%E0%B8%84%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%A5%E0%B8%B2.pdf#page=90"
+  ],
+  "1035": [
+    [
+      "1820年，后来成为拉玛三世的王子率军乘船进入丹运河，在西岸的宗通寺前扎营过夜。次年未见缅军来袭，王子奉命回京，随后大规模修复了这座寺院。",
+      "In 1820 the prince who would become Rama III led troops by boat into Khlong Dan and camped outside Wat Chom Thong on its west bank. When the anticipated Burmese attack had not materialised the following year, he was recalled and undertook an extensive restoration of the temple.",
+      "ปี 2363 กรมหมื่นเจษฎาบดินทร์ซึ่งต่อมาคือรัชกาลที่ 3 ทรงนำทัพเรือเข้าคลองด่านและพักแรมหน้าวัดจอมทองฝั่งตะวันตก ปีถัดมาเมื่อไม่ปรากฏทัพพม่า จึงทรงได้รับพระบรมราชโองการให้กลับพระนคร แล้วทรงบูรณะวัดครั้งใหญ่"
+    ],
+    "https://www.finearts.go.th/archae/view/54674"
+  ],
+  "1036": [
+    [
+      "廊曼的名字留住了农田时代的地势。区署记述，旧都北面接近兰实平原的这一带，地势较高，洪水漫不到。过去这里有稻田和成片的萨盖树林，连大象也曾在此栖息。",
+      "The name Don Mueang recalls high ground beyond the reach of floods near the Rangsit plain. District history describes a landscape of paddies and sakae woodland north of the capital, once home even to elephants.",
+      "ชื่อดอนเมืองบอกลักษณะที่ดอนน้ำท่วมไม่ถึงทางเหนือของพระนครติดทุ่งรังสิต ประวัติของเขตเล่าว่าบริเวณนี้เคยมีทั้งป่าสะแกและทุ่งนา เป็นถิ่นอาศัยของสัตว์หลายชนิดรวมถึงช้าง"
+    ],
+    "https://gov.bangkok.go.th/OrganizationInfo/7711d61b-a4ed-4ef8-b5b5-ac3b0210ff10?categoryId=10f516d9-614a-45f1-a083-86ed00d040a8"
+  ],
+  "1037": [
+    [
+      "班库阿的占族织户从磅湛带来纺织手艺。织出的丝绸留作家用，也卖给沙巴吞宫里的人。在玛哈纳运河边可以卖布，装上船还可以一路卖到红统府。",
+      "Cham families in Ban Khrua brought weaving skills from Kampong Cham. They wove silk for home use and for customers at Sa Pathum Palace. They sold cloth along Khlong Maha Nak and travelled by boat to markets as far away as Ang Thong.",
+      "ชาวจามบ้านครัวนำฝีมือทอผ้ามาจากกัมปงจาม ผ้าไหมที่ทอมีทั้งไว้ใช้เองและขายให้เจ้านายในวังสระปทุม นอกจากขายริมคลองมหานาคแล้ว ยังนำผ้าลงเรือไปขายไกลถึงอ่างทอง"
+    ],
+    "https://webportal.bangkok.go.th/rspgbma/page/sub/24971/%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B9%80%E0%B8%97%E0%B8%A7%E0%B8%B5"
+  ],
+  "1038": [
+    [
+      "约1870年，拉抛村民合力盖了两三间僧舍。高地上取水不便，1874年村民和僧众决定迁往拉抛运河与颂甲贴运河交会的低地。水在哪里，决定了寺院后来安在哪里。",
+      "Around 1870 villagers built two or three monks’ huts. Water was hard to fetch on high ground. In 1874 residents and monks agreed to move to the low ground where Khlong Lat Phrao met Khlong Song Krathiam. Access to water shaped the choice of site.",
+      "ราวปี 2413 ชาวลาดพร้าวช่วยกันสร้างกุฏิสองสามหลัง แต่บนที่ดอนพระเณรหาน้ำใช้ลำบาก ปี 2417 ชาวบ้านกับคณะสงฆ์จึงตกลงย้ายมาที่ลุ่มตรงทางแยกคลองลาดพร้าวกับคลองทรงกระเทียมเพื่อให้ใช้น้ำได้สะดวก"
+    ],
+    "https://webportal.bangkok.go.th/latphrao/page/sub/19912/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99"
+  ],
+  "1040": [
+    [
+      "1995年，帕西乍能区署第一分处成立，起初还和总署共用办公地点。次年，分处搬到甘乍那披色路，租下四开间、四层高的连排店屋。挽凯独立设区前，居民就在这里办事。",
+      "In 1995 the first Phasi Charoen branch shared premises with its parent office. A year later it rented four adjoining four-storey shophouses on Kanchanaphisek Road. Residents came here for paperwork before Bang Khae had its own district office.",
+      "ปี 2538 สำนักงานเขตภาษีเจริญสาขา 1 ยังใช้ที่ทำการร่วมกับสำนักงานเขตเดิม ปีต่อมาจึงเช่าตึกแถวสี่ชั้นติดกันสี่คูหาบนถนนกาญจนาภิเษก ชาวบ้านมาติดต่อราชการที่นี่ก่อนมีเขตบางแค"
+    ],
+    "https://webportal.bangkok.go.th/bangkhae/page/sub/29012/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%A1%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%82%E0%B8%95"
+  ],
+  "1041": [
+    [
+      "「叻四」意为第四根标桩。博仁大学整理的地方故事，把这个名字追溯到开凿帕蓝巴差功运河时的测距办法。从帕敦恭甲盛运河一带起算，沿线约每四公里立一根桩。",
+      "Lak Si means the fourth marker. A local account published by Dhurakij Pundit University traces it to the digging of Khlong Prem Prachakorn. Starting near Khlong Phadung Krung Kasem, posts marked out the route at intervals of about four kilometres.",
+      "หลักสี่คือหลักบอกระยะลำดับที่สี่ ตามเรื่องราวที่มหาวิทยาลัยธุรกิจบัณฑิตย์รวบรวมไว้ เมื่อขุดคลองเปรมประชากรมีการปักหลักห่างกันราวสี่กิโลเมตร เริ่มนับจากบริเวณคลองผดุงกรุงเกษม"
+    ],
+    "https://www.dpu.ac.th/en/news/detail/dpu-laksi-creative-district-cultural-tourism-learning-community"
+  ],
+  "1042": [
+    [
+      "在曼谷地图上找赛迈的过去，得先向北翻到巴吞他尼府。赛迈原是该府南卢加县库阔乡的一个村名。约1945年，这片地方改归挽卿县，村名后来成了分区名和区名。",
+      "The search for Sai Mai starts north of Bangkok. It was a village in Khu Khot, Lam Luk Ka, in Pathum Thani province. Around 1945 the area passed to Bang Khen. The village name lived on as the name of a subdistrict and later a district.",
+      "หากตามหาสายไหมในอดีตต้องมองไปทางปทุมธานี เดิมเป็นชื่อหมู่บ้านในตำบลคูคต อำเภอลำลูกกา ราวปี 2488 พื้นที่นี้ย้ายมาขึ้นกับบางเขน ชื่อหมู่บ้านต่อมากลายเป็นชื่อแขวงและชื่อเขต"
+    ],
+    "https://webportal.bangkok.go.th/saimai/page/sub/4193/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99_Bangkok-PORTAL.pdf"
+  ],
+  "1043": [
+    [
+      "在稻田里，界线也能走人。农户把泥土垒高，分隔田块，进出田间就走这些田埂。区署讲述「长田埂」这个地名时，提起一片特别长的田，从红清真寺村尾、今天的自由泰路一带延伸出去。",
+      "A field boundary could double as a footpath. Farmers walked the raised banks that divided their rice plots. In explaining the name Khan Na Yao, or long rice bund, the district recalls an unusually long field stretching from the edge of Surao Daeng village near today’s Seri Thai Road.",
+      "ชาวนาเดินเข้าออกผืนนาบนคันดินที่ยกขึ้นแบ่งแปลงนา เรื่องเล่าที่มาของชื่อคันนายาวในเอกสารเขตกล่าวถึงนาผืนหนึ่งที่ยาวเป็นพิเศษ เริ่มจากท้ายหมู่บ้านสุเหร่าแดงแถบถนนเสรีไทยในปัจจุบัน"
+    ],
+    "https://webportal.bangkok.go.th/public/user_files_editor/49/ITA/67/O5/O5-1.pdf#page=5"
+  ],
+  "1044": [
+    [
+      "沙攀松在旧档里先后归过两个区。它曾是挽甲比八个分区之一。1989年9月，沙攀松和空昆、坎那耀一起改归汶昆。查找当年的居民资料，要顺着这几次区界变化往回走。",
+      "An old Saphan Sung address may appear under either of two districts. Once one of Bang Kapi’s eight subdistricts, it moved to Bueng Kum in September 1989 alongside Khlong Kum and Khan Na Yao. The date of a record matters when tracing an address.",
+      "ที่อยู่เก่าในสะพานสูงอาจปรากฏในเอกสารของสองเขต เดิมสะพานสูงเป็นหนึ่งในแปดแขวงของบางกะปิ เดือนกันยายน 2532 จึงย้ายไปขึ้นกับบึงกุ่มพร้อมกับคลองกุ่มและคันนายาว การค้นที่อยู่เก่าจึงต้องดูปีที่บันทึกด้วย"
+    ],
+    "https://webportal.bangkok.go.th/saphan/page/sub/16153/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%A1%E0%B8%B2%E0%B9%80%E0%B8%82%E0%B8%95"
+  ],
+  "1045": [
+    [
+      "旧时从城里向东北走约十六公里，今天的旺通郎一带还统称「挽甲比田野」。区署记下的景象是大片稻田夹着密林。这片开阔地还连着披耶泰和挽卿的田野。",
+      "About sixteen kilometres northeast of the old city, the area now called Wang Thonglang once formed part of Thung Bang Kapi. District history recalls broad rice fields broken by patches of dense woodland, adjoining the fields of Phaya Thai and Bang Khen.",
+      "บริเวณวังทองหลางในปัจจุบันเคยเรียกรวมกันว่าทุ่งบางกะปิ อยู่ทางตะวันออกเฉียงเหนือห่างจากพระนครราวสิบหกกิโลเมตร ประวัติของเขตเล่าถึงทุ่งนากว้างสลับป่าทึบ มีพื้นที่ต่อเนื่องไปถึงทุ่งพญาไทและทุ่งบางเขน"
+    ],
+    "https://webportal.bangkok.go.th/wangthonglang/page/sub/3788/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99_Bangkok-PORTAL.pdf"
+  ],
+  "1046": [
+    [
+      "空三哇这个名字曾出现在另一层区划上。1902年，拉玛五世把当时的空三哇县和盛桑、坚达、廊卓三县合成民武里府。那时的空三哇县后来改称民武里县，旧档里的同名地方与今天的区界并不等同。",
+      "In 1902 Rama V grouped the old Khlong Sam Wa district with Saen Saep, Chian Dap and Nong Chok to form Mueang Min Buri. The old district itself later took the name Min Buri. Its earlier name should not be read as a map of today’s boundaries.",
+      "ปี 2445 รัชกาลที่ 5 โปรดให้รวมอำเภอคลองสามวา แสนแสบ เจียรดับ และหนองจอกเป็นเมืองมีนบุรี อำเภอคลองสามวาในครั้งนั้นต่อมาเรียกว่าอำเภอมีนบุรี จึงควรระวังเมื่อนำชื่อคลองสามวาในเอกสารเก่ามาเทียบกับเขตปัจจุบัน"
+    ],
+    "https://webportal.bangkok.go.th/khlongsamwa/page/sub/3189/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%84%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%A7%E0%B8%B2/90/info/484265"
+  ],
+  "1047": [
+    [
+      "翻看挽那外寺的旧名录，会读到「帕卡农区挽那分区」。名录把寺院的位置写得很具体，北靠讪帕武路，南临挽那运河，西面是昭披耶河。行政地址变了，三条边界仍能帮人读懂旧地图。",
+      "An older directory places Wat Bang Na Nok in Bang Na subdistrict, Phra Khanong district. It locates the temple between Sanphawut Road to the north, Khlong Bang Na to the south and the Chao Phraya to the west. Those landmarks help locate an address whose district name has changed.",
+      "ทำเนียบวัดระบุที่อยู่เก่าของวัดบางนานอกว่าแขวงบางนา เขตพระโขนง ทิศเหนือติดถนนสรรพาวุธ ทิศใต้ติดคลองบางนา และทิศตะวันตกติดแม่น้ำเจ้าพระยา แม้ชื่อเขตในที่อยู่จะเปลี่ยนไป แต่ยังเทียบตำแหน่งจากแนวถนนและสายน้ำได้"
+    ],
+    "https://books.classstart.org/thai-buddhist-temples/02/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%81.html"
+  ],
+  "1048": [
+    [
+      "曼谷市府整理班赛运河的地方记忆时，记下了城西两种相邻的生计。稻农种田，园户栽蔬果。多条水道穿过他威瓦他那，给水田和菜园带来水，也把两种人家的生活连在一起。",
+      "Bangkok’s cultural record of Khlong Ban Sai recalls two livelihoods side by side west of the river. Some families grew rice, others raised fruit and vegetables. The canals crossing Thawi Watthana supplied both paddies and gardens.",
+      "บันทึกเรื่องคลองบ้านไทรของกรุงเทพมหานครเล่าถึงชาวนากับชาวสวนทางฝั่งธนบุรี คลองหลายสายที่ไหลผ่านทวีวัฒนาหล่อเลี้ยงทั้งนาข้าว แปลงผัก และสวนผลไม้ของครอบครัวในย่านนี้"
+    ],
+    "https://webportal.bangkok.go.th/culture/page/sub/12424/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99_Bangkok-PORTALpdf"
+  ],
+  "1049": [
+    [
+      "早在吞库独立设区以前，当地就已有清真寺登记在册。曼谷伊斯兰事务委员会的名录记载，库奈路的达伦纳伊姆清真寺于1949年9月1日登记。这是登记的日子，社群何时在这里落脚，还要另查。",
+      "A mosque was registered in Thung Khru long before it became a district. Bangkok’s Islamic committee lists 1 September 1949 as the registration date of Darun Na’im Mosque on Khru Nai Road. The entry leaves open when families first settled here.",
+      "มีการจดทะเบียนมัสยิดในทุ่งครุก่อนตั้งเขตมานาน มัสยิดดารุนน่าอีมบนถนนครุในมีวันจดทะเบียนตามข้อมูลของคณะกรรมการอิสลามประจำกรุงเทพมหานครคือ 1 กันยายน 2492 ส่วนชุมชนเริ่มตั้งถิ่นฐานเมื่อใดยังต้องค้นต่อ"
+    ],
+    "https://masjid.islamicbangkok.or.th/masjid/id/15538"
+  ],
+  "1050": [
+    [
+      "挽汶早在拉达那哥欣王朝初期的文学作品里就已作为村名出现。水道密布，土地肥沃，适合耕种。有人推测村名来自湿地里生长的芋类植物，当地称作 bon。文学记录能说明名字古老，词源仍待考证。",
+      "Early Rattanakosin literature mentions Bang Bon as a village. Fertile land and numerous canals favoured farming. One suggestion links the name to bon, a taro plant that grows in wet ground. The literary references attest to the name’s age but leave its origin open.",
+      "วรรณกรรมสมัยต้นรัตนโกสินทร์กล่าวถึงหมู่บ้านบางบอน พื้นดินอุดมสมบูรณ์และมีคลองหลายสายเหมาะแก่การเพาะปลูก มีข้อสันนิษฐานว่าชื่อหมู่บ้านอาจมาจากต้นบอนที่ขึ้นในที่ชื้น หลักฐานทางวรรณกรรมบอกได้ว่าชื่อนี้เก่าแก่ ส่วนที่มายังต้องสืบค้น"
+    ],
+    "https://backup.baanlaesuan.com/231989/plant-scoop/13-bangkok-area/"
+  ]
+};
 function portrait(r){
+ const historyEntry=localHistories[r[0]];
  const chapters=readings[r[0]];
  const [now,old,y,ids,local]=portraits[r[0]],th=lang==='th',date=th?y+543:y;
  const find=k=>data.find(a=>a[0]===k);
@@ -394,7 +590,9 @@ function portrait(r){
  const timeline=ids.length?t(date+' 年，曼谷市从以下辖区划出土地，设立今天的'+r[3]+'区。','In '+date+', '+r[2]+' was formed from territory previously administered by the following '+(ids.length===1?'district.':'districts.'),'พ.ศ. '+date+' ตั้งเขต'+r[1]+' โดยแบ่งพื้นที่จากเขตต่อไปนี้')+'<br>'+ids.map(jump).join(' '):t('1973 年曼谷划定的首批 24 区之一。','One of the 24 districts in Bangkok’s 1973 division.','หนึ่งใน 24 เขตตามการแบ่งกรุงเทพมหานครเมื่อ พ.ศ. 2516');
  const extra=changes.length?'<br>'+t('后来分出的辖区','Later divisions','เขตที่แยกออกภายหลัง')+'<br>'+changes.map(([k,v])=>(v[2]+(th?543:0))+' '+jump(k)).join(' '):'';
  const links=ext(local,t('地方资料','Local record','ข้อมูลท้องถิ่น'))+' · '+ext('https://webportal.bangkok.go.th/ard/page/sub/30989/การแบ่งพื้นที่เขตปกครอง-50-เขต',t('市府区划史','BMA boundaries','การแบ่งเขต'))+' · '+ext('https://www.nso.go.th/nsoweb/storage/ebook/2023/20230511012916_64320.pdf#page=29',t('国家统计局','NSO','สสช.'))+' · '+ext('https://wb.beijing.gov.cn/home/yhcs/sjyhcs/csgk/202408/t20240808_3769327.html',t('中文市情','City profile · ZH','ข้อมูลเมือง · จีน'))+(r[0]==='1013'?' · '+ext('https://old.tap-magazine.net/index.php/cn/2019/12/23/chinatown-1-2/',t('唐人街','Chinatown','เยาวราช')):'');
- return '<section class="portrait"><h3>'+t('今日街区','The district today','ย่านนี้ในวันนี้')+'</h3><p>'+t(...now)+'</p><h3>'+t('历史沿革','How the district took shape','ความเป็นมา')+'</h3>'+(chapters?reading(chapters[0]):old.length?'<p>'+t(...old)+'</p>':'')+'<div>'+timeline+extra+'</div>'+(chapters?'<h3 class="street">'+t('街巷与照护','Community and care','ชุมชนและการดูแล')+'</h3>'+chapters.slice(1).map(reading).join(''):'')+'<details><summary>'+t('资料与延伸阅读','Sources and further reading','แหล่งข้อมูลและเรื่องอ่านเพิ่มเติม')+'</summary>'+links+'</details></section>'
+ return '<section class="portrait"><h3>'+t('今日街区','The district today','ย่านนี้ในวันนี้')+'</h3><p>'+t(...now)+'</p><h3>'+t('历史沿革','How the district took shape','ความเป็นมา')+'</h3>'+(chapters?reading(chapters[0]):historyEntry?
+ '<div class="reading"><p>'+t(...historyEntry[0])+'</p>'+ext(historyEntry[1],t('本段出处','Source for this passage','ที่มาของเรื่อง'))+'</div>':
+ old.length?'<p>'+t(...old)+'</p>':'')+'<div>'+timeline+extra+'</div>'+(chapters?'<h3 class="street">'+t('街巷与照护','Community and care','ชุมชนและการดูแล')+'</h3>'+chapters.slice(1).map(reading).join(''):'')+'<details><summary>'+t('资料与延伸阅读','Sources and further reading','แหล่งข้อมูลและเรื่องอ่านเพิ่มเติม')+'</summary>'+links+'</details></section>'
 }
 function care(rows){
  return '<details class="care"><summary>'+t('公共卫生与长者津贴 · 邻区对照','Public health and older people’s allowance','สาธารณสุขและเบี้ยยังชีพผู้สูงอายุ')+'</summary><table><thead><tr><th>'+t('区','District','เขต')+'</th><th>'+t('卫生中心举例','Health centre','ศูนย์ฯ ตัวอย่าง')+'</th><th>'+t('津贴 2019','Allowance 2019','เบี้ยฯ 2562')+'</th></tr></thead><tbody>'+rows.map(r=>{const [n,u]=portraits[r[0]][5];return '<tr><td>'+t(r[3],r[2],r[1])+'</td><td>'+ext(u,'№ '+n)+'</td><td>'+portraits[r[0]][6].toFixed(2)+'%</td></tr>'}).join('')+'</tbody></table><small>'+t('列举市府卫生中心，服务范围请查原站。百分比为 2019 年 9 月在册长者领取生活津贴的比例。原报告部分图表有差异，此处统一转录图 8，供历史参考。','Selected BMA health centres. Check service areas at source. Percentages show registered older people receiving the allowance in September 2019. Figures differ within the report. This historical comparison follows chart 8 throughout.','ยกตัวอย่างศูนย์บริการสาธารณสุข โปรดตรวจพื้นที่รับผิดชอบจากต้นทาง ร้อยละของผู้สูงอายุตามทะเบียนที่รับเบี้ยยังชีพ ณ กันยายน 2562 ตัวเลขบางตารางต่างกัน จึงใช้ภาพที่ 8 ทุกเขตเพื่อศึกษาอดีต')+' '+ext('https://webportal.bangkok.go.th/public/user_files_editor/130/GIS_STAT/GIS_STAT_02.pdf','BMA · 8')+'</small></details>'

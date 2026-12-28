@@ -1,0 +1,56 @@
+import {readFileSync} from 'node:fs'
+import vm from 'node:vm'
+import assert from 'node:assert/strict'
+const page=readFileSync(process.argv[2]||new URL('../v05/bangkok.html',import.meta.url),'utf8')
+const nodes=new Map()
+function node(key){
+ if(!nodes.has(key)) nodes.set(key,{style:{},dataset:{},value:'',setAttribute(){},removeAttribute(){},previousElementSibling:{},querySelectorAll:()=>[]})
+ return nodes.get(key)
+}
+const document={documentElement:{},getElementById:node,querySelector:node,querySelectorAll:()=>[]}
+const ctx=vm.createContext({document,window:{},location:new URL('file:///bangkok.html#1001'),history:{replaceState(){}},URL,URLSearchParams,innerWidth:390})
+const run=s=>vm.runInContext(s,ctx)
+run(page.split('<script>')[1].split(';(()=>{')[0])
+assert.equal(run('data.length'),50)
+assert.deepEqual(Object.keys(run('readings')),['1001','1028','1039'])
+const links=new Set()
+for(const r of run('data')){
+ ctx.r=r
+ for(const [i,l] of ['zh','en','th'].entries()){
+  run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
+  assert.equal(document.documentElement.lang,i?l:'zh-CN')
+  const html=node('info').innerHTML
+  const blocks=run('readings[r[0]]')
+  assert.equal((html.match(/class="reading"/g)||[]).length,blocks?3:0)
+  for(const b of blocks||[]){
+   for(const field of [b.title,b.copy]){
+    assert.equal(field.length,3)
+    field.forEach((s,j)=>assert.equal(html.includes(s),i===j))
+   }
+   for(const id of b.refs){
+    const [url,label]=run('readingSources')[id]
+    assert.equal(new URL(url).protocol,'https:')
+    assert.ok(html.includes('href="'+url+'"')&&html.includes(label[i]))
+    links.add(url)
+   }
+  }
+  run('localView=true;part=0;map()')
+  assert.ok(node('places').innerHTML.includes('data-sub="0"'))
+  assert.ok(node('route').href.includes('google'))
+ }
+}
+assert.equal(links.size,18)
+console.log('PASS 50 districts × 3 languages, local maps, 9 readings, 18 source links')
+// Optional comparison against an earlier Bangkok page from the same release.
+if(process.argv[3]){
+ const baseline=readFileSync(process.argv[3],'utf8')
+ const prior=vm.createContext({document,window:{},location:ctx.location,URL,URLSearchParams})
+ vm.runInContext(baseline.split('<script>')[1].split(';(()=>{')[0],prior)
+ const snapshot="JSON.stringify([data,outlines])"
+ assert.equal(run(snapshot),vm.runInContext(snapshot,prior))
+ for(const l of ['zh','en','th']){
+  const expr="lang='"+l+"';data.filter(r=>!['1001','1028','1039'].includes(r[0])).map(portrait).join('')"
+  assert.equal(run(expr),vm.runInContext(expr,prior))
+ }
+ console.log('PASS unchanged district data, outlines and 47 other portraits × 3 languages')
+}

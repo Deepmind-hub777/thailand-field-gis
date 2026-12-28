@@ -14,7 +14,7 @@ run(page.split('<script>')[1].split(';(()=>{')[0])
 assert.equal(run('data.length'),50)
 assert.deepEqual(Object.keys(run('readings')),['1001','1028','1039'])
 const extra=run('communityReadings')
-assert.deepEqual(Object.keys(extra),['1002','1003','1004','1007','1008','1009','1010','1011','1012','1013','1014','1015','1016','1018','1019','1020','1021','1024','1026','1029','1030','1031','1033','1036','1037','1046','1047'])
+assert.deepEqual(Object.keys(extra),['1002','1003','1004','1006','1007','1008','1009','1010','1011','1012','1013','1014','1015','1016','1018','1019','1020','1021','1024','1026','1029','1030','1031','1033','1036','1037','1044','1045','1046','1047'])
 const links=new Set()
 const histories=run("localHistories")
 assert.equal(Object.keys(histories).length,24)
@@ -25,7 +25,7 @@ for(const r of run('data')){
   run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
   assert.equal(document.documentElement.lang,i?l:'zh-CN')
   const html=node('info').innerHTML
-  if(['1002','1003','1007','1008','1009','1010','1011','1012','1014','1016','1018','1019','1020','1021','1024'].includes(r[0])) assert.ok(html.includes(run('portraits[r[0]][1]')[i]))
+  if(['1002','1003','1006','1007','1008','1009','1010','1011','1012','1014','1016','1018','1019','1020','1021','1024'].includes(r[0])) assert.ok(html.includes(run('portraits[r[0]][1]')[i]))
   if(r[0]==='1029') assert.ok(!html.includes(['阿披瓦中央车站','Krung Thep Aphiwat','สถานีกลางกรุงเทพอภิวัฒน์'][i]))
   if(['1030','1036'].includes(r[0])) assert.ok(html.includes(['阿披瓦中央车站','Krung Thep Aphiwat','สถานีกลางกรุงเทพอภิวัฒน์'][i]))
   const entry=histories[r[0]]
@@ -59,13 +59,13 @@ for(const r of run('data')){
   assert.ok(node('route').href.includes('google'))
  }
 }
-assert.equal(links.size,132)
-console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 63 readings and 132 unique reading links')
+assert.equal(links.size,142)
+console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 69 readings and 142 unique reading links')
 // Optional comparison against an earlier Bangkok page from the same release.
 if(process.argv[3]){
  const baseline=readFileSync(process.argv[3],'utf8')
  const prior=vm.createContext({document,window:{},location:ctx.location,URL,URLSearchParams})
- prior.changed={"1009":true,"1011":true,"1047":true}
+ prior.changed={"1006":true,"1044":true,"1045":true}
  ctx.changed=prior.changed
  vm.runInContext(baseline.split('<script>')[1].split(';(()=>{')[0],prior)
  const snapshot="JSON.stringify([data,outlines,portraits,localHistories,readings])"

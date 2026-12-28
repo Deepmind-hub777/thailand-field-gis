@@ -18,8 +18,8 @@ with sync_playwright() as w:
      if(document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'overflow')
      const panel=document.querySelector('.faith')
      panel.open=true
-     if(id==="1004"||id==="1032")for(const section of panel.querySelectorAll('details'))section.open=true
-     if(panel.querySelectorAll('article').length!==29||panel.querySelectorAll('a').length!==53||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'faith')
+     if(["1004","1032","1047","1003","1001"].includes(id))for(const section of panel.querySelectorAll('details'))section.open=true
+     if(panel.querySelectorAll('article').length!==34||panel.querySelectorAll('a').length!==60||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'faith')
      panel.open=false
      const box=document.querySelector('.visits')
      if(visitLinks[id]){

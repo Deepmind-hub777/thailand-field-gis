@@ -141,8 +141,8 @@ if(process.argv[3]){
  }
 }
 const faith=run('faithRows'), sources=run('faithRefs')
-assert.equal(faith.length,29)
-assert.equal(Object.keys(sources).length,53)
+assert.equal(faith.length,34)
+assert.equal(Object.keys(sources).length,60)
 for(const [g,k,ids,n,b] of faith){
  assert.ok(['city','country','nearby','lens'].includes(k)||districts.some(r=>r[0]===k))
  assert.equal(n.length,3);assert.equal(b.length,3)
@@ -152,12 +152,31 @@ for(const [i,language] of ['zh','en','th'].entries()){
  run("lang='"+language+"'")
  for(const k of ['all',...districts.map(x=>x[0])]){
   const html=run("faithPanel('"+k+"')")
-  assert.equal((html.match(/<article>/g)||[]).length,29)
-  assert.equal((html.match(/<a href/g)||[]).length,53)
+  assert.equal((html.match(/<article>/g)||[]).length,34)
+  assert.equal((html.match(/<a href/g)||[]).length,60)
   for(const [g,key,ids,n,b] of faith){
    assert.ok(html.includes(n[i])&&html.includes(b[i]))
    assert.ok(!b.some((s,j)=>i!==j&&html.includes(s)))
   }
  }
 }
-console.log('PASS 29 faith notes and 53 sources across three languages')
+console.log('PASS 34 faith notes and 60 sources across three languages')
+const scoped=faith.filter(x=>/^10\d{2}$/.test(x[1]))
+assert.equal(scoped.length,21)
+assert.equal(new Set(scoped.map(x=>x[1])).size,17)
+assert.equal(new Set(faith.flatMap(x=>x[2])).size,60)
+for(const [i,l] of ['zh','en','th'].entries()){
+ run("lang='"+l+"'")
+ for(const [k] of districts){
+  const notice=['本区地方资料待补','Local records pending','อยู่ระหว่างรวบรวมข้อมูลเขตนี้'][i]
+  assert.equal(run("faithPanel('"+k+"')").includes(notice),!scoped.some(x=>x[1]===k))
+ }
+}
+if(process.argv[3]){
+ const original=readFileSync(process.argv[3],'utf8')
+ if(original.includes('const faithRows=')){
+  const oldRows=JSON.parse(original.split('const faithRows=')[1].split(';\n')[0])
+  assert.equal(JSON.stringify(faith.slice(0,oldRows.length)),JSON.stringify(oldRows))
+ }
+}
+console.log('PASS 17 districts with records, 33 pending, notices in three languages')

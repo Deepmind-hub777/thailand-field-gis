@@ -1,0 +1,37 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys, os
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+ for width in [360,412,1280]:
+  ctx=b.new_context(viewport={'width':width,'height':850},is_mobile=width<500,has_touch=width<500,offline=True)
+  page=ctx.new_page();errors=[]
+  page.on('pageerror',lambda e: errors.append(str(e)))
+  page.goto(Path(sys.argv[1]).resolve().as_uri()+'#1040')
+  print(width,page.locator('#mapReady').inner_text(),page.evaluate('document.documentElement.scrollWidth'),flush=True)
+  res=page.evaluate("""()=>{let failures=[],count=0,sub=0;
+  for(const l of ['zh','en','th']){
+    document.querySelector('[data-l='+l+']').click()
+    for(const r of data){
+     const id=r[0];$('names').value=id;$('names').dispatchEvent(new Event('change'));
+     if(sel?.[0]!=id||!document.querySelector('.portrait')||document.documentElement.lang!=(l==='zh'?'zh-CN':l))failures.push(id+'render')
+     if(document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'overflow')
+     $('center').click()
+     if(!localView||document.querySelectorAll('#places button').length!==r[12].length)failures.push(id+'local')
+     for(let i=0;i<r[12].length;i++){
+       document.querySelector('#places button[data-sub="'+i+'"]').click()
+       if(part!==i||!decodeURIComponent($('route').href).includes(r[12][i][0]))failures.push(id+'route')
+       sub++
+     }
+     if(document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'localOverflow')
+     $('center').click();count++
+    }
+  }
+  return [count,sub,failures.length,failures.slice(0,10)]}""")
+  print(res,errors,flush=True)
+  assert res[:3]==[150,540,0] and not errors
+  page.reload(); state=page.evaluate('[sel?.[0],lang,$("mapReady").dataset.state]')
+  print('reload',state,flush=True)
+  assert state==['1050','th','file'] and not errors
+  ctx.close()
+ b.close()

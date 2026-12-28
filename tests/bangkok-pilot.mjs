@@ -20,7 +20,7 @@ const extra=run('communityReadings')
 assert.deepEqual(Object.keys(extra),['1002', '1003', '1004', '1005', '1006', '1007', '1008', '1009', '1010', '1011', '1012', '1013', '1014', '1015', '1016', '1017', '1018', '1019', '1020', '1021', '1022', '1023', '1024', '1025', '1026', '1027', '1029', '1030', '1031', '1032', '1033', '1034', '1035', '1036', '1037', '1038', '1040', '1041', '1042', '1043', '1044', '1045', '1046', '1047', '1048', '1049', '1050'])
 const links=new Set()
 const histories=run("localHistories")
-assert.equal(Object.keys(histories).length,24)
+assert.equal(Object.keys(histories).length,47)
 assert.equal(run("data.filter(r=>readings[r[0]]||localHistories[r[0]]||portraits[r[0]][1].length===3).length"),50)
 for(const r of run('data')){
  ctx.r=r
@@ -28,16 +28,17 @@ for(const r of run('data')){
   run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
   assert.equal(document.documentElement.lang,i?l:'zh-CN')
   const html=node('info').innerHTML
-  if(['1002','1003','1005','1006','1007','1008','1009','1010','1011','1012','1014','1016','1017','1018','1019','1020','1021','1022','1023','1024'].includes(r[0])) assert.ok(html.includes(run('portraits[r[0]][1]')[i]))
   if(r[0]==='1029') assert.ok(!html.includes(['阿披瓦中央车站','Krung Thep Aphiwat','สถานีกลางกรุงเทพอภิวัฒน์'][i]))
   if(['1030','1036'].includes(r[0])) assert.ok(html.includes(['阿披瓦中央车站','Krung Thep Aphiwat','สถานีกลางกรุงเทพอภิวัฒน์'][i]))
   const entry=histories[r[0]]
   if(entry){
-   const [copy,url]=entry
+   const [copy,...urls]=entry
    assert.equal(copy.length,3)
-   assert.ok(!run("portraits[r[0]][1].length || readings[r[0]]"))
-   assert.equal(new URL(url).protocol,"https:")
-   assert.ok(html.includes(url.replaceAll("&","&amp;")))
+   assert.ok(urls.length && !run("portraits[r[0]][1].length || readings[r[0]]"))
+   for(const url of urls){
+    assert.equal(new URL(url).protocol,"https:")
+    assert.ok(html.includes(url.replaceAll("&","&amp;")))
+   }
    copy.forEach((s,j)=>assert.equal(html.includes(s),i===j))
   }
   const blocks=run('readings[r[0]]')||extra[r[0]]
@@ -63,19 +64,35 @@ for(const r of run('data')){
  }
 }
 assert.equal(links.size,205)
-console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 103 readings and 205 unique reading links')
-// Optional comparison against an earlier Bangkok page from the same release.
+console.log('PASS 50 districts × 3 languages, local maps, 47 local histories plus 103 readings and 205 unique reading links')
+// Compare the map and community readings independently of edited district history.
 if(process.argv[3]){
- const baseline=readFileSync(process.argv[3],'utf8')
  const prior=vm.createContext({document,window:{},location:ctx.location,URL,URLSearchParams})
- prior.changed={"1049": true, "1050": true}
- ctx.changed=prior.changed
- vm.runInContext(baseline.split('<script>')[1].split(';(()=>{')[0],prior)
- const snapshot="JSON.stringify([data,outlines,portraits,localHistories,readings])"
+ vm.runInContext(readFileSync(process.argv[3],'utf8').split('<script>')[1].split(';(()=>{')[0],prior)
+ const snapshot='JSON.stringify([data,outlines,readings,communityReadings,readingSources])'
  assert.equal(run(snapshot),vm.runInContext(snapshot,prior))
- for(const l of ['zh','en','th']){
-  const expr="lang='"+l+"';data.filter(r=>!changed[r[0]]).map(portrait).join('')"
-  assert.equal(run(expr),vm.runInContext(expr,prior))
- }
- console.log('PASS district data and outlines checked and 48 unchanged portraits × 3 languages')
+ console.log('PASS unchanged boundaries, district metrics, community texts and reading references')
 }
+const districts=Array.from(run('data'))
+const missing=[]
+let total=0, mapped=0, neighbors=0
+for(const row of districts){
+ const id=row[0], names=row[12], near=Array.from(row[13])
+ const shapes=Array.from(run('outlines')[id],a=>a[0])
+ total+=names.length
+ if(shapes.includes(-1)){
+  assert.deepEqual(shapes,[-1])
+  missing.push(id)
+ }else{
+  assert.deepEqual([...new Set(shapes)].sort((a,b)=>a-b),Array.from(names,(_,i)=>i))
+  mapped+=names.length
+ }
+ assert.equal(new Set(near).size,near.length)
+ for(const k of near){
+  assert.ok(k!==id && districts.find(x=>x[0]===k)?.[13].includes(id))
+  neighbors++
+ }
+}
+assert.deepEqual(missing,['1009','1014','1026','1034','1044','1047','1050'])
+assert.deepEqual([total,mapped,neighbors],[180,162,246])
+console.log('PASS 180 names, 162 indexed subdistricts, 7 outline-only districts, 123 reciprocal neighbor pairs')

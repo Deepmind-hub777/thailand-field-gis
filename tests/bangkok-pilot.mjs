@@ -141,8 +141,8 @@ if(process.argv[3]){
  }
 }
 const faith=run('faithRows'), sources=run('faithRefs')
-assert.equal(faith.length,34)
-assert.equal(Object.keys(sources).length,60)
+assert.equal(faith.length,35)
+assert.equal(Object.keys(sources).length,62)
 for(const [g,k,ids,n,b] of faith){
  assert.ok(['city','country','nearby','lens'].includes(k)||districts.some(r=>r[0]===k))
  assert.equal(n.length,3);assert.equal(b.length,3)
@@ -152,19 +152,19 @@ for(const [i,language] of ['zh','en','th'].entries()){
  run("lang='"+language+"'")
  for(const k of ['all',...districts.map(x=>x[0])]){
   const html=run("faithPanel('"+k+"')")
-  assert.equal((html.match(/<article>/g)||[]).length,34)
-  assert.equal((html.match(/<a href/g)||[]).length,60)
+  assert.equal((html.match(/<article>/g)||[]).length,35)
+  assert.equal((html.match(/<a href/g)||[]).length,62)
   for(const [g,key,ids,n,b] of faith){
    assert.ok(html.includes(n[i])&&html.includes(b[i]))
    assert.ok(!b.some((s,j)=>i!==j&&html.includes(s)))
   }
  }
 }
-console.log('PASS 34 faith notes and 60 sources across three languages')
+console.log('PASS 35 faith notes and 62 sources across three languages')
 const scoped=faith.filter(x=>/^10\d{2}$/.test(x[1]))
-assert.equal(scoped.length,21)
+assert.equal(scoped.length,22)
 assert.equal(new Set(scoped.map(x=>x[1])).size,17)
-assert.equal(new Set(faith.flatMap(x=>x[2])).size,60)
+assert.equal(new Set(faith.flatMap(x=>x[2])).size,62)
 for(const [i,l] of ['zh','en','th'].entries()){
  run("lang='"+l+"'")
  for(const [k] of districts){
@@ -176,7 +176,14 @@ if(process.argv[3]){
  const original=readFileSync(process.argv[3],'utf8')
  if(original.includes('const faithRows=')){
   const oldRows=JSON.parse(original.split('const faithRows=')[1].split(';\n')[0])
-  assert.equal(JSON.stringify(faith.slice(0,oldRows.length)),JSON.stringify(oldRows))
+  assert.equal(JSON.stringify(faith.slice(0,oldRows.length)),JSON.stringify(oldRows).replaceAll('泰国基督教会','泰国基督教总会').replaceAll('泰国福音团契','泰国基督教联会'))
  }
 }
 console.log('PASS 17 districts with records, 33 pending, notices in three languages')
+
+for(const [id,expected] of Object.entries({cct:'泰国基督教总会（CCT）',eft:'泰国基督教联会（EFT）',tbc:'泰国浸信会（TBC）'})){
+ const matches=faith.filter(r=>r[2].includes(id))
+ assert.equal(matches.length,1)
+ assert.equal(matches[0][3][0],expected)
+}
+assert.ok(!/泰国基督教会|泰国福音团契/.test(page))

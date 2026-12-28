@@ -4,6 +4,8 @@ const pages=shell.slice(0,3);
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(core);
  await c.addAll(pages.map(url=>new Request(url,{cache:'reload'})));
+ const books=await caches.open(media);
+ if(await books.match(root+'plates/intro-01.webp')&&!await books.match(root+'plates/cover-00.webp'))await books.add(root+'plates/cover-00.webp');
  await self.skipWaiting()
 })());
 self.onactivate=e=>e.waitUntil(self.clients.claim());
@@ -28,7 +30,7 @@ async function serve(req,key){
 self.onfetch=e=>{
  const req=e.request;if(req.method!=='GET')return;
  const u=new URL(req.url);u.search='';u.hash='';
- const key=u.href===root?shell[0]:u.href;
+ const key=(u.href===root||u.href===root+'read.html')?shell[0]:u.href;
  if(shell.includes(key)){
   const refresh=async()=>{const res=await fetch(req);if(res.ok&&res.status===200)await(await caches.open(core)).put(key,res.clone());return res};
   const hit=caches.match(key,{cacheName:core});

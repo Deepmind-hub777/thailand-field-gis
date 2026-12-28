@@ -16,6 +16,12 @@ with sync_playwright() as w:
      const id=r[0];$('names').value=id;$('names').dispatchEvent(new Event('change'));
      if(sel?.[0]!=id||!document.querySelector('.portrait')||document.documentElement.lang!=(l==='zh'?'zh-CN':l))failures.push(id+'render')
      if(document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'overflow')
+     const box=document.querySelector('.visits')
+     if(visitLinks[id]){
+       box.open=true
+       if(box.querySelectorAll('a').length!==visitLinks[id].length||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'visits')
+       box.open=false
+     }else if(box)failures.push(id+'unexpected')
      const care=document.querySelector('details.care')
      care.open=true
      if(!care.querySelector('.centreNav a')||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'care')

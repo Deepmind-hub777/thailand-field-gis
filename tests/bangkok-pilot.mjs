@@ -14,7 +14,7 @@ run(page.split('<script>')[1].split(';(()=>{')[0])
 assert.equal(run('data.length'),50)
 assert.deepEqual(Object.keys(run('readings')),['1001','1028','1039'])
 const extra=run('communityReadings')
-assert.deepEqual(Object.keys(extra),['1003','1004','1010','1013','1015','1016','1019','1020','1026','1029','1030','1033','1036','1037','1046'])
+assert.deepEqual(Object.keys(extra),['1002','1003','1004','1007','1010','1013','1014','1015','1016','1019','1020','1026','1029','1030','1033','1036','1037','1046'])
 const links=new Set()
 const histories=run("localHistories")
 assert.equal(Object.keys(histories).length,24)
@@ -25,7 +25,7 @@ for(const r of run('data')){
   run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
   assert.equal(document.documentElement.lang,i?l:'zh-CN')
   const html=node('info').innerHTML
-  if(['1003','1010','1016','1019','1020'].includes(r[0])) assert.ok(html.includes(run('portraits[r[0]][1]')[i]))
+  if(['1002','1003','1007','1010','1014','1016','1019','1020'].includes(r[0])) assert.ok(html.includes(run('portraits[r[0]][1]')[i]))
   if(r[0]==='1029') assert.ok(!html.includes(['阿披瓦中央车站','Krung Thep Aphiwat','สถานีกลางกรุงเทพอภิวัฒน์'][i]))
   if(['1030','1036'].includes(r[0])) assert.ok(html.includes(['阿披瓦中央车站','Krung Thep Aphiwat','สถานีกลางกรุงเทพอภิวัฒน์'][i]))
   const entry=histories[r[0]]
@@ -59,16 +59,16 @@ for(const r of run('data')){
   assert.ok(node('route').href.includes('google'))
  }
 }
-assert.equal(links.size,80)
-console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 39 readings and 80 unique reading links')
+assert.equal(links.size,92)
+console.log('PASS 50 districts × 3 languages, local maps, 24 local histories plus 45 readings and 92 unique reading links')
 // Optional comparison against an earlier Bangkok page from the same release.
 if(process.argv[3]){
  const baseline=readFileSync(process.argv[3],'utf8')
  const prior=vm.createContext({document,window:{},location:ctx.location,URL,URLSearchParams})
- prior.changed={"1029":true,"1030":true,"1036":true}
+ prior.changed={"1002":true,"1007":true,"1014":true}
  ctx.changed=prior.changed
  vm.runInContext(baseline.split('<script>')[1].split(';(()=>{')[0],prior)
- const snapshot="JSON.stringify([data,outlines,Object.entries(portraits).map(([id,v])=>[id,(id==='1029'||id==='1036')?v.slice(1):v]),localHistories,readings])"
+ const snapshot="JSON.stringify([data,outlines,portraits,localHistories,readings])"
  assert.equal(run(snapshot),vm.runInContext(snapshot,prior))
  for(const l of ['zh','en','th']){
   const expr="lang='"+l+"';data.filter(r=>!changed[r[0]]).map(portrait).join('')"

@@ -200,7 +200,8 @@ if(process.argv[3]){
   const oldSources=JSON.parse(original.split('const faithRefs=')[1].split(';\n')[0])
   for(const [key,value] of Object.entries(oldSources))assert.equal(JSON.stringify(sources[key]),JSON.stringify(value))
   if(original.includes('const caseSources=')){
-   assert.equal(run('JSON.stringify(caseSources)'),JSON.stringify(JSON.parse(original.split('const caseSources=')[1].split(';\n')[0])))
+   const previousSources=JSON.parse(original.split('const caseSources=')[1].split(';\n')[0])
+   for(const [id,refs] of Object.entries(previousSources))assert.equal(JSON.stringify(run('caseSources')[id]),JSON.stringify(refs))
   }
 
  }
@@ -218,3 +219,17 @@ const lds=faith.filter(x=>x[2].includes('lds')||x[2].includes('ldm'))
 assert.equal(lds.length,1)
 assert.equal(lds[0][0],2)
 assert.equal(lds[0][2].length,5)
+
+const newEssays=['1004','1008','1033']
+for(const key of newEssays){
+ const entries=run('caseText')[key]
+ assert.equal(entries.length,3)
+ for(const [i,l] of ['zh','en','th'].entries()){
+  run("lang='"+l+"'")
+  const note=run("caseNote('"+key+"')")
+  entries.forEach((story,j)=>assert.equal(note.includes(story),i===j))
+  assert.ok(note.includes(run('caseTitles')[key][i]))
+  for(const [url,label] of run('caseSources')[key])assert.ok(note.includes(url)&&note.includes(label[i]))
+ }
+}
+console.log('PASS three district essays, languages and sources')

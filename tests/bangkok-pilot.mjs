@@ -141,8 +141,8 @@ if(process.argv[3]){
  }
 }
 const faith=run('faithRows'), sources=run('faithRefs')
-assert.equal(faith.length,36)
-assert.equal(Object.keys(sources).length,66)
+assert.equal(faith.length,37)
+assert.equal(Object.keys(sources).length,67)
 for(const [g,k,ids,n,b] of faith){
  assert.ok(['city','country','nearby','lens'].includes(k)||districts.some(r=>r[0]===k))
  assert.equal(n.length,3);assert.equal(b.length,3)
@@ -161,8 +161,8 @@ for(const [i,language] of ['zh','en','th'].entries()){
   }
  }
 }
-console.log('PASS 36 notes, 66 reference keys, 27 additional church citations and 6 map links')
-for(const [id,district] of Object.entries({mc:'1008',sl:'1004',sth:'1004',histBK:'1004',ecb:'1033',watt:'1039'})){
+console.log('PASS 37 notes, 67 reference keys, 36 additional church citations and 7 map links')
+for(const [id,district] of Object.entries({grace:'1039',mc:'1008',sl:'1004',sth:'1004',histBK:'1004',ecb:'1033',watt:'1039'})){
  const row=faith.filter(x=>x[2][0]===id)
  assert.equal(row.length,1)
  assert.equal(row[0][1],district)
@@ -182,9 +182,9 @@ for(const [id,district] of Object.entries({mc:'1008',sl:'1004',sth:'1004',histBK
  }
 }
 const scoped=faith.filter(x=>/^10\d{2}$/.test(x[1]))
-assert.equal(scoped.length,23)
+assert.equal(scoped.length,24)
 assert.equal(new Set(scoped.flatMap(x=>[x[1],...(x[5]||[])])).size,18)
-assert.equal(new Set(faith.flatMap(x=>x[2])).size,66)
+assert.equal(new Set(faith.flatMap(x=>x[2])).size,67)
 for(const [i,l] of ['zh','en','th'].entries()){
  run("lang='"+l+"'")
  for(const [k] of districts){
@@ -195,7 +195,7 @@ if(process.argv[3]){
  const original=readFileSync(process.argv[3],'utf8')
  if(original.includes('const faithRows=')){
   const oldRows=JSON.parse(original.split('const faithRows=')[1].split(';\n')[0])
-  const fixed=row=>run('churchKeys').includes(row[2][0])?[...row.slice(0,3),...row.slice(5)]:row
+  const fixed=row=>row[2][0]==='bapt'?[...row.slice(0,4),...row.slice(5)]:run('churchKeys').includes(row[2][0])?[...row.slice(0,3),...row.slice(5)]:row
   assert.deepEqual(JSON.parse(JSON.stringify(faith.slice(0,oldRows.length).map(fixed))),oldRows.map(fixed))
   const oldSources=JSON.parse(original.split('const faithRefs=')[1].split(';\n')[0])
   for(const [key,value] of Object.entries(oldSources))assert.equal(JSON.stringify(sources[key]),JSON.stringify(value))
@@ -208,7 +208,7 @@ if(process.argv[3]){
 }
 console.log('PASS 18 districts with records, 32 pending, local-only panels in three languages')
 
-for(const [id,expected] of Object.entries({cct:'泰国基督教总会（CCT）',eft:'泰国基督教联会（EFT）',tbc:'泰国浸信会（TBC）'})){
+for(const [id,expected] of Object.entries({cct:'泰国基督教总会（CCT）',eft:'泰国基督教联会（EFT）',tbc:'泰国浸信会联会（TBC）'})){
  const matches=faith.filter(r=>r[2].includes(id))
  assert.equal(matches.length,1)
  assert.equal(matches[0][3][0],expected)
@@ -233,3 +233,16 @@ for(const key of newEssays){
  }
 }
 console.log('PASS three district essays, languages and sources')
+
+for(const term of ['TBC','泰国浸信会联会','泰国浸信会','泰國浸信會聯會','泰國浸信會','ส.ค.บ.','泰国浸信会神学院','TBTS']){
+ const hits=run('faithRows.filter(row=>studyMatches(row,'+JSON.stringify(term)+'))')
+ assert.equal(hits.length,1,term)
+ assert.equal(hits[0][2][0],['TBTS','泰国浸信会神学院'].includes(term)?'grace':'tbc',term)
+}
+for(const [term,id] of [['怀恩堂','grace'],['Grace Baptist Church','grace'],['曼谷城市浸信会','bapt'],['BCBC','bapt']]){
+ const matches=run('faithRows.filter(row=>studyMatches(row,'+JSON.stringify(term)+'))')
+ assert.equal(matches.length,1)
+ assert.equal(matches[0][2][0],id)
+ assert.equal(matches[0][1],'1039')
+}
+assert.ok(run("lang='en';faithPanel('1039')").includes('Rajapark'))

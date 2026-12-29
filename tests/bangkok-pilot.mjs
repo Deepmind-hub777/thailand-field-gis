@@ -141,8 +141,8 @@ if(process.argv[3]){
  }
 }
 const faith=run('faithRows'), sources=run('faithRefs')
-assert.equal(faith.length,35)
-assert.equal(Object.keys(sources).length,65)
+assert.equal(faith.length,36)
+assert.equal(Object.keys(sources).length,66)
 for(const [g,k,ids,n,b] of faith){
  assert.ok(['city','country','nearby','lens'].includes(k)||districts.some(r=>r[0]===k))
  assert.equal(n.length,3);assert.equal(b.length,3)
@@ -154,18 +154,37 @@ for(const [i,language] of ['zh','en','th'].entries()){
   const html=k==='all'?run('faithPanel()'):run("faithPanel('"+k+"')")
   const expected=faith.filter(x=>k==='all'||x[1]===k||x[5]?.includes(k))
   assert.equal((html.match(/<article>/g)||[]).length,expected.length)
-  assert.equal((html.match(/<a href/g)||[]).length,expected.flatMap(x=>x[2]).length)
+  assert.equal((html.match(/<a href/g)||[]).length,expected.flatMap(x=>x[2]).length+expected.reduce((n,x)=>n+(run("caseSources")[x[2][0]]?.length+1||0),0))
   for(const [g,key,ids,n,b] of expected){
    assert.ok(html.includes(n[i])&&html.includes(b[i]))
    assert.ok(!b.some((s,j)=>i!==j&&html.includes(s)))
   }
  }
 }
-console.log('PASS 35 faith notes and 65 sources across three languages')
+console.log('PASS 36 notes, 66 reference keys, 27 additional church citations and 6 map links')
+for(const [id,district] of Object.entries({mc:'1008',sl:'1004',sth:'1004',histBK:'1004',ecb:'1033',watt:'1039'})){
+ const row=faith.filter(x=>x[2][0]===id)
+ assert.equal(row.length,1)
+ assert.equal(row[0][1],district)
+ assert.equal(run('caseText')[id].length,3)
+ for(const [i,language] of ['zh','en','th'].entries()){
+  run("lang='"+language+"'")
+  const note=run("caseNote('"+id+"')")
+  for(const [j,body] of run('caseText')[id].entries()){
+   assert.ok(body.length>150)
+   assert.equal(note.includes(body),i===j)
+  }
+  assert.ok(note.includes(run("institutionMap('"+district+"',churchNames['"+id+"'])").replaceAll('&','&amp;')))
+  for(const [url,labels] of run('caseSources')[id]){
+   assert.equal(new URL(url).protocol,'https:')
+   assert.ok(note.includes(labels[i])&&note.includes(url.replaceAll('&','&amp;')))
+  }
+ }
+}
 const scoped=faith.filter(x=>/^10\d{2}$/.test(x[1]))
-assert.equal(scoped.length,22)
+assert.equal(scoped.length,23)
 assert.equal(new Set(scoped.flatMap(x=>[x[1],...(x[5]||[])])).size,18)
-assert.equal(new Set(faith.flatMap(x=>x[2])).size,65)
+assert.equal(new Set(faith.flatMap(x=>x[2])).size,66)
 for(const [i,l] of ['zh','en','th'].entries()){
  run("lang='"+l+"'")
  for(const [k] of districts){
@@ -176,8 +195,8 @@ if(process.argv[3]){
  const original=readFileSync(process.argv[3],'utf8')
  if(original.includes('const faithRows=')){
   const oldRows=JSON.parse(original.split('const faithRows=')[1].split(';\n')[0])
-  assert.equal(JSON.stringify(faith),JSON.stringify(oldRows))
-  assert.equal(run('JSON.stringify(faithRefs)'),original.split('const faithRefs=')[1].split(';\n')[0])
+  assert.equal(JSON.stringify(faith.slice(0,oldRows.length)),JSON.stringify(oldRows))
+  assert.equal(run('JSON.stringify(Object.fromEntries(Object.entries(faithRefs).slice(0,65)))'),original.split('const faithRefs=')[1].split(';\n')[0])
  }
 }
 console.log('PASS 18 districts with records, 32 pending, local-only panels in three languages')

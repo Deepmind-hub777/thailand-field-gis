@@ -22,7 +22,7 @@ with sync_playwright() as w:
      if(panel){
        panel.open=true
        if(!document.querySelector('#info .portrait ~ .visits ~ .faith'))failures.push(id+l+' order')
-       if(panel.querySelectorAll('article').length!==local.length||panel.querySelectorAll('a').length!==local.flatMap(x=>x[2]).length||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'faith')
+       if(panel.querySelectorAll('article').length!==local.length||panel.querySelectorAll('a').length!==local.flatMap(x=>x[2]).length+local.reduce((n,x)=>n+(caseSources[x[2][0]]?.length+1||0),0)||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'faith')
        panel.open=false
      }
      const box=document.querySelector('.visits')
@@ -70,9 +70,20 @@ with sync_playwright() as w:
    assert page.locator('[data-match]').count()==0
    page.fill('#lookup','')
    page.click('#studyOpen')
-   assert page.locator('#studyResults article').count()==35
-   assert page.locator('#studyResults a').count()==65
+   assert page.locator('#studyResults article').count()==36
+   assert page.locator('#studyResults a').count()==99
    assert page.evaluate('''()=>{for(const d of document.querySelectorAll('#studyResults details'))d.open=true;return $('study').scrollWidth<=$('study').clientWidth+1}''')
+   page.click('#six')
+   assert page.locator('#studyResults article').count()==6
+   assert page.locator('#studyResults .caseNote').count()==6
+   for alias,key in [('沙吞堂','sth'),('Sapan Luang','sl'),('心聯禮拜堂','mc'),('Wattana Church','watt'),('Christ Church','histBK'),('ECB','ecb')]:
+    page.fill('#studySearch',alias)
+    assert page.locator('#studyResults article').count()==1,alias
+    card=page.locator('#studyResults [data-case="'+key+'"]')
+    card.locator('summary').click()
+    assert card.locator('p').first.is_visible()
+    assert page.evaluate("document.querySelector('#study').scrollWidth<=$('study').clientWidth+1")
+   page.click('#six')
    for alias in ['心联堂','ECB','瓦塔纳','TBC',term]:
     page.fill('#studySearch',alias)
     assert page.locator('#studyResults article').count()==1,alias

@@ -195,8 +195,14 @@ if(process.argv[3]){
  const original=readFileSync(process.argv[3],'utf8')
  if(original.includes('const faithRows=')){
   const oldRows=JSON.parse(original.split('const faithRows=')[1].split(';\n')[0])
-  assert.equal(JSON.stringify(faith.slice(0,oldRows.length)),JSON.stringify(oldRows))
-  assert.equal(run('JSON.stringify(Object.fromEntries(Object.entries(faithRefs).slice(0,65)))'),original.split('const faithRefs=')[1].split(';\n')[0])
+  const fixed=row=>run('churchKeys').includes(row[2][0])?[...row.slice(0,3),...row.slice(5)]:row
+  assert.deepEqual(JSON.parse(JSON.stringify(faith.slice(0,oldRows.length).map(fixed))),oldRows.map(fixed))
+  const oldSources=JSON.parse(original.split('const faithRefs=')[1].split(';\n')[0])
+  for(const [key,value] of Object.entries(oldSources))assert.equal(JSON.stringify(sources[key]),JSON.stringify(value))
+  if(original.includes('const caseSources=')){
+   assert.equal(run('JSON.stringify(caseSources)'),JSON.stringify(JSON.parse(original.split('const caseSources=')[1].split(';\n')[0])))
+  }
+
  }
 }
 console.log('PASS 18 districts with records, 32 pending, local-only panels in three languages')

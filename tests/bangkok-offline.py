@@ -16,11 +16,15 @@ with sync_playwright() as w:
      const id=r[0];$('names').value=id;$('names').dispatchEvent(new Event('change'));
      if(sel?.[0]!=id||!document.querySelector('.portrait')||document.documentElement.lang!=(l==='zh'?'zh-CN':l))failures.push(id+'render')
      if(document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'overflow')
-     const panel=document.querySelector('.faith')
-     panel.open=true
-     if(["1004","1032","1047","1033","1003","1001"].includes(id))for(const section of panel.querySelectorAll('details'))section.open=true
-     if(panel.querySelectorAll('article').length!==35||panel.querySelectorAll('a').length!==65||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'faith')
-     panel.open=false
+     const panel=document.querySelector('#info .faith')
+     const local=faithRows.filter(x=>x[1]===id||x[5]?.includes(id))
+     if(Boolean(local.length)!==Boolean(panel))failures.push(id+l+' local panel')
+     if(panel){
+       panel.open=true
+       if(!document.querySelector('#info .portrait ~ .visits ~ .faith'))failures.push(id+l+' order')
+       if(panel.querySelectorAll('article').length!==local.length||panel.querySelectorAll('a').length!==local.flatMap(x=>x[2]).length||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'faith')
+       panel.open=false
+     }
      const box=document.querySelector('.visits')
      if(visitLinks[id]){
        box.open=true
@@ -62,12 +66,32 @@ with sync_playwright() as w:
   assert state==['1050','th','file'] and not errors
   for lang,term in [('zh','摩门教'),('en','LDS'),('th','มอรมอน')]:
    page.locator('[data-l='+lang+']').click()
+   page.fill('#lookup',term)
+   assert page.locator('[data-match]').count()==0
+   page.fill('#lookup','')
+   page.click('#studyOpen')
+   assert page.locator('#studyResults article').count()==35
+   assert page.locator('#studyResults a').count()==65
+   assert page.evaluate('''()=>{for(const d of document.querySelectorAll('#studyResults details'))d.open=true;return $('study').scrollWidth<=$('study').clientWidth+1}''')
+   for alias in ['心联堂','ECB','瓦塔纳','TBC',term]:
+    page.fill('#studySearch',alias)
+    assert page.locator('#studyResults article').count()==1,alias
+   assert page.locator('#studyResults [data-near]').count()==2
+   page.keyboard.press('Escape')
+   assert page.evaluate("sel[0]")== '1050'
    for district in ['1030','1037']:
-    page.fill('#lookup',term)
-    assert page.locator('[data-match]').count()==2
-    page.locator('[data-match="'+district+'"]').click()
-    assert page.locator('.faith article:has(a[href*="churchofjesuschrist.org"])').count()==1
-    assert page.locator('.faith[open] [data-lds]').count()==1 and not errors
-  print('PASS LDS lookup',width,flush=True)
+    page.click('#studyOpen')
+    page.fill('#studySearch',term)
+    page.click('#studyResults [data-near="'+district+'"]')
+    assert page.evaluate("sel[0]")==district
+    assert page.locator('#info .faith[open] article:has(a[href*="churchofjesuschrist.org"])').count()==1
+   page.click('#studyOpen')
+   page.click('#studyClose')
+   page.click('[data-z="0"]')
+   assert page.evaluate("()=>{let out=data.find(r=>r[4]!==0);$('lookup').value=out[0];return options().length===0}")
+   page.click('[data-z="-1"]')
+   page.select_option('#names','1050')
+   assert not errors,errors
+  print('PASS city guide and district scope',width,flush=True)
   ctx.close()
  b.close()

@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
                 check(page,root,'old-map-fixture')
             (d/'bangkok.html').write_bytes(page_bytes)
             (d/'atlas-offline.js').write_bytes(worker)
-            check(page,root,'id="studyOpen"')
+            check(page,root,'id="six"')
             page.wait_for_function("async()=>{let r=await navigator.serviceWorker.ready;return !r.installing && !r.waiting && r.active.state==='activated'}")
             server.shutdown()
             server.server_close()
@@ -60,6 +60,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             assert page.locator('#studyOpen').count()==1
             assert page.input_value('#names')=='1028'
             assert page.locator('html').get_attribute('lang')=='th'
+            page.click('[data-case="1028"] summary')
+            page.click('[data-case="1028"] [data-church="sth"]')
+            assert page.input_value('#names')=='1004'
+            assert page.locator('#info [data-case="sth"][open]').count()==1
             print('warm' if warm else 'fresh','offline / th / 1028 OK')
             ctx.close()
             browser.close()

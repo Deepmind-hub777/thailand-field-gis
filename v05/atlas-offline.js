@@ -1,3 +1,4 @@
+// Bangkok six-church editorial edition RC2 · refresh existing local maps on install.
 const root=self.registration.scope, core='thai-atlas-v05-'+root+'-lite1', media=core+'-books';
 const shell=['index.html','lessons.js','season-two.js','bangkok.html','south.html','province.html'].map(p=>root+p);
 const pages=shell.slice(0,3);

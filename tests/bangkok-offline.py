@@ -84,7 +84,10 @@ with sync_playwright() as w:
     assert card.locator('p').first.is_visible()
     assert page.evaluate("document.querySelector('#study').scrollWidth<=$('study').clientWidth+1")
    page.click('#six')
-   for alias in ['心联堂','ECB','瓦塔纳','TBC',term]:
+   page.click('#networks')
+   assert page.locator('#studyResults article').count()==3
+   assert '90' in page.locator('#studyResults').text_content()
+   for alias in ['CCT','EFT','ส.ค.บ.','心联堂' ,'ECB','瓦塔纳','TBC',term]:
     page.fill('#studySearch',alias)
     assert page.locator('#studyResults article').count()==1,alias
    assert page.locator('#studyResults [data-near]').count()==2

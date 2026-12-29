@@ -70,13 +70,13 @@ with sync_playwright() as w:
    assert page.locator('[data-match]').count()==0
    page.fill('#lookup','')
    page.click('#studyOpen')
-   assert page.locator('#studyResults article').count()==36
-   assert page.locator('#studyResults a').count()==99
+   assert page.locator('#studyResults article').count()==37
+   assert page.locator('#studyResults a').count()==106
    assert page.evaluate('''()=>{for(const d of document.querySelectorAll('#studyResults details'))d.open=true;return $('study').scrollWidth<=$('study').clientWidth+1}''')
    page.click('#six')
-   assert page.locator('#studyResults article').count()==6
-   assert page.locator('#studyResults .caseNote').count()==6
-   for alias,key in [('沙吞堂','sth'),('Sapan Luang','sl'),('心聯禮拜堂','mc'),('Wattana Church','watt'),('Christ Church','histBK'),('ECB','ecb')]:
+   assert page.locator('#studyResults article').count()==7
+   assert page.locator('#studyResults .caseNote').count()==7
+   for alias,key in [('怀恩堂','grace'),('懷恩堂','grace'),('Grace Baptist Church','grace'),('沙吞堂','sth'),('Sapan Luang','sl'),('心聯禮拜堂','mc'),('Wattana Church','watt'),('Christ Church','histBK'),('ECB','ecb')]:
     page.fill('#studySearch',alias)
     assert page.locator('#studyResults article').count()==1,alias
     card=page.locator('#studyResults [data-case="'+key+'"]')

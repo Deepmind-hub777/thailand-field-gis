@@ -16,10 +16,19 @@ with sync_playwright() as w:
      const id=r[0];$('names').value=id;$('names').dispatchEvent(new Event('change'));
      if(sel?.[0]!=id||!document.querySelector('.portrait')||document.documentElement.lang!=(l==='zh'?'zh-CN':l))failures.push(id+'render')
      if(document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'overflow')
+     const panel=document.querySelector('.faith')
+     panel.open=true
+     if(["1004","1032","1047","1033","1003","1001"].includes(id))for(const section of panel.querySelectorAll('details'))section.open=true
+     if(panel.querySelectorAll('article').length!==35||panel.querySelectorAll('a').length!==65||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'faith')
+     panel.open=false
      const box=document.querySelector('.visits')
      if(visitLinks[id]){
        box.open=true
-       if(box.querySelectorAll('a').length!==visitLinks[id].length||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'visits')
+       if(box.querySelectorAll('a').length!==2*visitLinks[id].length||document.documentElement.scrollWidth>innerWidth+1)failures.push(id+l+'visits')
+       for(const [j,v] of visitLinks[id].entries()){
+        const target=new URL(box.querySelectorAll('a')[2*j+1].href)
+        if(target.searchParams.get('query')!==v[3][2]+' เขต'+r[1]+' กรุงเทพมหานคร ประเทศไทย')failures.push(id+'map')
+       }
        box.open=false
      }else if(box)failures.push(id+'unexpected')
      const care=document.querySelector('details.care')
@@ -51,5 +60,14 @@ with sync_playwright() as w:
   page.reload(); state=page.evaluate('[sel?.[0],lang,$("mapReady").dataset.state]')
   print('reload',state,flush=True)
   assert state==['1050','th','file'] and not errors
+  for lang,term in [('zh','摩门教'),('en','LDS'),('th','มอรมอน')]:
+   page.locator('[data-l='+lang+']').click()
+   for district in ['1030','1037']:
+    page.fill('#lookup',term)
+    assert page.locator('[data-match]').count()==2
+    page.locator('[data-match="'+district+'"]').click()
+    assert page.locator('.faith article:has(a[href*="churchofjesuschrist.org"])').count()==1
+    assert page.locator('.faith[open] [data-lds]').count()==1 and not errors
+  print('PASS LDS lookup',width,flush=True)
   ctx.close()
  b.close()

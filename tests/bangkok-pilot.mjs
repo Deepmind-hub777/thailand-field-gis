@@ -28,15 +28,19 @@ for(const r of run('data')){
   run("lang='"+l+"';sel=r;part=-1;localView=false;render()")
   assert.equal(document.documentElement.lang,i?l:'zh-CN')
   const html=node('info').innerHTML
-  const entries=run('visitLinks')[r[0]]||[]
+  const entries=run('visitLinks')[r[0]]
+  assert.ok(entries.length)
   const panel=run('visits(r[0])')
-  assert.equal((panel.match(/<a href=/g)||[]).length,entries.length)
+  assert.equal((panel.match(/<a href=/g)||[]).length,2*entries.length)
   assert.equal(html.includes('class="visits"'),entries.length>0)
   for(const [key,group,kind,names,url] of entries){
    assert.equal(new URL(url).protocol,'https:')
    assert.ok(panel.includes(names[i]) && panel.includes(url.replaceAll('&','&amp;')))
    assert.equal(names.length,3)
-   assert.ok(run('(readings[r[0]]||communityReadings[r[0]]).flatMap(b=>b.refs)').includes(key))
+   const expected=names[2]+' เขต'+r[1]+' กรุงเทพมหานคร ประเทศไทย'
+   assert.ok(panel.includes('query='+encodeURIComponent(expected)+'"'))
+   if(key.startsWith('visit'))assert.equal(key,'visit'+r[0])
+   else assert.ok(run('(readings[r[0]]||communityReadings[r[0]]).flatMap(b=>b.refs)').includes(key))
   }
   const [num,old]=run('portraits[r[0]][5]')
   assert.ok(html.includes('href="https://webportal.bangkok.go.th/healthcenter'+num+'"'))
@@ -123,7 +127,70 @@ console.log('PASS 180 names, 180 indexed subdistricts, 7 OSM detail maps, 123 re
 assert.equal(run('JSON.stringify(osmDetail)'),readFileSync(new URL('../docs/data/bangkok-osm.json',import.meta.url),'utf8').trim())
 
 const visits=Object.values(run('visitLinks')).flat()
-assert.equal(Object.keys(run('visitLinks')).length,26)
-assert.equal(new Set(visits.map(x=>x[4])).size,29)
-assert.deepEqual([0,1,2,3].map(g=>visits.filter(x=>x[1]===g).length),[6,6,6,11])
-console.log('PASS 29 institution links in 26 districts')
+assert.equal(Object.keys(run('visitLinks')).length,50)
+assert.equal(new Set(visits.map(x=>x[4])).size,55)
+assert.deepEqual([0,1,2,3].map(g=>visits.filter(x=>x[1]===g).length),[18,14,6,17])
+console.log('PASS 55 institutions and 55 Thai map searches in 50 districts')
+
+if(process.argv[3]){
+ const before=readFileSync(process.argv[3],'utf8')
+ const previous=JSON.parse(before.split('const visitLinks=')[1].split(';')[0])
+ const now=run('visitLinks')
+ for(const [code,list] of Object.entries(previous)){
+  assert.equal(JSON.stringify(list),JSON.stringify(now[code].slice(0,list.length)))
+ }
+}
+const faith=run('faithRows'), sources=run('faithRefs')
+assert.equal(faith.length,35)
+assert.equal(Object.keys(sources).length,65)
+for(const [g,k,ids,n,b] of faith){
+ assert.ok(['city','country','nearby','lens'].includes(k)||districts.some(r=>r[0]===k))
+ assert.equal(n.length,3);assert.equal(b.length,3)
+ for(const id of ids)assert.equal(new URL(sources[id][0]).protocol,'https:')
+}
+for(const [i,language] of ['zh','en','th'].entries()){
+ run("lang='"+language+"'")
+ for(const k of ['all',...districts.map(x=>x[0])]){
+  const html=run("faithPanel('"+k+"')")
+  assert.equal((html.match(/<article>/g)||[]).length,35)
+  assert.equal((html.match(/<a href/g)||[]).length,65)
+  for(const [g,key,ids,n,b] of faith){
+   assert.ok(html.includes(n[i])&&html.includes(b[i]))
+   assert.ok(!b.some((s,j)=>i!==j&&html.includes(s)))
+  }
+ }
+}
+console.log('PASS 35 faith notes and 65 sources across three languages')
+const scoped=faith.filter(x=>/^10\d{2}$/.test(x[1]))
+assert.equal(scoped.length,22)
+assert.equal(new Set(scoped.flatMap(x=>[x[1],...(x[5]||[])])).size,18)
+assert.equal(new Set(faith.flatMap(x=>x[2])).size,65)
+for(const [i,l] of ['zh','en','th'].entries()){
+ run("lang='"+l+"'")
+ for(const [k] of districts){
+  const notice=['本区地方资料待补','Local records pending','อยู่ระหว่างรวบรวมข้อมูลเขตนี้'][i]
+  assert.equal(run("faithPanel('"+k+"')").includes(notice),!scoped.some(x=>x[1]===k||x[5]?.includes(k)))
+ }
+}
+if(process.argv[3]){
+ const original=readFileSync(process.argv[3],'utf8')
+ if(original.includes('const faithRows=')){
+  const oldRows=JSON.parse(original.split('const faithRows=')[1].split(';\n')[0])
+  const unchanged=rows=>rows.filter(x=>!x[2].includes('lds')&&!x[2].includes('ldm'))
+  const previous=unchanged(oldRows)
+  assert.equal(JSON.stringify(unchanged(faith).slice(0,previous.length)),JSON.stringify(previous).replaceAll('泰国基督教会','泰国基督教总会').replaceAll('泰国福音团契','泰国基督教联会'))
+ }
+}
+console.log('PASS 18 districts with records, 32 pending, notices in three languages')
+
+for(const [id,expected] of Object.entries({cct:'泰国基督教总会（CCT）',eft:'泰国基督教联会（EFT）',tbc:'泰国浸信会（TBC）'})){
+ const matches=faith.filter(r=>r[2].includes(id))
+ assert.equal(matches.length,1)
+ assert.equal(matches[0][3][0],expected)
+}
+assert.ok(!/泰国基督教会|泰国福音团契/.test(page))
+
+const lds=faith.filter(x=>x[2].includes('lds')||x[2].includes('ldm'))
+assert.equal(lds.length,1)
+assert.equal(lds[0][0],2)
+assert.equal(lds[0][2].length,5)

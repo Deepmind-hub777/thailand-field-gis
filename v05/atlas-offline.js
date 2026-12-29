@@ -3,7 +3,8 @@ const shell=['index.html','lessons.js','season-two.js','bangkok.html','south.htm
 const pages=shell.slice(0,3);
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(core);
- await c.addAll(pages.map(url=>new Request(url,{cache:'reload'})));
+ const installPages=await c.match(shell[3]) ? [...pages,shell[3]] : pages;
+ await c.addAll(installPages.map(url=>new Request(url,{cache:'reload'})));
  const books=await caches.open(media);
  if(await books.match(root+'plates/intro-01.webp')&&!await books.match(root+'plates/cover-00.webp'))await books.add(root+'plates/cover-00.webp');
  const voices=['en','th','zh'].map(l=>new URL('../stories/siamese-gold/s02/audio/E10-'+l+'.mp3',root).href);

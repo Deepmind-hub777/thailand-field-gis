@@ -1,4 +1,4 @@
-// Bangkok Protestant networks and Baptist history · refresh cached map on install.
+// Bangkok Protestant networks and TBC Chinese name revision · refresh cached map on install.
 const root=self.registration.scope, core='thai-atlas-v05-'+root+'-lite1', media=core+'-books';
 const shell=['index.html','lessons.js','season-two.js','bangkok.html','south.html','province.html'].map(p=>root+p);
 const pages=shell.slice(0,3);

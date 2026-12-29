@@ -18,9 +18,9 @@
 |---|---|---|---|
 | CCT | 泰国基督教总会 | Church of Christ in Thailand | สภาคริสตจักรในประเทศไทย |
 | EFT | 泰国基督教联会 | Evangelical Fellowship of Thailand | สหกิจคริสเตียนแห่งประเทศไทย |
-| TBC | 泰国浸信会 | Thailand Baptist Convention | สหคริสตจักรแบ๊บติสต์ในประเทศไทย |
+| TBC | 泰国浸信会联会 | Thailand Baptist Convention | สหคริสตจักรแบ๊บติสต์ในประเทศไทย |
 
-地方教会的隶属须另查堂会资料。TBC 的空堤区地址为组织联络地址。
+“泰国浸信会联会”是本志对 Thailand Baptist Convention 的规范译名，保留“泰国浸信会”作检索别名。地方教会的隶属须另查堂会资料。TBC 的空堤区地址为组织联络地址。
 
 在全市专题搜索「摩门教」、LDS 或 มอรมอน，可查同一条目下的两区链接。两地共用「信经与教义辨析」中的一条介绍，按地点分别检索。
 

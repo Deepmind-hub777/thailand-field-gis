@@ -87,7 +87,7 @@ with sync_playwright() as w:
    page.click('#networks')
    assert page.locator('#studyResults article').count()==3
    assert '90' in page.locator('#studyResults').text_content()
-   for alias in ['CCT','EFT','ส.ค.บ.','心联堂' ,'ECB','瓦塔纳','TBC',term]:
+   for alias in ['泰国浸信会联会','泰国浸信会','泰国浸信会神学院','CCT','EFT','ส.ค.บ.','心联堂' ,'ECB','瓦塔纳','TBC',term]:
     page.fill('#studySearch',alias)
     assert page.locator('#studyResults article').count()==1,alias
    assert page.locator('#studyResults [data-near]').count()==2

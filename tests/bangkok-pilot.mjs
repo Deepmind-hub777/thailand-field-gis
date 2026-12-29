@@ -208,7 +208,7 @@ if(process.argv[3]){
 }
 console.log('PASS 18 districts with records, 32 pending, local-only panels in three languages')
 
-for(const [id,expected] of Object.entries({cct:'泰国基督教总会（CCT）',eft:'泰国基督教联会（EFT）',tbc:'泰国浸信会（TBC）'})){
+for(const [id,expected] of Object.entries({cct:'泰国基督教总会（CCT）',eft:'泰国基督教联会（EFT）',tbc:'泰国浸信会联会（TBC）'})){
  const matches=faith.filter(r=>r[2].includes(id))
  assert.equal(matches.length,1)
  assert.equal(matches[0][3][0],expected)
@@ -234,6 +234,11 @@ for(const key of newEssays){
 }
 console.log('PASS three district essays, languages and sources')
 
+for(const term of ['TBC','泰国浸信会联会','泰国浸信会','泰國浸信會聯會','泰國浸信會','ส.ค.บ.','泰国浸信会神学院','TBTS']){
+ const hits=run('faithRows.filter(row=>studyMatches(row,'+JSON.stringify(term)+'))')
+ assert.equal(hits.length,1,term)
+ assert.equal(hits[0][2][0],['TBTS','泰国浸信会神学院'].includes(term)?'grace':'tbc',term)
+}
 for(const [term,id] of [['怀恩堂','grace'],['Grace Baptist Church','grace'],['曼谷城市浸信会','bapt'],['BCBC','bapt']]){
  const matches=run('faithRows.filter(row=>studyMatches(row,'+JSON.stringify(term)+'))')
  assert.equal(matches.length,1)

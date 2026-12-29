@@ -1,5 +1,7 @@
 # 泰国宣教地理信息系统 · Thailand Mission Atlas
 
+> **编辑与工程交接**　先读[《泰国宣教人文地理志》总编工作纲领与工程基线 v1.0](docs/atlas-charter-v1.md)，再核对[版本与资产清单](docs/atlas-baseline-v1.json)。根目录保留 v0.4 体验，后续开发在 v05 进行。
+
 **[暹罗之金 · 两季有声故事集](https://deepmind-hub777.github.io/thailand-field-gis/stories/siamese-gold/)　[English](https://deepmind-hub777.github.io/thailand-field-gis/stories/siamese-gold/?lang=en)　[ไทย](https://deepmind-hub777.github.io/thailand-field-gis/stories/siamese-gold/?lang=th)** · 22 篇 · 120 节 · 66 条音轨
 
 **[打开地图 · Open the map](https://deepmind-hub777.github.io/thailand-field-gis/)　v0.4 测试版 / Beta**

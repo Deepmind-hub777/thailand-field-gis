@@ -1,0 +1,34 @@
+name: Thai editorial review
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+permissions: {}
+jobs:
+  checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate TH-01 through TH-10
+        shell: python
+        run: |
+          import json, os, re, sys
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event:
+              body = json.load(event)["pull_request"].get("body") or ""
+          body = re.sub(r"<!--.*?(?:-->|$)", "", body, flags=re.S)
+          rows = {}
+          for line in body.splitlines():
+              fields = [c.strip() for c in line.strip().split("|")]
+              if len(fields) == 5 and fields[0] == fields[-1] == "":
+                  rows.setdefault(fields[1], []).append(fields[2:4])
+          invalid = []
+          for n in range(1, 11):
+              key = f"TH-{n:02}"
+              entries = rows.get(key, [])
+              if len(entries) != 1:
+                  invalid.append(key)
+                  continue
+              state, note = entries[0]
+              if state not in ("通过", "不适用") or note.startswith("待填") or note.lower() in ("", "-", "待补", "todo", "tbd"):
+                  invalid.append(key)
+          if invalid:
+              sys.exit("请补齐审核状态与依据，检查重复项 " + ", ".join(invalid))
+          print("TH-01–10 记录完整，内容仍须人工复核")

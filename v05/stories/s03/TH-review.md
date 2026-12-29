@@ -29,3 +29,10 @@
 - [社区史第一个时期的分工](https://wikicommunity.sac.or.th/community/254) 与 [当地行政组织的清真寺记录](https://nakean.go.th/front/event/49)。
 - [艺术厅的宋卡炮台介绍](https://www.finearts.go.th/promotion/view/22583-) 记录建城说、统治者及兰松迁居。
 - [Khoo 与 Dalrymple 的档案研究](https://www.cambridge.org/core/journals/trans-trans-regional-and-national-studies-of-southeast-asia/article/reappraising-the-narrative-of-dato-mogul-and-singoras-early-history/E031D54F927947C0100D48533297C472) 含图 3 和附录 A，洛坤致达托的信为 NA VOC 4778: 77f。合约另有其文。荷兰船队记录据研究转述，未独立检阅档案原件。史料列出 3 头水牛，插画为想象，不能据画面推定事件细节。
+
+## E07 增补 · 2026-12-30
+
+- TH-01 初审通过。ราชสาส์น 在正文用 พระราชสาส์น，君主称 สมเด็จพระนารายณ์，读音稿展开 โปรดเกล้าฯ。TH-02 无建制、迁民与地方藩王事项。
+- TH-03、04、05、07 不适用。TH-06 编辑初审通过，仍需母语者确认语感。TH-08、09 已核对阿拉伯数字和双历。TH-10 已明确标记待审，未获人工签认。
+- [泰文资料](https://culturio.sac.or.th/content/2312) 第 2 节用于姓名 ฮัจญี ซะลีม、使臣身份和赴伊斯法罕年份。该页回访年份写作 1687，与[伊朗百科](https://www.iranicaonline.org/articles/thailand-iran-relations/)所述 1685–86 不同，正文只明确[航程研究](https://www.iranicaonline.org/articles/safine-ye-solaymani/)记载的 1685 年 6 月启航。
+- [暹罗学会期刊](https://so06.tci-thaijo.org/index.php/pub_jss/article/download/158015/114428#page=15) 第 111 页及注 61、62 据使团记载论及开支、逮捕、临行询问。各文献可能依同一使团记录，不能视作独立定罪证据。未阅波斯文手稿，不作原文引语。没有推定萨利姆是否在问话现场。

@@ -274,5 +274,139 @@ const books=[
         "s8"
       ]
     ]
+  },
+  {
+    "data": {
+      "zh": [
+        "女王的菜园",
+        "搬了三天#头一天，搬不完。第二天，还在搬。/马来文的《北大年史话》说，等到把女王的财物全搬到接见群臣的厅前，已经花了三天。/读到这里，我回头找了找，想知道头一个人搬的是什么。是一匹贵重的料子，还是一只得两个人抬的箱子？这一页上找不到清单。/倒是往前退几行，书里忽然出现了两样东西。花，还有蔬菜。/一个人的家当，多到要搬上三天。她每天吃饭的钱，却要从那座园子里去找。",
+        "花也有价钱#这位女王，名叫拉惹·古宁。古宁，在马来语里，是黄色的意思。十七世纪，她在今天泰国南部的马来穆斯林王国北大年执政。/起先我以为，书里要说的是，女王吃自己园里种的菜。可若是这样，花又怎么吃呢？/再读一遍，才发觉漏看了一个字。价。花有花的价钱，蔬菜有蔬菜的价钱。书里说，她拿这份收入供自己吃穿，不动用王室的收入。/至于早晨是谁下园，花由谁拿去卖，买花的人知不知道自己付的这笔钱，会管到女王的一顿饭，书里一句也没有说。",
+        "书里留下了谁的名字#卖花的人没有留下名字。有一位做买卖的人，倒是紧接着就出场了。/纳霍达·桑当。书里说，大家叫他王商。/在当时马来半岛的宫廷里，做王商，有时得接待远道来的客人，商量一船货物的买卖，还得张罗客人进宫觐见。我们不知道桑当亲自经手过哪几船货。/读到这里，倘若把书合上，单讲一位女王靠卖菜过日子，就会把这位商人，连同他身后的那座海港，一起关在书里了。",
+        "厅前的财物#再往下读，写书的人索性告诉我们，古宁非常富有。家里两代人积下的财物，都聚到了她一个人手里。/这才有了开头那三天。/东西搬完，女王派人去请宰相和众位大臣。接下来那句话很短。照马来文的意思译过来，大致是说，这些是我的财物。现在，我把这些，全都立为王室的财物。/说这句话以前，坐在上面的是她。说完了这句话，坐在上面的还是她。/倘若你也在厅里，望着面前那一堆东西，你会不会想，到底有什么变了呢？",
+        "页脚多出来的一句话#答案的一部分，竟然印在页脚。/整理这本书的学者，把两份抄本放在一起校读。在正文里，女王说完，大臣们便向她致敬。在另一份抄本里，大臣们开口以前，女王还有一句话。/那句话把一个还没到场的人，也请进了这间大厅。将来，不论谁做北大年的君主，这些财物，就一代一代归谁承接。/读到这里，才知道刚才那个问题，也许得等换了人，才看得出分别。",
+        "明天的花#我们没有那三天的账簿。后来换了君主，厅前的财物有没有照着那句话，一件一件交到下一位手里，单凭这两份抄本，也查不出来。/可是，我很喜欢写书的人，把两件事挨得这样近。/一边是两代人留下的家财。她请来满朝大臣，当着众人的面，讲清楚往后该归谁。另一边，是园子里一朵花卖得的钱。她今天吃饭，穿衣，可以从这里取。/开头，我只顾着数，搬完那些东西，一共用了几天。现在我倒想回园子里去看看。/三天过去，厅前的东西，总算搬完了。园子里的花，明天还会开。"
+      ],
+      "en": [
+        "The Queen’s Garden",
+        "Three days#The first day was not enough. Nor was the second. The Malay chronicle of Patani says it took three days to carry the queen’s wealth to the audience hall. I went back to see what the first porter carried. A length of silk? A chest that needed two pairs of hands? There is no inventory on that page. A few lines earlier, though, I found two things I could name. Flowers and vegetables.",
+        "The price of flowers#Her name was Raja Kuning. In Malay, kuning means yellow. She ruled the Malay Muslim kingdom of Patani in the seventeenth century, in what is now southern Thailand. At first I thought the passage meant she ate what grew in her garden. Then I noticed a word that occurs twice. Price. The price of flowers. The price of vegetables. The account says the proceeds paid for her food and clothing, leaving royal revenues alone.",
+        "The man with a name#Who took the flowers to market? We are never told. Yet the very next merchant has a name. Nakhoda Sandang. People called him the royal merchant. In Malay courts a man in that position might receive visiting traders, negotiate a cargo and arrange an audience. We cannot put a particular ship in his hands. But close the book at the garden gate and we lose sight of the man, and of the port behind him.",
+        "Before the court#The writer now tells us that Raja Kuning was very rich. The wealth of two generations had come to her alone. And so we arrive at those three days. Once everything was in place, she summoned her chief minister and the other ministers. In a few words she declared that what belonged to her would now belong to the crown. She was queen a moment before she spoke. She was still queen a moment later. What had changed?",
+        "A line at the foot of the page#Part of an answer sits in the small print. The editors compared two manuscripts. In the main text, the ministers pay homage as soon as the queen finishes speaking. In the other copy she has one more thing to say before they answer. Whoever becomes ruler of Patani will inherit these goods, generation after generation. A person who had yet to enter the hall suddenly matters. The next ruler.",
+        "Tomorrow’s flowers#The manuscripts cannot tell us what the next ruler actually received. But look at the two things the writer chose to put side by side. An inheritance so large it took three days to move, and the price of a flower, small enough to go towards a meal. At first I was counting the days it took to move the treasure. Now I find myself looking back towards the garden. The porters have finished. Tomorrow there will be flowers again."
+      ],
+      "th": [
+        "สวนผักของรายากูนิง",
+        "ขนกันสามวัน#วันแรกขนไม่หมด วันที่สองก็ยังไม่หมด ฮิกายัตปาตานีเล่าว่า กว่าจะขนทรัพย์สินของรายามากองไว้หน้าท้องพระโรงจนครบ ก็ใช้เวลาถึงสามวัน ลองย้อนอ่านดู อยากรู้ว่าคนแรกขนอะไรมา ผ้าเนื้อดีสักพับ หรือหีบที่ต้องช่วยกันหามสองคน หน้านั้นไม่มีบัญชีสิ่งของ แต่ถอยขึ้นไปไม่กี่บรรทัด กลับเจอของสองอย่างที่บอกชื่อได้ ดอกไม้กับผัก",
+        "ราคาของดอกไม้#ผู้ครองปาตานีในเรื่องนี้คือรายากูนิง กูนิงในภาษามลายูแปลว่าสีเหลือง พระนางปกครองอาณาจักรมลายูมุสลิมปาตานีในคริสต์ศตวรรษที่สิบเจ็ด ทางตอนใต้ของประเทศไทยในปัจจุบัน ทีแรกนึกว่าพระนางเสวยผักที่ปลูกในสวน พออ่านอีกครั้งจึงสะดุดกับคำที่ปรากฏถึงสองหน คำว่าราคา ราคาดอกไม้ ราคาผัก รายได้จากการขายของในสวนเป็นค่าอาหารและเครื่องนุ่งห่มของพระนาง โดยไม่ต้องนำรายได้ของหลวงมาใช้",
+        "ชื่อที่คนจดไว้#ใครนำดอกไม้ไปขาย เราไม่ทราบ แต่พ่อค้าที่ปรากฏในบรรทัดถัดไปกลับมีชื่อ นาโคดาซันดัง ผู้คนเรียกเขาว่าพ่อค้าหลวง ในราชสำนักมลายู ผู้ทำหน้าที่นี้อาจต้องต้อนรับพ่อค้าต่างถิ่น เจรจาซื้อขายสินค้าทั้งลำเรือ และจัดการให้เข้าเฝ้า เราระบุไม่ได้ว่าเรือลำไหนอยู่ในมือซันดัง แต่ถ้าปิดหนังสือเสียตรงประตูสวน เราจะมองไม่เห็นทั้งชายผู้นี้และเมืองท่าที่อยู่ข้างหลังเขา",
+        "หน้าท้องพระโรง#ผู้เล่าเขียนต่อว่ารายากูนิงทรงมั่งคั่งมาก ทรัพย์สินของคนสองรุ่นมาตกอยู่กับพระนางเพียงผู้เดียว จึงมาถึงสามวันที่เราพูดถึงตอนต้น เมื่อขนเสร็จ พระนางรับสั่งให้เบนดาฮารากับเหล่าเสนาบดีมาเข้าเฝ้า พระดำรัสสั้น ๆ มีใจความว่า ทรัพย์เหล่านี้เป็นของพระนาง บัดนี้ทรงยกทั้งหมดให้เป็นของหลวง ก่อนตรัสพระนางก็ทรงเป็นรายา ตรัสจบก็ยังทรงเป็นรายา แล้วอะไรเปลี่ยนไป",
+        "บรรทัดที่เชิงหน้า#คำตอบส่วนหนึ่งอยู่ในตัวพิมพ์เล็ก ๆ ที่เชิงหน้า ผู้ชำระหนังสือนำต้นฉบับสองฉบับมาเทียบกัน ในเนื้อความหลัก พอตรัสจบเหล่าเสนาบดีก็ถวายพระพร แต่อีกฉบับหนึ่ง ก่อนเสนาบดีจะทูลตอบ พระนางยังตรัสต่ออีกนิดว่า ต่อไปใครได้เป็นรายาแห่งปาตานี ผู้นั้นก็จะเป็นเจ้าของทรัพย์นี้สืบไปทุกชั่วคน จู่ ๆ คนที่ยังไม่ได้เข้ามาในท้องพระโรงก็กลายเป็นคนสำคัญขึ้นมา รายาองค์ต่อไป",
+        "ดอกไม้พรุ่งนี้#ต้นฉบับทั้งสองไม่ได้บอกว่ารายาองค์ต่อไปได้รับทรัพย์ครบหรือไม่ แต่ลองดูสิ่งที่ผู้เล่าเลือกวางไว้ใกล้กัน มรดกกองใหญ่ที่ต้องขนกันถึงสามวัน กับเงินค่าดอกไม้ที่นำมาซื้ออาหารได้ ตอนแรกมัวแต่นับว่าต้องขนของกันกี่วัน พออ่านจบกลับอยากเดินไปดูในสวน สามวันผ่านไป คนขนของเสร็จงานแล้ว พรุ่งนี้ดอกไม้ในสวนก็จะบานอีก"
+      ]
+    },
+    "cue": {
+      "zh": [
+        0,
+        41.81,
+        88.84,
+        126.38,
+        170.4,
+        205.9
+      ],
+      "en": [
+        0,
+        28.26,
+        58.59,
+        86.6,
+        112.73,
+        139.22
+      ],
+      "th": [
+        0,
+        28.02,
+        59.05,
+        88.51,
+        120.28,
+        155.46
+      ]
+    },
+    "src": [
+      "https://fliphtml5.com/ycdap/xlyb/#p=123",
+      "https://pdfs.semanticscholar.org/31bc/584963ba45843e1328a86de3eb05d4adf23a.pdf#page=18",
+      "https://revue-archipel.fr/pdfnumeros/HORS_SERIE_2%282022%29.pdf#page=94"
+    ],
+    "notes": {
+      "zh": [
+        "如果坐在王位上的人一直没换，什么事能让旁人看出她把家财与王室财物分开了？",
+        "《北大年史话》马来文校本第 114 页记花菜收入、王商、三日搬运和召臣宣告。继任者一语仅见该页注引的 B 本。女王的话为意译。“王室财物”与现代公共财政不能直接画等号。园中花种、箱子、搬运者与交易场景均为想象，未见同期账簿可核。",
+        "马来文校本 · 第 114 页及异文注 59.2",
+        "文学研究 · 园中花与菜的价钱，第 18 页",
+        "港口史研究 · 王商的职责，第 94 页"
+      ],
+      "en": [
+        "If the same woman still ruled, how could a witness tell that the wealth had changed hands?",
+        "The Malay edition records the garden income, royal merchant and three days of carrying on p. 114. Only the variant in manuscript B explicitly names future rulers. The speech is paraphrased. Crown property cannot be equated with a modern public budget. The flowers, chests and porters are imagined.",
+        "Malay text · p. 114, variant 59.2",
+        "Literary study · Garden produce, p. 18",
+        "Port history · Royal merchants, p. 94"
+      ],
+      "th": [
+        "ในเมื่อรายายังเป็นคนเดิม ผู้ที่อยู่ในเหตุการณ์จะรู้ได้อย่างไรว่าทรัพย์นั้นเปลี่ยนเจ้าของแล้ว",
+        "ฮิกายัตปาตานีฉบับชำระภาษามลายู หน้า ๑๑๔ เล่าถึงรายได้จากสวน พ่อค้าหลวง การขนทรัพย์สามวันและการเข้าเฝ้า ข้อความเรื่องผู้ครองปาตานีองค์ต่อไปอยู่ในเชิงอรรถจากต้นฉบับบีเท่านั้น พระดำรัสถอดความมา ของหลวงในเรื่องนี้มีความหมายต่างจากงบประมาณแผ่นดินในปัจจุบัน ชนิดดอกไม้ หีบ และคนหามเป็นภาพจินตนาการ",
+        "ต้นฉบับมลายู หน้า ๑๑๔ เชิงอรรถ ๕๙.๒",
+        "วรรณคดีศึกษาเรื่องดอกไม้ หน้า ๑๘",
+        "ประวัติศาสตร์เมืองท่าและพ่อค้าหลวง หน้า ๙๔"
+      ]
+    },
+    "paths": {
+      "p0": "e05/p0.webp",
+      "s0": "e05/s0.webp",
+      "s1": "e05/s1.webp",
+      "p1": "e05/p1.webp",
+      "s2": "e05/s2.webp",
+      "s3": "e05/s3.webp",
+      "p2": "e05/p2.webp",
+      "s4": "e05/s4.webp",
+      "p3": "e05/p3.webp",
+      "s5": "e05/s5.webp",
+      "s6": "e05/s6.webp",
+      "p4": "e05/p4.webp",
+      "s7": "e05/s7.webp",
+      "p5": "e05/p5.webp",
+      "s8": "e05/s8.webp",
+      "zh": "e05/zh.mp3",
+      "en": "e05/en.mp3",
+      "th": "e05/th.mp3"
+    },
+    "order": [
+      [
+        "p0",
+        "s0",
+        "s1"
+      ],
+      [
+        "p1",
+        "s2",
+        "s3"
+      ],
+      [
+        "p2",
+        "s4"
+      ],
+      [
+        "p3",
+        "s5",
+        "s6"
+      ],
+      [
+        "p4",
+        "s7"
+      ],
+      [
+        "p5",
+        "s8"
+      ]
+    ]
   }
 ]

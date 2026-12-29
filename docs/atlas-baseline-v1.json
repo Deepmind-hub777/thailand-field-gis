@@ -1,0 +1,52 @@
+{
+  "before_visits_batch_2": "a8517de1c1a411396c96685d6778ab360c2132f0",
+  "bimks_pr4": {
+    "head": "5c18fe921b2502f0f13abbed8c6c38b222b92b7a",
+    "repository": "Deepmind-hub777/bimks",
+    "state": "open"
+  },
+  "commit": "590fb91c80fcbf0e07798ceb411419ceaa5d8efa",
+  "date": "2026-12-29",
+  "git_blobs": {
+    "Thailand-GIS-Versions.html": "5511510532f8695149e3357c4430b2da3ca2d919",
+    "bangkok.html": "3cd3b87ba6068e8ef2c0daf24a39423cc3516f75",
+    "docs/bangkok-faith-coverage.csv": "4299ab343382e8bc5ce104586e3cef87729fc13a",
+    "docs/bangkok-pilot.md": "2bc3a066d3a8456ec99186d99ad39ba5594f28e5",
+    "index.html": "e4d38a1587d6a92f874294a7c2ff52fd2b935f47",
+    "tests/bangkok-offline.py": "268ea223da439d83864ddde7203a8dff44082459",
+    "tests/bangkok-pilot.mjs": "211a99595f8042c102e9b37863f7e5da0fbd947d",
+    "v05/atlas-offline.js": "bfb905322abaadc77870b3add3f463c0d9375258",
+    "v05/bangkok.html": "85306b4c7df40c3ed9f479a30a6840890ad1b9f4",
+    "v05/index.html": "92b487b80eab59e8306141f8ac8fa07dd3ea4935",
+    "v05/lessons.js": "9fad43a97cde2ab04dabf6df74e3a50c9e08a803",
+    "v05/province.html": "83633aa4946c0b8d77861e353f43b211ae701d6b",
+    "v05/season-two.js": "4518d60a09c4bb7aca0f61671591df0003317e19",
+    "v05/south.html": "cd26a51e8acbe2b5cb6a5989162c442f8da98714"
+  },
+  "initial_audit": "d0fb02109e015f2805d332aa347c2b91d19e31bb",
+  "originals": {
+    "S03-54-illustrations.zip": {
+      "bytes": 6032109,
+      "sha256": "e7c077e21fb8c9eee378d290021fdaa5f5d6dabb1c8c24d3fda47cc49e213e2d"
+    },
+    "Siamese-Gold-S03-r4.html": {
+      "bytes": 11324159,
+      "sha256": "6a18cff0d83ecb2b17ca0ca684821ff25b5367596cf6ca326c738a79e48f69ab"
+    },
+    "Thailand-GIS-v05-Full-Reader-Ama.zip": {
+      "bytes": 146667742,
+      "members": {
+        "atlas-offline.js": "1faf4a26316e362b9c47c665df4d7e485faf30b33b22bdaaafbeb7658a787e78",
+        "bangkok.html": "974567c5b43471d162861c4e0c58f98dee436f630b63141af21fa7f8386fd71d",
+        "index.html": "cf6b2ccbd07bb95d9160f93d1637f7c7a2dc7bd10b22840ec3a2d49c8e7d4cce",
+        "lessons.js": "f3d158941a681ddc510d470b922f9a026af54637f1f5d75f6eccee5241078a84",
+        "province.html": "8ebe4e5d83e17f1f6c3a494ab3dd68d38eaa63bd6a003e4e4b5016b0203d66ca",
+        "season-two.js": "4cdd978ee389debb1b512067371aede157908fc40702d18e1638449843766775",
+        "south.html": "dd65c23ef87804bd0665cc432ff0b5038cca230a59b627d917bfbf521c1ddf07"
+      },
+      "sha256": "394b8958125f08a1852a44853d740f051aca548073d7b9dbf07ebdc9fca6a848"
+    }
+  },
+  "repository": "Deepmind-hub777/thailand-field-gis",
+  "version": "1.0"
+}

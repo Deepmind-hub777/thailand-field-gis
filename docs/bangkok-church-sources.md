@@ -6,7 +6,24 @@
 
 **堂方官网正文待核。** [Maitrichit Church 185 周年纪念片](https://www.youtube.com/watch?v=adj-_zouEos)说明栏列出[堂方网站](https://maitrichitchurch.org/)。本次访问返回 HTTP 403，未取得官网自述。影片标题不提供足够依据推算创堂年份。
 
-[泰国基督教总会第25区名录](https://sites.google.com/view/cctpak25/church-and-institutes)列「華僑基督教浸信會心聯堂」与 The Maitrichit Chinese Baptist Church。[华福名录](https://church.cccowe.org/html/detail/detail_3309.html)写「華僑基督教浸信會心聯禮拜堂」。两处均列 591 Maitrichit Road。保留异名及来源，暂不裁定哪一种是现行正式中文自称。原稿潮州移民与老堂址关系留在外部史料待核栏。
+[泰国基督教总会第25区名录](https://sites.google.com/view/cctpak25/church-and-institutes)列「華僑基督教浸信會心聯堂」与 The Maitrichit Chinese Baptist Church。[华福名录](https://church.cccowe.org/html/detail/detail_3309.html)写「華僑基督教浸信會心聯禮拜堂」。两处均列 591 Maitrichit Road。保留异名及来源，暂不裁定哪一种是现行正式中文自称。
+
+### 权威资料补证 · 仅适用于心联堂
+
+获准使用权威网站补证。以下是注明出处的研习试译，不代表堂方发言。中文以外两版未作母语审校。
+
+**中文**　心联堂的早期会众中有在曼谷生活、说潮州话的华人移民。历史学者 Herbert R. Swanson 将这一信徒群体追溯至1833年，并将1837年列为正式组织教会的年份。[1] 据中文教会媒体报道，会众数度迁移，1935年迁到心联路，堂名也随之改变。[2][3] 顾问牧师吴丹子在访谈中回忆，早年有些移民家庭的子女还能听说潮州话，到了孙辈，许多人已经听不懂了。访谈也记录了教会用泰语举行青少年崇拜。[3]
+
+**English**　Early members included Teochew-speaking Chinese migrants in Bangkok. Herbert R. Swanson traces the community to 1833 and dates its formal organization to 1837.[1] Chinese-language church publications report several moves before the congregation took its present name on moving to Maitrichit Road in 1935.[2][3] In an interview, the church’s pastoral adviser recalled that many grandchildren of migrants no longer understood the Teochew their parents spoke. The account also documents youth worship in Thai.[3]
+
+**ไทย**　สมาชิกยุคแรกมีชาวจีนอพยพที่พูดภาษาแต้จิ๋วในกรุงเทพฯ เฮอร์เบิร์ต อาร์. สวอนสัน สืบประวัติกลุ่มผู้เชื่อย้อนถึง ค.ศ. 1833 และระบุว่าจัดตั้งเป็นคริสตจักรอย่างเป็นทางการใน ค.ศ. 1837 [1] สื่อคริสเตียนภาษาจีนรายงานว่าหลังจากย้ายหลายครั้ง คริสตจักรได้ย้ายมาที่ถนนไมตรีจิตต์ใน ค.ศ. 1935 และใช้ชื่อตามถนน [2][3] ศิษยาภิบาลที่ปรึกษาเล่าว่าลูกของผู้อพยพบางครอบครัวยังฟังและพูดภาษาแต้จิ๋วได้ แต่หลานหลายคนฟังไม่เข้าใจแล้ว บทสัมภาษณ์ยังบันทึกว่ากลุ่มเยาวชนนมัสการเป็นภาษาไทย [3]
+
+### 纪年与来源
+
+1. Herbert R. Swanson，[*Revisiting the Dating of the First and Oldest Protestant Church in Siam*](https://so06.tci-thaijo.org/index.php/pub_jss/article/view/284572)，The Journal of the Siam Society 113(1)，2025，35–52 页。[全文](https://so06.tci-thaijo.org/index.php/pub_jss/article/download/284572/188843/1230108#page=1)导言与结论区分群体形成和正式组织，亦讨论1861年的延续性争议。1833年是作者的历史判断，不能写成堂方核定纪年。
+2. 影音使团《天使心》[〈海上絲路造就首間華人教會〉](https://www.media.org.hk/tme_main/index.php/magazine/ahm133-7)，2017年，查迁址与改名段。作为报道使用，未独立查得迁址契据。
+3. 青岛雁子采访、林秀芳整理，[〈泰國：全球首間海外華人教會．從潮州話到多語牧養〉](https://www.hkam.org/post/%E6%B3%B0%E5%9C%8B%EF%BC%9A%E5%85%A8%E7%90%83%E9%A6%96%E9%96%93%E6%B5%B7%E5%A4%96%E8%8F%AF%E4%BA%BA%E6%95%99%E6%9C%83-%E5%BE%9E%E6%BD%AE%E5%B7%9E%E8%A9%B1%E5%88%B0%E5%A4%9A%E8%AA%9E%E7%89%A7%E9%A4%8A--%E6%9E%97%E7%A7%80%E8%8A%B3)，核「成立近兩世紀的心聯堂」「語言及身份認同的改變」及青少年崇拜图注。刊文引用了第2项，两者不能计算为迁址的两份独立原始证据。专访脚注指向[堂方历史沿革](https://maitrichitchurch.org/about-us/)，本次仍返回403。
+4. **日期未决。** 第3项刊文作1837年7月1日，第1项论文作1837年7月2日。未复核原始会议或差会日志，正文只写年份。不同来源使用的「暹罗最早新教教会」与「全球首间海外华人教会」范围不同，不将后者作为已核定结论。
 
 ## 02　黄桥堂　1004
 
@@ -47,4 +64,4 @@
 
 ## 交付边界
 
-本表没有改动 R6。五间取得堂方网页或年报，不能据此声称五间均有完整堂史。心联堂待取得堂方介绍。后续逐段保留原文、译文、页段和审校状态，堂方自述、外部研究、研习问题分栏。译文均未经过堂方或母语审校。
+本表没有改动 R6。五间取得堂方网页或年报，不能据此声称五间均有完整堂史。心联堂按授权补权威资料，堂方原网页仍待直接读取。后续逐段保留原文、译文、页段和审校状态，堂方自述、外部研究、研习问题分栏。译文均未经过堂方或母语审校。

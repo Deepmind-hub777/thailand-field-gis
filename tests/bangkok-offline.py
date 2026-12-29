@@ -71,7 +71,7 @@ with sync_playwright() as w:
    page.fill('#lookup','')
    page.click('#studyOpen')
    assert page.locator('#studyResults article').count()==37
-   assert page.locator('#studyResults a').count()==106
+   assert page.locator('#studyResults a').count()==110
    assert page.evaluate('''()=>{for(const d of document.querySelectorAll('#studyResults details'))d.open=true;return $('study').scrollWidth<=$('study').clientWidth+1}''')
    page.click('#six')
    assert page.locator('#studyResults article').count()==7

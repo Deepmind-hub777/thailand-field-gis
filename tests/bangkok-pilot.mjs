@@ -161,7 +161,7 @@ for(const [i,language] of ['zh','en','th'].entries()){
   }
  }
 }
-console.log('PASS 37 notes, 67 reference keys, 32 additional church citations and 7 map links')
+console.log('PASS 37 notes, 67 reference keys, 36 additional church citations and 7 map links')
 for(const [id,district] of Object.entries({grace:'1039',mc:'1008',sl:'1004',sth:'1004',histBK:'1004',ecb:'1033',watt:'1039'})){
  const row=faith.filter(x=>x[2][0]===id)
  assert.equal(row.length,1)

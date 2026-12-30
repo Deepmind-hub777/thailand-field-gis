@@ -1,0 +1,15 @@
+#32 ef2f3606acbe4c82cd81705f52729e88569c4f9e feature/atlas-bangkok-p0-02
+#33 c182fd5cb9e1f170f661b1f34b63863f60a22dbe feature/atlas-offline-p0-03
+#34 3d83cb2581b6bd0327fe84b7349c1dc595a63ccb feature/bangkok-p1-readings
+#35 7bc2eb4d63f38a8d6392b9089cf3a7adb68dd565 feature/maitrichit-history-sources
+#36 e909588a41d8daf9a9eea8fdc63e63d32498ff94 feature/p1-sapanluang-sathorn
+#37 d22937b58279e4b7d90c78711738f20ae9745aa5 feature/sapanluang-1973
+#38 3b1ccd56726fcf5a5f091c627f0be12ab5b23f7c feature/wattana-church-school
+#39 d7c2f5d36f5cf292a523188f680b799b2d46d559 feature/christ-church-ecb
+#40 fb5ecc45747579505d2b40d9e750ceaabc8f2970 feature/bangkok-six-churches-rc1
+#41 16419343471120b0c305ec44caf8d10e55de1f37 feature/bangkok-twelve-stories
+#42 9c55937cb997174b3fd10f193748880681c95ffd feature/grace-baptist-wattana
+#43 16a84c3f8d3058ef48b199665e958ea404ce0b1b feature/thai-editorial-review
+#44 e38231c8d83897b4c20f4a0584a76ac170ed0919 research/sapanluang-district-seven-bit
+#45 3fc2127285eba28d456c7b9448a79aef323c53eb research/bangkok-local-churches
+#46 3354816c5b76aadffc44c68c2cfeda8792eeea32 docs/atlas-v051-acceptance

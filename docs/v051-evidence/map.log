@@ -1,0 +1,12 @@
+360 本地离线地图 360
+[150, 540, 0, []] []
+reload ['1050', 'th', 'file']
+PASS city guide and district scope 360
+412 本地离线地图 412
+[150, 540, 0, []] []
+reload ['1050', 'th', 'file']
+PASS city guide and district scope 412
+1280 本地离线地图 1280
+[150, 540, 0, []] []
+reload ['1050', 'th', 'file']
+PASS city guide and district scope 1280

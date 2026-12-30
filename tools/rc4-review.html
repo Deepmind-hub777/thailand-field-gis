@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暹罗之金 · RC4 复听记录</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:18px;max-width:760px;background:#f7f4eb;color:#193f38;font:16px/1.6 system-ui,sans-serif}h1{font: bold 26px serif}small{color:#77532c}button,select,input,textarea{max-width:100%;font:inherit;padding:9px;color:inherit;border:1px solid #9aada5;background:white;border-radius:9px;margin:3px 0}button{cursor:pointer}audio,textarea,select{width:100%}button.active,#play{background:#174f47;color:white}section{background:#fffefa;border-radius:16px;padding:14px;margin:14px 0}#words{max-height:280px;overflow:auto}#words button{display:block;width:100%;text-align:left;padding:8px 12px}#words b{color:#915325}#words .active b{color:#ffd693}#note{height:78px}nav{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<small>暹罗之金　／　双季校样　·　RC4</small>
+<h1>跟着录音逐段校读</h1>
+<p>解压后离线使用。点正文从该段听起。核对口音、漏字、串音和停顿。图文同步请在同包首页复查。记录按节保存，离开前请导出。</p>
+<nav id="quick"></nav>
+<section>
+<select id="track" aria-label="音轨"></select><select id="chapter" aria-label="章节"></select>
+<audio controls preload="metadata"></audio>
+<nav><button id="prev">上一节</button><button id="play">听本节</button><button id="next">下一节</button></nav>
+<small id="info"></small><div id="words"></div></section>
+<label>复听人 <input id="editor" placeholder="姓名或代号"></label>
+<select id="state" aria-label="结论"><option>未测</option><option>已听待核</option><option>需修订</option><option>复听通过</option></select>
+<textarea id="note" placeholder="记下时间、听到的读音及需要复查的地方" aria-label="备注"></textarea>
+<nav><button id="mark">插入时间</button><button id="export">导出全部记录</button></nav><p id="status" role="status"></p>
+<script>
+const books=__BOOKS__, $=s=>document.getElementById(s),audio=document.querySelector('audio'),keys=Object.keys(books),storeKey='atlas-review-rc4';
+let records={},end=Infinity,chapters=[],key='',j=0;
+try{records=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{}
+const clock=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0');
+const id=()=>key+'#'+(j+1);
+function save(){
+ records[id()]={editor:$('editor').value,state:$('state').value,note:$('note').value};
+ try{localStorage.setItem(storeKey,JSON.stringify(records));$('status').textContent='记录已存入此浏览器，请另行导出。'}catch{$('status').textContent='当前浏览器仅在本页保留记录，请务必导出。'}
+}
+function seek(t,until){end=until;audio.currentTime=t;audio.play().catch(()=>{$('status').textContent='无法播放。请确认已经完整解压，并允许浏览器访问同目录文件。'})}
+function choose(k,i){
+ audio.pause();end=Infinity;
+ if(key!==k){key=k;const b=books[k];chapters=b.c;audio.src=b.src;$('track').value=k;$('chapter').replaceChildren(...chapters.map(([h],n)=>new Option((n+1)+' · '+h,n)))}
+ j=i;$('chapter').value=i;let [h,ps,ts]=chapters[j],r=records[id()]||{};
+ $('editor').value=r.editor??$('editor').value;$('state').value=r.state||'未测';$('note').value=r.note||'';
+ $('prev').disabled=!i;$('next').disabled=i===chapters.length-1;
+ $('info').textContent=clock(ts[0])+' – '+clock(stop())+' · 原录音稿';
+ $('words').lang=k.slice(-2);$('words').replaceChildren(...ps.map((p,n)=>{let b=document.createElement('button');let time=document.createElement('b');time.textContent=clock(ts[n])+'  ';b.append(time,p);b.onclick=()=>seek(ts[n],stop());return b}));
+ $('words').scrollTop=0
+}
+const stop=()=>chapters[j+1]?.[2][0]??books[key].duration;
+audio.ontimeupdate=()=>{let t=audio.currentTime;if(t>=end){audio.pause();end=Infinity}
+ let n=t<stop()?chapters[j][2].findLastIndex(v=>v<=t+.02):-1;
+ [...$('words').children].forEach((b,i)=>{if(i===n&&!b.classList.contains('active'))$('words').scrollTop=b.offsetTop-$('words').firstElementChild.offsetTop;b.classList.toggle('active',i===n)})};
+for(let k of keys)$('track').add(new Option(k+' · '+books[k].name,k));
+for(let [label,k,t,u] of [['率军北上','S2E01',59.74,73.25],['潮州话问答','S2E04',19.3,36.89],['船主佛','S2E04',147.8,159.02],['黉利行、火砻','S2E04',175.08,210.35],['阿嬷叫人食饭','S2E10',0,9]]){
+ let b=document.createElement('button');b.textContent=label;b.onclick=()=>{let a=k+'-zh';choose(a,books[a].c.findLastIndex(x=>x[2][0]<=t));seek(t,u)};$('quick').append(b)}
+$('track').onchange=e=>choose(e.target.value,0);$('chapter').onchange=e=>choose(key,+e.target.value);
+$('prev').onclick=()=>choose(key,j-1);$('next').onclick=()=>choose(key,j+1);
+$('play').onclick=()=>seek(chapters[j][2][0],stop());
+for(let k of ['editor','state','note'])$(k).oninput=save;
+$('mark').onclick=()=>{$('note').value+=' ['+clock(audio.currentTime)+'] ';save()};
+$('export').onclick=()=>{save();let data=keys.flatMap(k=>books[k].c.map(([title,_,ts],i)=>({key:k,chapter:i+1,title,start:ts[0],state:'未测',...records[k+'#'+(i+1)]})));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='RC4-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+choose(keys[0],0)
+</script></html>

@@ -15,7 +15,7 @@ with sync_playwright() as pw:
    for area,idx in [('1028',0),('1008',0),('1004',0),('1004',1),('1033',1),('1039',1),('1047',1)]:
     p.select_option('#names',area)
     p.click('#info > [data-essay="'+str(idx)+'"]')
-    assert p.locator('#essay[open] a').count()==4+idx
+    assert p.locator('#essay[open] a').count()==(6,5)[idx]
     assert p.evaluate("document.getElementById('essay').scrollWidth<=document.getElementById('essay').clientWidth+1")
     p.click('.essayBack')
     assert p.input_value('#names')==area

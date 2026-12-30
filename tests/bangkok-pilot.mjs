@@ -161,7 +161,8 @@ for(const [i,language] of ['zh','en','th'].entries()){
   }
  }
 }
-console.log('PASS 37 notes, 67 reference keys, 36 additional church citations and 7 map links')
+assert.equal(run('churchKeys.reduce((n,k)=>n+caseSources[k].length,0)'),45)
+console.log('PASS 37 notes, 67 reference keys, 45 additional church citations and 7 map links')
 for(const [id,district] of Object.entries({grace:'1039',mc:'1008',sl:'1004',sth:'1004',histBK:'1004',ecb:'1033',watt:'1039'})){
  const row=faith.filter(x=>x[2][0]===id)
  assert.equal(row.length,1)
@@ -201,7 +202,7 @@ if(process.argv[3]){
   for(const [key,value] of Object.entries(oldSources))assert.equal(JSON.stringify(sources[key]),JSON.stringify(value))
   if(original.includes('const caseSources=')){
    const previousSources=JSON.parse(original.split('const caseSources=')[1].split(';\n')[0])
-   for(const [id,refs] of Object.entries(previousSources))assert.equal(JSON.stringify(run('caseSources')[id]),JSON.stringify(refs))
+   for(const [id,refs] of Object.entries(previousSources))assert.equal(JSON.stringify(run('caseSources')[id].slice(0,refs.length)),JSON.stringify(refs))
   }
 
  }

@@ -1,0 +1,71 @@
+{
+ "web": "bb69427ccaf958ba193af2a4fd17ffcbcc02c1c7880ea0e60ebe1dae02a7a6e6",
+ "offline": "7565a973a7e861690ec6bc4d1a868e1ffde301cebd639edf1c310932b4be952a",
+ "edits": [
+  [
+   4,
+   5,
+   [
+    "    content=\"default-src 'none'; connect-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self'; base-uri 'none'; form-action 'none'\"\n"
+   ]
+  ],
+  [
+   1075,
+   1076,
+   [
+    "  <script src=\"lessons.js\"></script><script src=\"season-two.js\"></script><script>\n"
+   ]
+  ],
+  [
+   3149,
+   3150,
+   [
+    " mediaRoot=()=>'',\n"
+   ]
+  ],
+  [
+   3164,
+   3188,
+   [
+    "const offlineFiles=[\"plates/cover-00.webp\",\"bangkok.html\", \"province.html\", \"south.html\", \"plates/archive-01.jpeg\", \"plates/archive-02.jpeg\", \"plates/archive-03.jpeg\", \"plates/archive-04.jpeg\", \"plates/archive-05.jpeg\", \"plates/archive-06.jpeg\", \"plates/archive-07.jpeg\", \"plates/archive-08.jpeg\", \"plates/archive-09.jpeg\", \"plates/archive-10.jpeg\", \"plates/archive-11.jpeg\", \"plates/archive-12.jpeg\", \"plates/cover-01.webp\", \"plates/cover-02.webp\", \"plates/cover-03.webp\", \"plates/cover-04.webp\", \"plates/cover-05.webp\", \"plates/cover-06.webp\", \"plates/cover-07.webp\", \"plates/cover-08.webp\", \"plates/cover-09.webp\", \"plates/cover-10.webp\", \"plates/intro-01.webp\", \"plates/intro-02.webp\", \"plates/intro-03.webp\", \"plates/intro-04.webp\", \"plates/intro-05.webp\", \"plates/intro-06.webp\", \"plates/intro-07.webp\", \"plates/intro-08.webp\", \"plates/intro-09.webp\", \"plates/intro-10.webp\", \"plates/intro-11.webp\", \"plates/intro-12.webp\", \"plates/intro-13.webp\", \"plates/intro-14.webp\", \"plates/intro-15.webp\", \"plates/intro-16.webp\", \"plates/intro-17.webp\", \"plates/intro-18.webp\", \"plates/intro-19.webp\", \"plates/intro-20.webp\", \"plates/intro-21.webp\", \"plates/intro-22.webp\", \"plates/intro-23.webp\", \"plates/intro-24.webp\", \"plates/intro-25.webp\", \"plates/intro-26.webp\", \"plates/intro-27.webp\", \"plates/intro-28.webp\", \"plates/intro-29.webp\", \"plates/intro-30.webp\", \"plates/intro-31.webp\", \"plates/intro-32.webp\", \"plates/intro-33.webp\", \"plates/intro-34.webp\", \"plates/intro-35.webp\", \"plates/intro-36.webp\", \"plates/intro-37.webp\", \"plates/intro-38.webp\", \"plates/intro-39.webp\", \"plates/intro-40.webp\", \"plates/intro-41.webp\", \"plates/intro-42.webp\", \"plates/intro-43.webp\", \"plates/intro-44.webp\", \"plates/intro-45.webp\", \"plates/lanna-01.webp\", \"plates/lanna-02.webp\", \"plates/lanna-03.webp\", \"plates/lanna-04.webp\", \"plates/lanna-05.webp\", \"s01/audio/siamese-gold-en.mp3\", \"s01/audio/siamese-gold-th.mp3\", \"s01/audio/siamese-gold-zh.mp3\", \"s01/season01/album/a.png\", \"s01/season01/album/b.png\", \"s01/season01/album/c.png\", \"s01/season01/album/e10-en.mp3\", \"s01/season01/album/e10-th.mp3\", \"s01/season01/album/e10-zh.mp3\", \"s01/season01/album/e3-en.mp3\", \"s01/season01/album/e3-th.mp3\", \"s01/season01/album/e3-zh.mp3\", \"s01/season01/album/e4-en.mp3\", \"s01/season01/album/e4-th.mp3\", \"s01/season01/album/e4-zh.mp3\", \"s01/season01/album/e5-en.mp3\", \"s01/season01/album/e5-th.mp3\", \"s01/season01/album/e5-zh.mp3\", \"s01/season01/album/e6-en.mp3\", \"s01/season01/album/e6-th.mp3\", \"s01/season01/album/e6-zh.mp3\", \"s01/season01/album/e7-en.mp3\", \"s01/season01/album/e7-th.mp3\", \"s01/season01/album/e7-zh.mp3\", \"s01/season01/album/e8-en.mp3\", \"s01/season01/album/e8-th.mp3\", \"s01/season01/album/e8-zh.mp3\", \"s01/season01/album/e9-en.mp3\", \"s01/season01/album/e9-th.mp3\", \"s01/season01/album/e9-zh.mp3\", \"s01/season01/album/en.mp3\", \"s01/season01/album/henry.png\", \"s01/season01/album/th.mp3\", \"s01/season01/album/zh.mp3\", \"s01/season01/lanna/en.mp3\", \"s01/season01/lanna/th.mp3\", \"s01/season01/lanna/zh.mp3\", \"s02/assets/E00.webp\", \"s02/assets/E01.webp\", \"s02/assets/E02.webp\", \"s02/assets/E03.webp\", \"s02/assets/E04.webp\", \"s02/assets/E05.webp\", \"s02/assets/E06.webp\", \"s02/assets/E07.webp\", \"s02/assets/E08.webp\", \"s02/assets/E09.webp\", \"s02/assets/E10.webp\", \"s02/audio/E00-en.mp3\", \"s02/audio/E00-th.mp3\", \"s02/audio/E00-zh.mp3\", \"s02/audio/E01-en.mp3\", \"s02/audio/E01-th.mp3\", \"s02/audio/E01-zh.mp3\", \"s02/audio/E02-en.mp3\", \"s02/audio/E02-th.mp3\", \"s02/audio/E02-zh.mp3\", \"s02/audio/E03-en.mp3\", \"s02/audio/E03-th.mp3\", \"s02/audio/E03-zh.mp3\", \"s02/audio/E04-en.mp3\", \"s02/audio/E04-th.mp3\", \"s02/audio/E04-zh.mp3\", \"s02/audio/E05-en.mp3\", \"s02/audio/E05-th.mp3\", \"s02/audio/E05-zh.mp3\", \"s02/audio/E06-en.mp3\", \"s02/audio/E06-th.mp3\", \"s02/audio/E06-zh.mp3\", \"s02/audio/E07-en.mp3\", \"s02/audio/E07-th.mp3\", \"s02/audio/E07-zh.mp3\", \"s02/audio/E08-en.mp3\", \"s02/audio/E08-th.mp3\", \"s02/audio/E08-zh.mp3\", \"s02/audio/E09-en.mp3\", \"s02/audio/E09-th.mp3\", \"s02/audio/E09-zh.mp3\", \"s02/audio/E10-en.mp3\", \"s02/audio/E10-th.mp3\", \"s02/audio/E10-zh.mp3\", \"s02/scenes/01.webp\", \"s02/scenes/02.webp\", \"s02/scenes/03.webp\", \"s02/scenes/04.webp\", \"s02/scenes/05.webp\", \"s02/scenes/06.webp\", \"s02/scenes/07.webp\", \"s02/scenes/08.webp\", \"s02/scenes/09.webp\", \"s02/scenes/10.webp\", \"s02/scenes/11.webp\", \"s02/scenes/12.webp\", \"s02/scenes/13.webp\", \"s02/scenes/14.webp\", \"s02/scenes/15.webp\", \"s02/scenes/16.webp\", \"s02/scenes/17.webp\", \"s02/scenes/18.webp\", \"s02/scenes/19.webp\", \"s02/scenes/20.webp\", \"s02/scenes/21.webp\", \"s02/scenes/22.webp\", \"s02/scenes/23.webp\", \"s02/scenes/24.webp\", \"s02/scenes/25.webp\", \"s02/scenes/26.webp\", \"s02/scenes/27.webp\", \"s02/scenes/28.webp\", \"s02/scenes/29.webp\", \"s02/scenes/30.webp\", \"s02/scenes/31.webp\", \"s02/scenes/32.webp\", \"s02/scenes/33.webp\", \"s02/scenes/34.webp\", \"s02/scenes/35.webp\", \"s02/scenes/36.webp\", \"s02/scenes/37.webp\", \"s02/scenes/38.webp\", \"s02/scenes/39.webp\", \"s02/scenes/40.webp\", \"s02/scenes/41.webp\", \"s02/scenes/42.webp\", \"s02/scenes/43.webp\", \"s02/scenes/44.webp\", \"s02/scenes/45.webp\", \"s02/scenes/46.webp\", \"s02/scenes/47.webp\", \"s02/scenes/48.webp\", \"s02/scenes/49.webp\", \"s02/scenes/50.webp\", \"s02/scenes/51.webp\", \"s02/scenes/52.webp\", \"s02/scenes/53.webp\", \"s02/scenes/54.webp\", \"s02/scenes/55.webp\", \"s02/scenes/56.webp\", \"s02/scenes/57.webp\", \"s02/scenes/58.webp\", \"s02/scenes/59.webp\", \"s02/scenes/60.webp\", \"s02/scenes/61.webp\"];\n"
+   ]
+  ],
+  [
+   3194,
+   3195,
+   [
+    " if(ready)return;\n"
+   ]
+  ],
+  [
+   3428,
+   3429,
+   [
+    " storyAudio(carryVoice,custom,{[l]:times},{[l]:tt},assets+path,title);carryVoice=null;\n"
+   ]
+  ],
+  [
+   3536,
+   3539,
+   [
+    " function resume(){\n",
+    "  $('aerr').hidden=$('inlineError').hidden=true;active=true;refresh();\n",
+    "  if(!audio.getAttribute('src')||audio.error){loading=true;audio.src=url;audio.currentTime=pos}\n"
+   ]
+  ],
+  [
+   3563,
+   3564,
+   [
+    " stopStory=()=>{active=false;audio.onplay=audio.onloadedmetadata=audio.ontimeupdate=audio.onended=audio.onpause=audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load()};\n"
+   ]
+  ],
+  [
+   3603,
+   3604,
+   [
+    "    base:mediaRoot()+'s02/',special:mediaRoot()?'s02/audio/E04-zh.mp3':'',ep:Number(volume.slice(3)),page,lang:th?2:en?1:0,\n"
+   ]
+  ]
+ ]
+}

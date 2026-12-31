@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暹罗之金 · RC4 复听记录</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:18px;max-width:760px;background:#f7f4eb;color:#193f38;font:16px/1.6 system-ui,sans-serif}h1{font: bold 26px serif}small{color:#77532c}button,select,input,textarea{max-width:100%;font:inherit;padding:9px;color:inherit;border:1px solid #9aada5;background:white;border-radius:9px;margin:3px 0}button{cursor:pointer}audio,textarea,select{width:100%}button.active,#play{background:#174f47;color:white}section{background:#fffefa;border-radius:16px;padding:14px;margin:14px 0}#words{max-height:280px;overflow:auto}#words button{display:block;width:100%;text-align:left;padding:8px 12px}#words b{color:#915325}#words .active b{color:#ffd693}#note{height:78px}nav{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<small>暹罗之金　／　双季校样　·　RC4　／　复听表 2</small>
+<h1>跟着录音逐段校读</h1>
+<p>解压后离线使用。点正文从该段听起。核对口音、漏字、串音和停顿。图文同步请在同包首页复查。记录按节保存，离开前请导出。</p>
+<div id="counts" aria-live="polite"></div>
+<progress id="progress" max="171" value="0" style="width:100%"></progress>
+<nav><button id="nextTodo">下一未测</button><button id="nextFix">下一需修订</button><button id="nextCheck">下一待核</button></nav>
+<p><label>接续复听　<input type="file" id="load" accept="application/json,.json"></label><br><small>选择旧版或本版导出的 JSON。先预览再导入。冲突项保留本机记录，可逐条选用来稿。导入前请导出备份。</small></p>
+<div id="preview" hidden><strong id="summary"></strong><div id="conflicts"></div><button id="apply">应用所选记录</button><button id="cancel">取消</button></div>
+<p id="result" role="status"></p><nav id="quick"></nav>
+<section>
+<select id="track" aria-label="音轨"></select><select id="chapter" aria-label="章节"></select>
+<audio controls preload="metadata"></audio>
+<nav><button id="prev">上一节</button><button id="play">听本节</button><button id="next">下一节</button></nav>
+<small id="info"></small><div id="words"></div></section>
+<label>复听人 <input id="editor" placeholder="姓名或代号"></label>
+<select id="state" aria-label="结论"><option>未测</option><option>已听待核</option><option>需修订</option><option>复听通过</option></select>
+<textarea id="note" placeholder="记下时间、听到的读音及需要复查的地方" aria-label="备注"></textarea>
+<nav><button id="mark">插入时间</button><button id="export">导出全部记录</button></nav><p id="status" role="status"></p>
+<script>
+const books=__BOOKS__, $=s=>document.getElementById(s),audio=document.querySelector('audio'),keys=Object.keys(books),storeKey='atlas-review-rc4';
+let records={},end=Infinity,chapters=[],key='',j=0;
+try{records=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{}
+const clock=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0');
+const id=()=>key+'#'+(j+1);
+const all=keys.flatMap(k=>books[k].c.map(([title,_,ts],i)=>({key:k,chapter:i+1,title,start:ts[0]})));
+const rowId=r=>r.key+'#'+r.chapter;
+const statuses=[...$('state').options].map(o=>o.value);
+const changed=r=>r&&(r.state!=='未测'||r.note);
+function update(){
+ const count=statuses.map(st=>all.filter(r=>(records[rowId(r)]?.state||'未测')===st).length);
+ $('counts').textContent=statuses.map((st,i)=>st+' '+count[i]).join(' · ');
+ $('progress').value=all.length-count[0]
+}
+function persist(){
+ update();
+ try{localStorage.setItem(storeKey,JSON.stringify(records));return true}catch{return false}
+}
+function save(){
+ records[id()]={editor:$('editor').value,state:$('state').value,note:$('note').value};
+ $('status').textContent=persist()?'记录已存入此浏览器，请另行导出。':'当前浏览器仅在本页保留记录，请务必导出。'
+}
+function seek(t,until){end=until;audio.currentTime=t;audio.play().catch(()=>{$('status').textContent='无法播放。请确认已经完整解压，并允许浏览器访问同目录文件。'})}
+function choose(k,i){
+ audio.pause();end=Infinity;
+ if(key!==k){key=k;const b=books[k];chapters=b.c;audio.src=b.src;$('track').value=k;$('chapter').replaceChildren(...chapters.map(([h],n)=>new Option((n+1)+' · '+h,n)))}
+ j=i;audio.currentTime=chapters[i][2][0];$('chapter').value=i;let [h,ps,ts]=chapters[j],r=records[id()]||{};
+ $('editor').value=r.editor??$('editor').value;$('state').value=r.state||'未测';$('note').value=r.note||'';
+ $('prev').disabled=!i;$('next').disabled=i===chapters.length-1;
+ $('info').textContent=clock(ts[0])+' – '+clock(stop())+' · 原录音稿';
+ $('words').lang=k.slice(-2);$('words').replaceChildren(...ps.map((p,n)=>{let b=document.createElement('button');let time=document.createElement('b');time.textContent=clock(ts[n])+'  ';b.append(time,p);b.onclick=()=>seek(ts[n],stop());return b}));
+ $('words').scrollTop=0
+}
+const stop=()=>chapters[j+1]?.[2][0]??books[key].duration;
+audio.ontimeupdate=()=>{let t=audio.currentTime;if(t>=end){audio.pause();end=Infinity}
+ let n=t<stop()?chapters[j][2].findLastIndex(v=>v<=t+.02):-1;
+ [...$('words').children].forEach((b,i)=>{if(i===n&&!b.classList.contains('active'))$('words').scrollTop=b.offsetTop-$('words').firstElementChild.offsetTop;b.classList.toggle('active',i===n)})};
+for(let k of keys)$('track').add(new Option(k+' · '+books[k].name,k));
+for(let [label,k,t,u] of [['率军北上','S2E01',59.74,73.25],['潮州话问答','S2E04',19.3,36.89],['船主佛','S2E04',147.8,159.02],['黉利行、火砻','S2E04',175.08,210.35],['阿嬷叫人食饭','S2E10',0,9]]){
+ let b=document.createElement('button');b.textContent=label;b.onclick=()=>{let a=k+'-zh';choose(a,books[a].c.findLastIndex(x=>x[2][0]<=t));seek(t,u)};$('quick').append(b)}
+$('track').onchange=e=>choose(e.target.value,0);$('chapter').onchange=e=>choose(key,+e.target.value);
+$('prev').onclick=()=>choose(key,j-1);$('next').onclick=()=>choose(key,j+1);
+$('play').onclick=()=>seek(chapters[j][2][0],stop());
+for(let k of ['editor','state','note'])$(k).oninput=save;
+$('mark').onclick=()=>{$('note').value+=' ['+clock(audio.currentTime)+'] ';save()};
+$('export').onclick=()=>{let data=keys.flatMap(k=>books[k].c.map(([title,_,ts],i)=>({key:k,chapter:i+1,title,start:ts[0],state:'未测',...records[k+'#'+(i+1)]})));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='RC4-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+function move(state){
+ const index=all.findIndex(r=>rowId(r)===id());
+ const found=[...all.slice(index+1),...all.slice(0,index+1)].find(r=>(records[rowId(r)]?.state||'未测')===state);
+ if(!found){$('result').textContent='目前没有'+state+'的记录。';return}
+ choose(found.key,found.chapter-1);$('track').scrollIntoView({block:'center'})
+}
+$('nextTodo').onclick=()=>move('未测');$('nextFix').onclick=()=>move('需修订');$('nextCheck').onclick=()=>move('已听待核');
+let pending=[],generation=0;
+function closePreview(){pending=[];$('preview').hidden=true;$('conflicts').replaceChildren();$('load').value='';generation++}
+$('cancel').onclick=()=>{closePreview();$('result').textContent='已取消，记录未变更。'};
+$('load').onchange=async()=>{
+ const f=$('load').files[0];closePreview();if(!f)return;
+ const seq=generation;
+ try{
+  if(f.size>8*1024*1024)throw Error('文件过大');
+  const incoming=JSON.parse((await f.text()).replace(/^\uFEFF/,''));if(seq!==generation)return;
+  if(!Array.isArray(incoming)||incoming.length!==all.length)throw Error('需要完整的 171 条导出记录');
+  const seen=new Set();let conflicts=0;
+  for(const r of incoming){
+   const k=rowId(r),base=all.find(b=>rowId(b)===k);
+   if(!base||seen.has(k)||r.key!==base.key||r.chapter!==base.chapter||r.title!==base.title||r.start!==base.start||!statuses.includes(r.state)||typeof (r.note??'')!=='string'||typeof (r.editor??'')!=='string')throw Error('篇号、标题、时间或记录格式不匹配');
+   seen.add(k);
+   const value={editor:r.editor??'',state:r.state,note:r.note??''};
+   if(!changed(value))continue;
+   const old=records[k];let box=null;
+   if(changed(old)){
+    if(old.state===value.state&&old.note===value.note&&old.editor===value.editor)continue;
+    conflicts++;
+    const label=document.createElement('label');label.style.cssText='display:block;white-space:pre-wrap;padding:10px;border-bottom:1px solid #ccc';
+    box=document.createElement('input');box.type='checkbox';
+    label.append(box,document.createTextNode(' 用来稿替换 '+k+' · '+r.title+'\n本机　'+old.state+'　'+old.editor+'　'+old.note+'\n来稿　'+value.state+'　'+value.editor+'　'+value.note));
+    $('conflicts').append(label)
+   }
+   pending.push({k,value,box,before:JSON.stringify(old)})
+  }
+  $('summary').textContent='可补入 '+(pending.length-conflicts)+' 条，冲突 '+conflicts+' 条。未勾选的冲突项保留本机记录。';
+  $('preview').hidden=false;$('result').textContent=''
+ }catch(e){if(seq!==generation)return;closePreview();$('result').textContent='未导入。请使用本项目导出的完整 JSON。'}
+};
+$('apply').onclick=()=>{
+ if(pending.some(p=>JSON.stringify(records[p.k])!==p.before)){closePreview();$('result').textContent='预览后记录已变化，请重新选择文件。';return}
+ const chosen=pending.filter(p=>!p.box||p.box.checked);
+ for(const p of chosen)records[p.k]=p.value;
+ const ok=persist();closePreview();choose(key,j);
+ $('result').textContent='已导入 '+chosen.length+' 条。'+(ok?'已保存到本机，请在离开前导出。':'浏览器无法保存，请立即导出。')
+};
+update();choose(keys[0],0)
+</script></html>

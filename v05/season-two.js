@@ -9,7 +9,7 @@ images.forEach((x,i)=>images[i]=cfg.base+x);panels.forEach(p=>p[2]=cfg.base+p[2]
 const labels=[
 ['暹罗之金 · 第二季','灯下的家书','菩提树旁的清晨','高清概念插画 · AI 生成，非档案影像','参考史料','返回目录','原文','篇目','关闭','缩小字号','放大字号'],
 ['Siamese Gold · Season Two','A letter by lamplight','Dawn by the bodhi tree','AI editorial illustration · not an archival image','Sources','Contents','Source','Episode','Close','Smaller text','Larger text'],
-['ทองแห่งสยาม · ฤดูกาลที่ ๒','จดหมายใต้แสงตะเกียง','รุ่งเช้าใต้ร่มโพธิ์','ภาพจำลองด้วย AI ไม่ใช่ภาพจดหมายเหตุ','แหล่งข้อมูล','สารบัญ','ต้นฉบับ','ตอน','ปิด','ลดขนาดตัวอักษร','เพิ่มขนาดตัวอักษร']];
+['ทองแห่งสยาม · ซีซัน 2','จดหมายใต้แสงตะเกียง','รุ่งเช้าใต้ร่มโพธิ์','ภาพจำลองด้วย AI ไม่ใช่ภาพจดหมายเหตุ','แหล่งข้อมูล','สารบัญ','ต้นฉบับ','ตอน','ปิด','ลดขนาดตัวอักษร','เพิ่มขนาดตัวอักษร']];
 const notes=[
 [['南方网，郑开源两封侨批的报道。第二封的收信人及时间未据此确定。','孔复礼《华人在他乡》电子版第56、99–101、224–225页，李明欢译者文章第474页。','杨建成主编《泰国的华侨》书内第7–9页，大城时代贸易。','华富村衣冠冢，南方网。','郑信父母与家世，另见孔复礼第56页。与郑开源一家没有已知亲缘证据。','黎明寺与中文别名。','广东省侨办转载张诗雨报道，2023年7月12日。林家获赠复制件。'],['寺院传说与塔的沿革。','达信生平与称谓。','编年史与研究综述。借宿与决定留在吞武里没有确切的同夜记录。','王室回忆录、1770年赈济记录和父子口述，均转引自泰方专题。象背上的话为意译。','孔复礼第56、99–100页。梁启超第五传另存一种近代记忆。']],
 [['Two letters reported by Southcn. Date and addressee of the second are uncertain.','Philip Kuhn, Chinese Among Others, Chinese edition, PDF pp. 56, 99–101, 224–225. Translator’s essay, p. 474.','Yang Jiancheng, ed., The Overseas Chinese in Thailand, pp. 7–9.','Huafu cenotaph.','Family background. See also Kuhn p. 56. No kinship with the first family is established.','Temple and names.','Zhang Shiyu, 12 July 2023. The Lin family letters were facsimiles.'],['Temple tradition and later rebuilding.','Biography and names.','Chronicles and commentary. The stay and the decision are not dated to the same night.','Royal memoir, 1770 relief record and oral tradition, via KMUTT. The warning is paraphrased.','Kuhn pp. 56, 99–100. See also Liang Qichao’s fifth biography for a later interpretation.']],
@@ -99,7 +99,7 @@ function sound(){
 
 
 function shelf(group,code,language){
- const names=[['两季目录','第二季','第一季','返回第二季'],['All stories','Season 2','Season 1','Season 2 stories'],['รวมทุกตอน','ฤดูกาลที่ ๒','ฤดูกาลที่ ๑','ตอนทั้งหมดในฤดูกาลที่ ๒']][lang];
+ const names=[['两季目录','第二季','第一季','返回第二季'],['All stories','Season 2','Season 1','Season 2 stories'],['รวมทุกตอน','ซีซัน 2','ซีซัน 1','ตอนทั้งหมดในซีซัน 2']][lang];
  $('#shelf').innerHTML='<button>‹ '+names[0]+'</button><span>'+names[1]+' · '+code+'</span><button>'+names[2]+' →</button>';
  $('#shelf button').onclick=()=>cfg.back(0);$('#shelf button:last-child').onclick=()=>cfg.back(1);
  $('#onward').innerHTML='<button>‹ '+names[3]+'</button><small>'+books[keys[lang]][ep][1].length*3+' '+['幅正文插画','illustrations','ภาพประกอบ'][lang]+'</small>';
@@ -126,7 +126,7 @@ $('article').innerHTML=chapters.map(([t,...ps],i)=>{
  '<div class="advance"><a href="#toc">↑ '+w[5]+'</a>'+(next?'<a href="#c'+(i+1)+'">'+next[0]+' →</a>':'')+'</div></section>'
 }).join('');
 sound();$('details').open=false;$('summary').textContent=w[4];$('ol').innerHTML=notes[lang][ep].map((s,i)=>'<li id="r'+(i+1)+'">'+s+' '+refs[ep][i].map((u,j)=>'<a target="_blank" rel="noreferrer" href="'+u+'">'+w[6]+' '+(j+1)+'</a>').join(' · ')+'</li>').join('');
-$('footer a').textContent=w[5];$('footer button').textContent=ep===10?['返回第二季','Season 2 stories','กลับฤดูกาลที่ ๒'][lang]+' →':book[(ep+1)%book.length][0]+' →';
+$('footer a').textContent=w[5];$('footer button').textContent=ep===10?['返回第二季','Season 2 stories','กลับซีซัน 2'][lang]+' →':book[(ep+1)%book.length][0]+' →';
 }
 $('#layout').onclick=()=>{
  const current=[...scope.querySelectorAll('h2')].filter(h=>h.getBoundingClientRect().top<innerHeight*.43).pop();
@@ -164,7 +164,7 @@ modal.ontouchend=e=>{let d=e.changedTouches[0].clientX-start;if(Math.abs(d)>55)v
 function font(n){size=Math.max(16,Math.min(30,size+n));host.style.setProperty('--f',size+'px')}
 $('#minus').onclick=()=>font(-2);$('#plus').onclick=()=>font(2);
 render();
-if(ep===10)$('footer button').textContent=['返回第二季','Season 2 stories','กลับฤดูกาลที่ ๒'][lang]+' →';
+if(ep===10)$('footer button').textContent=['返回第二季','Season 2 stories','กลับซีซัน 2'][lang]+' →';
 if(ep===4&&lang===0){const note=document.createElement('p');note.innerHTML='潮州话（澄海口音） · <a href="https://huggingface.co/GingerH/CSY-Teochew-TTS-Edge" target="_blank" rel="noopener">潮声译 · GingerH</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> · 合成后剪辑混音';$('details').append(note)}
 cfg.remember(cfg.page);
 let seen=cfg.page;

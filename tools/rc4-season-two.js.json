@@ -1,0 +1,28 @@
+{
+ "web": "855a683acd48c0afcf54b44c89ef3d81e5c438a65c927057855c57a954e7d9e3",
+ "offline": "f63904a3124e743f845dc2a2d16b17865ce3078c76032d54332a784621d917d2",
+ "edits": [
+  [
+   67,
+   68,
+   [
+    "function playFrom(t,end=Infinity){\n"
+   ]
+  ],
+  [
+   75,
+   77,
+   [
+    " const a=listenLabels[lang],src=ep===4&&lang===0&&cfg.special?cfg.special:cfg.base+'audio/E'+String(ep).padStart(2,'0')+'-'+keys[lang]+'.mp3',track=timings[keys[lang]][ep];\n",
+    " if(voice.getAttribute('src')!==src){voice.pause();limit=Infinity;voice.src=src;voice.load();$('#notice').textContent=''}\n"
+   ]
+  ],
+  [
+   172,
+   173,
+   [
+    "return {play:()=>playFrom(0),destroy(){cancelAnimationFrame(setup);window.removeEventListener('scroll',remember);voice.pause();voice.removeAttribute('src');voice.load();if(modal.open)modal.close();host.remove()}};\n"
+   ]
+  ]
+ ]
+}
